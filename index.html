@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<!-- The page around the game in the browser. tools/web.py fills in the title and the list of files and puts the files beside it.
+     Everything comes from the same folder: no cookies, no counting of visitors. Two other addresses: the world board,
+     which is only asked when the player opens it, and the hall of games, where the links back lead. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>汉字机甲 出战</title>
+<meta name="description" content="笔画就是机甲的身体。守住太极核心，浏览器里直接玩，手机电脑都行。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="汉字机甲 出战">
+<meta property="og:description" content="笔画就是机甲的身体。守住太极核心，浏览器里直接玩，手机电脑都行。">
+<meta property="og:url" content="https://renxijituan.com/">
+<meta property="og:image" content="https://renxijituan.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="cover.jpg" fetchpriority="low">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root { --brass: #e0b977; --paper: #f4eedf; --faded: #b1bcb4; --hair: #655b43; --plate: #1e2a2a; --ink: #0d1718; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #070f10; color: var(--paper); overflow: hidden;
+	font: 17px/1.7 "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
+[hidden] { display: none !important; }
+canvas { display: block; position: absolute; inset: 0; outline: none; }
+#cover { position: absolute; inset: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; padding: 24px 24px 16px;
+	background: linear-gradient(transparent 42%, #070f10b8 60%, #070f10f0 86%), url(cover.jpg) 50% 0 / cover no-repeat #070f10; }
+/* The figures of the cover stand in the upper half of the picture, the words below them. */
+#cover main { margin: auto auto 0; width: min(640px, 100%); text-align: center; text-shadow: 0 1px 3px #000c; }
+h1 { margin: 0; display: flex; align-items: center; justify-content: center; gap: 22px; }
+h1 img { width: min(350px, 62%); height: auto; }
+h1 span { flex: none; padding: 9px 7px; background: #a73a25; color: #fff4d2; outline: 1.5px solid #ffdfae; outline-offset: -5px;
+	font: 600 25px/1.15 "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif; writing-mode: vertical-rl; letter-spacing: 3px; }
+.box { min-height: 88px; margin: 12px 0 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; }
+.bar { width: 100%; height: 10px; border: 1px solid var(--hair); background: #101b1b; }
+.bar i { display: block; height: 100%; width: 0; background: var(--brass); }
+.numbers { width: 100%; display: flex; justify-content: space-between; color: var(--faded); font-variant-numeric: tabular-nums; }
+p { margin: 0; }
+#ready { flex-direction: row; }
+button { font: inherit; text-shadow: none; cursor: pointer; color: var(--brass); background: var(--plate); border: 1.5px solid var(--hair); padding: 10px 26px;
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+button:hover, button:focus-visible { border-color: var(--brass); background: #38433b; outline: none; }
+button.main { background: var(--brass); border-color: var(--brass); color: var(--ink); font-size: 27px; font-weight: 600; padding: 13px 66px; }
+button.main:hover, button.main:focus-visible { background: #ffdfa1; }
+.keys { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 7px 34px; color: #d5ddd4; text-align: left; }
+kbd { font: inherit; font-size: 15px; color: var(--brass); border: 1px solid var(--hair); padding: 0 8px; margin-right: 9px; }
+footer { margin-top: 14px; padding-top: 9px; border-top: 1px solid #2b3432; font-size: 13px; line-height: 1.55; color: #a3afa8; }
+footer a { color: var(--faded); }
+/* Phones. See "Phone" below. */
+.touch, .touch body { position: fixed; inset: 0; overscroll-behavior: none; touch-action: none;
+	-webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+.touch #cover { touch-action: pan-y; padding: 14px max(24px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+.touch .keys { grid-template-columns: repeat(3, auto); font-size: 15px; }
+.touch button { min-height: 48px; }
+.hints { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 30px; margin-top: 8px; font-size: 15px; color: var(--brass); }
+#turn { display: none; position: fixed; inset: 0; z-index: 2; background: #070f10; flex-direction: column; align-items: center; justify-content: center; gap: 26px; font-size: 21px; }
+#turn i { width: 62px; height: 110px; border: 3px solid var(--brass); border-radius: 11px; animation: turn 2.6s ease-in-out infinite; }
+@keyframes turn { 0%, 25% { transform: none; } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) { .touch #turn { display: flex; } }
+@media (max-aspect-ratio: 4/3) { #cover { background: linear-gradient(transparent 34vw, #070f10 74vw), url(cover.jpg) 50% 0 / 165vw auto no-repeat #070f10; } }
+@media (max-height: 780px) { #cover { padding-bottom: 8px; } h1 img { width: min(250px, 55%); } h1 span { font-size: 19px; padding: 6px 5px; } .box { min-height: 66px; margin: 5px 0 8px; gap: 7px; }
+	button.main { font-size: 23px; padding: 9px 50px; } footer { margin-top: 8px; padding-top: 5px; font-size: 12px; } }
+@media (max-height: 480px) { /* Phones: title on the left, button on the right. */
+	#cover main { width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 26px; }
+	#cover .keys, #cover .hints, #cover footer { grid-column: 1 / -1; }
+	h1 { gap: 12px; justify-content: flex-end; }
+	h1 img { width: min(190px, 70%); }
+	h1 span { font-size: 17px; padding: 5px 4px; outline-offset: -3px; letter-spacing: 1px; }
+	.box { min-height: 50px; max-width: 340px; margin: 0 0 3px; gap: 3px; font-size: 14px; line-height: 1.35; }
+	#ready { justify-content: flex-start; gap: 12px; }
+	button.main { font-size: 21px; padding: 7px 38px; }
+	#cover .keys { font-size: 13px; line-height: 1.5; }
+	#cover .hints { margin-top: 1px; font-size: 12px; line-height: 1.5; }
+	footer { margin-top: 3px; padding-top: 3px; font-size: 10.5px; line-height: 1.4; }
+	footer br { display: none; }
+}
+@media (max-width: 560px) { .keys { grid-template-columns: repeat(2, auto); gap: 7px 18px; } h1 span { font-size: 22px; } }
+/* The world board: its button over the game, and its sheet. u is one unit of the picture, 1600 x 900 in the middle; a phone fills the screen. */
+#rank, #way { --u: min(100vw / 1600, 100dvh / 900); }
+#rank { position: fixed; padding: 0 max(16px, 24 * var(--u)); min-height: max(44px, 62 * var(--u)); font-size: max(17px, 25 * var(--u)); line-height: 1.2;
+	background: #14201fee; border-color: var(--brass); }
+#rank.report { left: calc(50vw - 752 * var(--u)); top: calc(50dvh - 402 * var(--u)); background: var(--brass); color: var(--ink); font-weight: 600; }
+#rank.report:hover, #rank.report:focus-visible { background: #ffdfa1; }
+#rank.title { right: calc(50vw - 752 * var(--u)); bottom: calc(50dvh - 372 * var(--u)); }
+.touch #rank.report { left: calc(env(safe-area-inset-left) + 28 * var(--u)); top: max(12px, env(safe-area-inset-top)); }
+.touch #rank.title { right: calc(env(safe-area-inset-right) + 28 * var(--u)); bottom: calc(max(16 * var(--u), env(safe-area-inset-bottom)) + 56 * var(--u)); }
+/* The way back to the hall, in the corner over the cover, the title and the pause. In a fight it is away. On a phone the title of the game stands beside it. */
+#way { position: fixed; z-index: 3; left: 14px; top: max(5px, 9 * var(--u)); display: flex; gap: 6px; }
+#way.away { visibility: hidden; }
+#way a { display: flex; align-items: center; justify-content: center; height: max(30px, 40 * var(--u)); padding: 0 14px; font-size: max(14px, 19 * var(--u)); line-height: 1; white-space: nowrap; text-decoration: none;
+	color: var(--brass); background: #14201fee; border: 1.5px solid var(--hair); }
+#way a:hover, #way a:focus-visible { border-color: var(--brass); background: #38433b; outline: none; }
+#way img { display: block; width: auto; height: 74%; }
+.touch #way { flex-direction: column; gap: 4px; left: calc(env(safe-area-inset-left) + 28 * var(--u)); top: max(6px, env(safe-area-inset-top)); }
+.touch #way a { height: max(38px, 64 * var(--u)); padding: 0 12px; font-size: max(15px, 26 * var(--u)); }
+.touch #way a + a { height: max(32px, 56 * var(--u)); }
+#sheet { width: min(700px, 100vw - 32px); max-height: min(760px, 100dvh - 48px); padding: 16px 22px 12px; border: 1.5px solid var(--hair); background: #0d1718f7; color: var(--paper); outline: none; }
+#sheet[open] { display: flex; flex-direction: column; gap: 10px; }
+#sheet::backdrop { background: #050b0cb8; }
+#sheet button { padding: 5px 16px; font-size: 16px; line-height: 1.5; }
+#sheet header { display: flex; align-items: center; gap: 8px; }
+#sheet h2 { margin: 0 auto 0 0; font-size: 21px; line-height: 1.4; color: var(--brass); }
+#sheet nav { display: flex; gap: 6px; }
+#sheet nav button { clip-path: none; color: var(--faded); }
+#sheet nav button[aria-pressed=true] { color: var(--ink); background: var(--brass); border-color: var(--brass); }
+#shut { min-width: 48px; }
+#enter { display: flex; gap: 10px; }
+#nick { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 7px 12px; color: var(--paper); background: #070f10; border: 1.5px solid var(--hair); border-radius: 0; outline: none; -webkit-user-select: text; user-select: text; }
+#nick:focus { border-color: var(--brass); }
+#sheet #send { background: var(--brass); border-color: var(--brass); color: var(--ink); font-weight: 600; font-size: 18px; }
+#sheet button:disabled { opacity: .5; }
+#placed { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; font-size: 24px; line-height: 1.4; color: var(--brass); }
+#placed span:empty { display: none; }
+#placed small { font-size: 15px; color: var(--faded); }
+#trouble { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; color: #ffb39c; }
+#rows { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; margin: 0; padding: 0; list-style: none; border-top: 1px solid #2b3432; font-size: 16px; line-height: 1.5; }
+#rows:empty { display: none; }
+#rows li { display: flex; align-items: baseline; gap: 12px; padding: 5px 8px; border-bottom: 1px solid #1d2826; }
+#rows li.mine { background: #4a3a1c; }
+#rows li.far { border-top: 3px double var(--hair); }
+#rows b { flex: none; min-width: 34px; text-align: right; font-weight: 600; color: var(--brass); font-variant-numeric: tabular-nums; }
+#rows i { flex: none; font-style: normal; color: var(--faded); }
+#rows span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#rows em { flex: none; font-style: normal; font-size: 15px; color: #d5ddd4; font-variant-numeric: tabular-nums; }
+#sheet footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; margin: 0; padding: 0; border: 0; font-size: 13px; }
+#sheet footer span { margin-right: auto; }
+#sheet footer button { font-size: 13px; padding: 3px 12px; color: var(--faded); }
+/* On a phone it hangs at the top, so that there is room for the keyboard. */
+.touch #sheet { width: min(700px, 100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px); margin: calc(var(--top, 0px) + 6px) auto 0; padding: 8px 16px; max-height: calc(var(--high, 100dvh) - 12px); gap: 6px; }
+.touch #sheet button { min-height: 44px; }
+.touch #sheet footer button { min-height: 34px; }
+.touch #sheet.tight header, .touch #sheet.tight footer { display: none; }
+@media (orientation: portrait) { .touch #sheet, .touch #sheet::backdrop { display: none; } } /* It would lie over the words of #turn. */
+@media (max-width: 560px) { #sheet header { flex-wrap: wrap; } #sheet nav { order: 1; width: 100%; } #sheet nav button { flex: 1; padding: 5px 4px; } #rows li { flex-wrap: wrap; } #rows em { width: 100%; padding-left: 46px; } }
+#top { outline: none; }
+/* The studio's film, over everything while the download begins behind it. Upright it stands wider than the screen, or its name would be tiny. */
+#studio { position: fixed; inset: 0; z-index: 4; overflow: hidden; background: #050b20; cursor: pointer; transition: opacity .35s; }
+#studio.gone { opacity: 0; pointer-events: none; }
+#studio > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-aspect-ratio: 1/1) { #studio > * { left: -50vw; top: calc(50% - 56.25vw); width: 200vw; height: 112.5vw;
+	-webkit-mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); } }
+#info { position: fixed; left: max(8px, env(safe-area-inset-left)); bottom: 4px; z-index: 3; max-width: 70%; padding: 1px 7px; background: #070f10cc; color: var(--paper);
+	font: 11px/1.5 ui-monospace, Menlo, monospace; pointer-events: none; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div id="studio"></div>
+<div id="info" hidden></div>
+<canvas id="canvas" hidden></canvas>
+<button id="rank" hidden></button>
+<nav id="way"><a href="https://play.renxijituan.com/">← 返回游戏厅</a><a href="https://play.renxijituan.com/" aria-label="美硕帮工作室，返回游戏厅"><img src="studio-logo.webp" alt="美硕帮工作室" width="528" height="108"></a></nav>
+<div id="cover">
+	<main>
+		<h1><img src="title.png" alt="汉字机甲" width="1184" height="364"><span>出战</span></h1>
+		<div class="box" id="loading">
+			<p id="phase">正在下载</p>
+			<div class="bar"><i id="fill"></i></div>
+			<div class="numbers"><span id="percent">0%</span><span id="amount"></span></div>
+			<p id="spared" hidden>上次内存不够，这次用省内存的画面。</p>
+		</div>
+		<div class="box" id="ready" hidden>
+			<button class="main" id="start">点击开始</button>
+			<button id="full">全屏开始</button>
+			<button id="look">世界榜</button>
+		</div>
+		<div class="box" id="notice" hidden>
+			<p id="words"></p>
+			<button id="again"></button>
+		</div>
+		<div class="keys" id="touches" hidden>
+			<span><kbd>左侧</kbd>拖动移动</span><span><kbd>自动</kbd>瞄准开火</span><span><kbd>滅</kbd>大招</span>
+		</div>
+		<div class="hints"><span id="home" hidden>想要全屏：点分享，再点添加到主屏幕。那边的进度从头算</span><span id="muted" hidden>没有声音：关掉静音模式</span></div>
+		<div class="keys" id="keys">
+			<span><kbd>W A S D</kbd>移动</span><span><kbd>空格</kbd>大招</span><span><kbd>F</kbd>切换视角</span>
+			<span><kbd>Tab</kbd>看道具</span><span><kbd>Esc</kbd>暂停</span><span><kbd>M</kbd>静音</span>
+		</div>
+		<footer>
+			受汉字机甲题材启发，代码和美术全部独立制作。<br>
+			代码、模型、特效、音乐、音效和文字，都是在 AI 工具帮助下制作的。<br>
+			进度存在这个浏览器里。引擎 Godot，MIT 许可。<a href="licences/godot.txt" target="_blank">引擎许可</a> · <a href="licences/fonts.txt" target="_blank">字体许可</a>
+		</footer>
+	</main>
+</div>
+<dialog id="sheet" aria-labelledby="top">
+	<header>
+		<h2 id="top" tabindex="-1">世界榜</h2>
+		<nav id="modes"></nav>
+		<button id="shut" type="button" aria-label="关上">✕</button>
+	</header>
+	<p id="mine" hidden></p>
+	<form id="enter" autocomplete="off" hidden>
+		<input id="nick" type="text" placeholder="起个名字，最多 12 个字" aria-label="名字" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+		<button id="send">上榜</button>
+	</form>
+	<p id="placed" role="status" hidden><span></span><small></small></p>
+	<p id="trouble" role="alert" hidden><span id="why"></span><button id="retry" type="button">再试一次</button></p>
+	<ol id="rows"></ol>
+	<footer><span id="small">只提交昵称和这局成绩</span><button id="rename" type="button">改名字</button><button id="off" type="button">从榜上撤下我</button><button id="stay" type="button">留着</button></footer>
+</dialog>
+<div id="turn"><i></i><span>请把手机横过来玩</span></div>
+<noscript>请打开浏览器的 JavaScript。</noscript>
+<script>
+'use strict'
+const FILES = {"folder": "game-df9d8fb5d3", "later": {"gear": [["later0-0.bin", 118814]], "\u99ac": [["later1-0.bin", 555434]], "\u70ae": [["later2-0.bin", 450116]], "\u8c61": [["later3-0.bin", 419707]], "boss": [["later4-0.bin", 605268]], "snow": [["later5-0.bin", 1090549]], "foundry": [["later6-0.bin", 883410]]}, "wasm": [["wasm-0.bin", 9241949]], "pack": [["pack-0.bin", 11145438]], "warm": [["warm-0.bin", 174733]]} // {folder, wasm: [[name, bytes], …], pack: …, warm: …, later: {name: [[…], …], …}}. The parts of one file are one gzip stream.
+const TOTAL = [...FILES.wasm, ...FILES.pack, ...FILES.warm ?? []].reduce((sum, part) => sum + part[1], 0)
+const EXECUTABLE = FILES.folder + '/index'
+const find = (id) => document.getElementById(id)
+const canvas = find('canvas')
+let engine = null
+let running = false
+/** What the page and the game call of each other: see game/web/bridge.gd. */
+const touch = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+/** Its Safari has a full screen only for videos, and its mute switch also silences pages. */
+const iphone = /iPhone|iPod/.test(navigator.userAgent)
+window.battle = {pause: null, shown: null, fill, isFull, touch, edges: '', corner: 0, lean: 0, lazy: '', info: location.search === '?info', scale: 1, fresh: false,
+	packs: Object.keys(FILES.later ?? {}).join(' '), listen, want, take, again, soon, stand, hall, move: null, land: null, fail: null}
+
+function show(box) {
+	for (const id of ['loading', 'ready', 'notice']) find(id).hidden = id !== box
+}
+
+/** Something that the player has to know, with one way on. */
+function notice(words, button, action) {
+	find('words').textContent = words
+	find('again').textContent = button
+	find('again').hidden = !button
+	find('again').onclick = action
+	find('cover').hidden = false
+	show('notice')
+}
+
+/* ---- The studio's film. The download runs behind it, so it costs nearly no time: a click or a key ends it, and so does any trouble. ---- */
+
+const FILM = 2600
+let skip // Ends it.
+let arrive // The film is here, or will not come. The download waits for that: beside 20 MB the film would come too late.
+const arrived = new Promise((next) => { arrive = next })
+const seen = new Promise((next) => {
+	const box = find('studio')
+	skip = () => {
+		skip = () => {}
+		arrive()
+		box.classList.add('gone')
+		setTimeout(() => {
+			const film = box.firstElementChild
+			film?.removeAttribute('src') // A phone needs the memory for the game.
+			film?.load?.()
+			box.remove()
+		}, 400)
+		next()
+	}
+	const end = () => skip()
+	box.onclick = end
+	window.addEventListener('keydown', end, {once: true})
+	setTimeout(arrive, 3000)
+	let late = setTimeout(end, 5000)
+	/** A page in the background shows nothing, so it starts when somebody looks. */
+	const play = (part) => {
+		if (document.hidden) return document.addEventListener('visibilitychange', () => play(part), {once: true})
+		clearTimeout(late)
+		late = setTimeout(end, part.play ? FILM + 3000 : FILM + 200)
+		box.replaceChildren(part)
+	}
+	/** The same as a moving picture, which needs nobody's leave. A film may not start by itself in the browsers inside other apps, where a scanned code opens, nor on an iPhone that saves power. */
+	const picture = () => {
+		const image = new Image()
+		image.alt = '美硕帮工作室'
+		image.fetchPriority = 'high'
+		image.onload = () => { arrive(); play(image) }
+		image.onerror = end
+		image.src = 'studio.webp'
+	}
+	if (touch) return picture()
+	const film = document.createElement('video')
+	film.muted = film.playsInline = film.disablePictureInPicture = true
+	film.preload = 'auto'
+	film.setAttribute('aria-label', '美硕帮工作室')
+	film.oncanplaythrough = () => {
+		film.oncanplaythrough = film.onerror = null
+		arrive()
+		play(film)
+		film.play().catch(picture)
+	}
+	film.onended = end
+	film.onerror = picture
+	film.src = 'studio.mp4'
+})
+
+/* ---- Download ---- */
+
+const done = new Map() // Name of a part -> its bytes. They are kept when another part fails.
+const loaded = new Map() // Name -> bytes so far.
+
+function progress() {
+	const sum = [...FILES.wasm, ...FILES.pack, ...FILES.warm ?? []].reduce((all, [name]) => all + (loaded.get(name) ?? 0), 0)
+	const share = Math.min(1, sum / TOTAL)
+	find('fill').style.width = share * 100 + '%'
+	find('percent').textContent = Math.floor(share * 100) + '%'
+	find('amount').textContent = `${(sum / 1e6).toFixed(1)} / ${(TOTAL / 1e6).toFixed(1)} MB`
+}
+
+async function fetchPart([name, bytes], report = progress) {
+	for (let attempt = 1; !done.has(name); attempt++) {
+		try {
+			const response = await fetch(`${FILES.folder}/${name}`)
+			if (!response.ok) throw new Error(`${name}: ${response.status}`)
+			const reader = response.body.getReader()
+			const pieces = []
+			let count = 0
+			for (;;) {
+				const step = await patience(reader.read())
+				if (step.done) break
+				pieces.push(step.value)
+				count += step.value.length
+				loaded.set(name, count)
+				report()
+			}
+			if (count !== bytes) throw new Error(`${name}: ${count} of ${bytes} bytes`)
+			done.set(name, new Blob(pieces))
+		} catch (error) {
+			loaded.set(name, 0)
+			report()
+			if (attempt >= 3) throw error
+			await new Promise((next) => setTimeout(next, 1000 * attempt))
+		}
+	}
+	return done.get(name)
+}
+
+/** A connection that says nothing for half a minute is dead. */
+function patience(promise) {
+	let clock
+	const late = new Promise((_, reject) => { clock = setTimeout(() => reject(new Error('no answer')), 30000) })
+	return Promise.race([promise, late]).finally(() => clearTimeout(clock))
+}
+
+/** All parts of one file, unpacked. Up to four are on their way at once, the first ones first. */
+const queue = []
+let active = 0
+function get(part) {
+	return new Promise((resolve, reject) => { queue.push([part, resolve, reject]); next() })
+}
+function next() {
+	while (active < 4 && queue.length) {
+		const [part, resolve, reject] = queue.shift()
+		active++
+		fetchPart(part).then(resolve, reject).finally(() => { active--; next() })
+	}
+}
+async function file(parts, type) {
+	return unpacked(await Promise.all(parts.map(get)), type)
+}
+async function unpacked(blobs, type) {
+	const stream = new Blob(blobs).stream().pipeThrough(new DecompressionStream('gzip'))
+	return new Response(stream, {headers: {'Content-Type': type}})
+}
+
+/* ---- The rest, while the player is on the title or in the fight. See game/packs/packs.gd. ---- */
+
+const later = new Map(Object.entries(FILES.later ?? {}).map(([name, parts]) => [name, {parts, busy: false, buffer: null, percent: 0, broken: 0}]))
+let coming = null
+let hurry = null // Ends the pause between two tries.
+
+/** One after the other, in the order of the list. What the game wants comes beside that, see want(). */
+async function fetchLater() {
+	for (;;) {
+		const next = [...later].find(([name, pack]) => !pack.buffer && !pack.busy && !battle.lazy.includes(name))
+		if (!next) return
+		await fetchPack(...next)
+	}
+}
+
+async function fetchPack(name, pack) {
+	pack.busy = true
+	const size = pack.parts.reduce((sum, part) => sum + part[1], 0)
+	const report = () => {
+		const percent = Math.floor(100 * pack.parts.reduce((sum, part) => sum + (loaded.get(part[0]) ?? 0), 0) / size)
+		if (percent !== pack.percent) window.battle.move?.(name, (pack.percent = percent) / 100)
+	}
+	for (let wait = 2; !pack.buffer; wait = Math.min(30, wait * 2)) {
+		try {
+			for (const part of pack.parts) await fetchPart(part, report)
+			pack.buffer = await (await unpacked(pack.parts.map((part) => done.get(part[0])), 'application/octet-stream')).arrayBuffer()
+		} catch (error) { // Never given up. The game says what is missing when somebody waits for it.
+			console.warn('later:', name, error)
+			for (const part of pack.parts) done.delete(part[0])
+			window.battle.fail?.()
+			await Promise.race([new Promise((next) => setTimeout(next, wait * 1000)), new Promise((next) => { hurry = next })])
+		}
+	}
+	for (const part of pack.parts) done.delete(part[0])
+	pack.busy = false
+	window.battle.land?.(name)
+}
+
+/** The game is there and hears what has come so far. */
+function listen() {
+	for (const [name, pack] of later) if (pack.buffer) window.battle.land(name)
+}
+
+function want(name) {
+	const pack = later.get(name)
+	hurry?.()
+	if (pack && !pack.buffer && !pack.busy) fetchPack(name, pack)
+}
+
+/** Puts it where the game can read it. */
+function take(name) {
+	const path = `/tmp/${[...later.keys()].indexOf(name)}.pck`
+	engine.copyToFS(path, later.get(name).buffer)
+	later.get(name).buffer = new ArrayBuffer(0) // Truthy: it is not fetched again.
+	return path
+}
+
+function again(name) {
+	const pack = later.get(name)
+	pack.buffer = null
+	setTimeout(() => want(name), 5000 * ++pack.broken)
+}
+
+/* ---- Engine ---- */
+
+// The engine asks for its program under the usual name. It gets the parts that are already here.
+const realFetch = window.fetch.bind(window)
+let program = null
+window.fetch = (address, options) => address === EXECUTABLE + '.wasm' ? program : realFetch(address, options)
+
+// The sound stops while the tab is hidden, and waits for the click on start. The engine keeps its context to itself,
+// so it is noted here.
+const contexts = []
+for (const name of ['AudioContext', 'webkitAudioContext']) {
+	const Real = window[name]
+	if (Real) window[name] = class extends Real {
+		constructor(options, ...rest) {
+			super(battle.lean ? {...options, sampleRate: [32000, 24000][battle.lean - 1]} : options, ...rest) // The game keeps every sound unpacked.
+			contexts.push(this)
+			if (!running) this.suspend()
+		}
+	}
+}
+
+function script(address) {
+	return new Promise((resolve, reject) => {
+		const tag = document.createElement('script')
+		tag.src = address
+		tag.onload = resolve
+		tag.onerror = () => { tag.remove(); reject(new Error(address)) }
+		document.head.append(tag)
+	})
+}
+
+async function load() {
+	show('loading')
+	find('phase').textContent = '正在下载'
+	progress()
+	try {
+		if (!window.Engine) await script(EXECUTABLE + '.js')
+		if (FILES.warm) warming ??= warm()
+		// The engine is set up once. A second try only fetches what is missing.
+		if (!engine) program = file(FILES.wasm, 'application/wasm')
+		const pack = file(FILES.pack, 'application/octet-stream')
+		program.catch(() => {}) // Both are awaited below. Neither may count as unhandled before.
+		pack.catch(() => {})
+		await program
+		if (!engine) {
+			engine = new Engine({executable: EXECUTABLE, canvas, args: [], canvasResizePolicy: 2, focusCanvas: true, onExit: () => location.reload()})
+			engine.init(EXECUTABLE)
+		}
+		const buffer = await (await pack).arrayBuffer()
+		for (const [name] of [...FILES.wasm, ...FILES.pack, ...FILES.warm ?? []]) done.delete(name)
+		coming ??= fetchLater()
+		find('phase').textContent = '正在准备'
+		await engine.init()
+		await engine.preloadFile(buffer, 'index.pck')
+	} catch (error) {
+		console.error(error)
+		notice('下载没有完成，请检查网络后重试。已经下载的部分会保留。', '重试', load)
+		return
+	}
+	showing = true
+	find('phase').textContent = '正在准备画面，第一次稍慢'
+	find('amount').textContent = ''
+	await warming
+	if (touch) await seen // The start of the game stops everything on the page for a while, on an iPhone also moving pictures.
+	try {
+		await launch()
+	} catch (error) {
+		console.error(error)
+		notice(touch ? '游戏没能启动。请关掉别的网页再试，或者换 Safari、Chrome 打开。' : '游戏没能启动。请更新浏览器或显卡驱动，也可以换 Chrome 或 Edge 再试。', '重新加载', () => location.reload())
+		return
+	}
+	await seen
+	// The page on the home screen has a store of its own. Nobody is led away from what is here.
+	find('home').hidden = !(iphone && navigator.standalone === false && battle.fresh)
+	show('ready')
+	find('start').focus()
+}
+
+/**
+ * Has the graphics card translate the shaders now, so that the fight does not stall (game/warm). It runs beside
+ * the download and is shown when it takes longer. The game also starts without it.
+ */
+let warming = null
+let showing = false // The bar shows this and no longer the download.
+async function warm() {
+	try {
+		await script(`${FILES.folder}/programs.js`)
+		const list = await file(FILES.warm, 'application/json')
+		const address = URL.createObjectURL(await list.blob())
+		// A phone prepares the first round now and the others in the shop, see soon().
+		await window.warmPrograms(canvas, address, (count, total) => {
+			if (!showing) return
+			find('fill').style.width = count / total * 100 + '%'
+			find('percent').textContent = Math.floor(count / total * 100) + '%'
+			find('amount').textContent = `${count} / ${total}`
+		}, touch ? 1 : undefined)
+		URL.revokeObjectURL(address)
+	} catch (error) {
+		console.warn('warm:', error)
+	}
+}
+
+/** The game is in the break before this round. */
+function soon(round) {
+	window.warmPrograms?.more?.(round)
+}
+
+/** The game starts behind the cover, while the bar is still there. A click then only has to lift the cover. */
+async function launch() {
+	find('phase').textContent = '马上就好'
+	find('amount').textContent = ''
+	canvas.hidden = false
+	// Two frames, so that the words are on the screen before the engine takes the whole time.
+	await new Promise((next) => { requestAnimationFrame(() => requestAnimationFrame(next)); setTimeout(next, 300) })
+	const shown = new Promise((next) => { window.battle.shown = next })
+	await engine.start({args: ['--main-pack', 'index.pck']})
+	window.answerStates?.(canvas.getContext('webgl2'))
+	await shown
+}
+
+/** The browser allows sound and full screen only in a click. */
+function start(full) {
+	if (running) return
+	running = true
+	if (full || touch) fill(true)
+	last()
+	for (const context of contexts) context.resume()
+	find('cover').hidden = true
+	canvas.focus()
+	offer()
+}
+
+/**
+ * Safari deletes what a page has stored when nobody comes back for a week, and with it records, ink and the game that waits.
+ * So the browser is asked to keep it. Nobody waits for the answer, which only the line of ?info shows.
+ */
+let lasting = '?'
+function last() {
+	try {
+		if (!navigator.storage?.persist) lasting = 'no'
+		else navigator.storage.persist().then((yes) => { lasting = yes ? 'yes' : 'no' }, () => { lasting = 'no' })
+	} catch { lasting = 'no' }
+}
+
+/* ---- Around the running game ---- */
+
+function isFull() {
+	return Boolean(document.fullscreenElement || document.webkitFullscreenElement)
+}
+
+function fill(full) {
+	const root = document.documentElement
+	const answer = full ? (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root) : (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)
+	answer?.catch?.((error) => console.warn('full screen:', error.message))
+	// Only in the full screen, and not on an iPhone.
+	if (touch && full) Promise.resolve(answer).then(() => screen.orientation?.lock?.('landscape')).catch((error) => console.warn('landscape:', error.message))
+}
+
+const pause = () => { if (running) window.battle.pause?.() }
+let left = 0 // When the full screen was left.
+
+document.addEventListener('visibilitychange', () => {
+	if (document.hidden) pause()
+	for (const context of contexts) document.hidden || !running ? context.suspend() : context.resume()
+})
+window.addEventListener('blur', pause)
+for (const name of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(name, () => {
+	if (isFull()) {
+		navigator.keyboard?.lock?.(['Escape']).catch(() => {}) // Where it exists, Esc then only pauses. Holding it leaves the full screen.
+	} else {
+		left = performance.now()
+		pause()
+	}
+})
+window.addEventListener('keydown', (event) => {
+	if (find('sheet').open) return // Whoever types a name does not play.
+	if (!running || !find('cover').hidden) return
+	// The Esc that left the full screen has paused already. It must not go on to resume.
+	if (event.code === 'Escape' && performance.now() - left < 400) event.stopImmediatePropagation()
+	if (['Tab', 'Space', 'Backspace', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Slash', 'Quote'].includes(event.code)) event.preventDefault()
+	if (document.activeElement !== canvas) canvas.focus()
+}, true)
+canvas.addEventListener('contextmenu', (event) => event.preventDefault())
+canvas.addEventListener('webglcontextlost', () => {
+	if (touch && !document.hidden) keep(FELL, 1)
+	notice('画面中断了。' + (window.battle.fate || '难度、纪录和墨都还在。'), '重新加载', () => location.reload())
+})
+
+/* ---- Phones have little memory. A page that takes too much is ended by the browser and loaded again. ---- */
+
+const OPEN = 'battle-open', FELL = 'battle-fell' // Marks in this tab: the game is in front; it was ended there.
+function kept(name) { try { return Number(sessionStorage.getItem(name)) } catch { return 0 } }
+function keep(name, value) { try { sessionStorage.setItem(name, value) } catch {} }
+
+/** Decides how much the game may take: battle.lean is 0 on a computer, 1 on a phone, 2 on one where the page was ended before. */
+function spare() {
+	const fell = kept(OPEN) ? kept(FELL) + 1 : kept(FELL)
+	keep(FELL, fell)
+	keep(OPEN, 1)
+	// Leaving the page, or ending it in the background, is nothing special.
+	window.addEventListener('pagehide', () => keep(OPEN, 0))
+	document.addEventListener('visibilitychange', () => keep(OPEN, document.hidden ? 0 : 1))
+	battle.lean = fell ? 2 : 1
+	battle.lazy = Object.keys(FILES.later ?? {}).filter((name) => !['gear', 'boss'].includes(name)).join(' ') // Only when they are wanted.
+	shrinkPictures(battle.lean)
+	return fell
+}
+
+/** Leaves out the largest sizes of the pictures on the models. A smaller size takes the place of the one before it. */
+function shrinkPictures(steps) {
+	const card = WebGL2RenderingContext.prototype
+	const {bindTexture, texImage2D, deleteTexture} = card
+	const sides = new Map() // Texture -> side of its largest size.
+	let bound = null
+	card.bindTexture = function (target, texture) {
+		if (target === this.TEXTURE_2D) bound = texture
+		return bindTexture.call(this, target, texture)
+	}
+	card.deleteTexture = function (texture) {
+		sides.delete(texture)
+		return deleteTexture.call(this, texture)
+	}
+	card.texImage2D = function (target, level, format, width, height, ...rest) {
+		if (target === this.TEXTURE_2D && rest.length > 3 && bound && [this.RGB8, this.RGBA8].includes(format)) {
+			if (level === 0) sides.set(bound, width === height && width >= 512 && rest[3] ? width : 0)
+			const side = sides.get(bound)
+			// Until then the larger one is there, so that a picture without smaller sizes stays whole.
+			if (side) level = level <= steps ? 0 : level - steps
+		}
+		return texImage2D.call(this, target, level, format, width, height, ...rest)
+	}
+}
+
+/* ---- Phone. What the game does with it is in game/touch. ---- */
+
+/** What notch and home bar take: left, top, right and bottom as shares of the height. And where the way back ends. */
+function measure() {
+	const probe = document.createElement('div')
+	probe.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'
+	document.body.append(probe)
+	const style = getComputedStyle(probe)
+	window.battle.edges = ['Left', 'Top', 'Right', 'Bottom'].map((side) => (parseFloat(style['padding' + side]) / innerHeight).toFixed(4)).join(' ')
+	probe.remove()
+	window.battle.corner = find('way').getBoundingClientRect().right / innerHeight
+}
+
+if (touch) {
+	document.documentElement.classList.add('touch')
+	find('touches').hidden = false
+	find('keys').hidden = true
+	find('full').hidden = true
+	find('muted').hidden = !iphone
+	// Three pixels for one are too many for the card of a phone, and nobody sees them.
+	const ratio = Math.min(kept(FELL) || kept(OPEN) ? 1 : 2, window.devicePixelRatio)
+	Object.defineProperty(window, 'devicePixelRatio', {get: () => ratio})
+	measure()
+	window.addEventListener('resize', () => { measure(); setTimeout(measure, 400) })
+	matchMedia('(orientation: portrait)').addEventListener('change', (event) => { if (event.matches) pause() })
+	for (const name of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(name, (event) => event.preventDefault())
+	// A call or the lock screen stops the sound, and only a touch may start it again.
+	document.addEventListener('touchend', () => { if (running) for (const context of contexts) if (context.state !== 'running') context.resume() }, true)
+}
+
+/* ---- World board. The game only says where the player is and how the game ended. It never waits for any of this. ---- */
+
+const BOARD = 'https://board.renxijituan.com/api/board'
+const MODES = {siege: ['守核', '守核挑战'], write: ['边走边写', '边走边写'], train: ['一字长蛇', '一字长蛇']}
+const TIERS = ['普通', '困难', '炼狱']
+const PATIENCE = 8000
+const sheet = find('sheet')
+const player = recall() // {key, name, on}: `on` says that something of this player may be on the board.
+let stood = '' // 'title', 'report' or ''.
+let game = null // The finished game: {mode, facts, place}, `place` as soon as it is on the board.
+let shownMode = 'siege'
+let turn = 0 // Only the answer to the last question is shown.
+let repeat = null // What 再试一次 does.
+
+function recall() {
+	try { return JSON.parse(localStorage.getItem('battle-board')) ?? {} } catch { return {} }
+}
+function remember() {
+	try { localStorage.setItem('battle-board', JSON.stringify(player)) } catch {} // Then it holds until the page is closed.
+}
+
+/** Called by the game. On the title there is a button to the board, on the report one that puts the game on it. */
+/** The pause of the game leads there too. */
+function hall() {
+	location.href = 'https://play.renxijituan.com/'
+}
+
+function stand(where, text) {
+	stood = where
+	game = null
+	if (where === 'report') {
+		const {mode, ...facts} = JSON.parse(text)
+		game = {mode, facts, place: 0}
+	}
+	offer()
+}
+function offer() {
+	const button = find('rank')
+	button.hidden = !running || !['title', 'report'].includes(stood)
+	find('way').classList.toggle('away', running && !['title', 'pause'].includes(stood))
+	button.className = stood
+	button.textContent = !game ? '世界榜' : game.place ? `世界第 ${game.place} 名` : '上世界榜'
+}
+
+/** Any trouble ends in an error with `words` for the player. */
+async function ask(query, body) {
+	const stop = new AbortController()
+	const clock = setTimeout(() => stop.abort(), PATIENCE)
+	try {
+		const answer = await (await realFetch(BOARD + query, {signal: stop.signal, credentials: 'omit', cache: 'no-store',
+			...body && {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}})).json()
+		if (answer.ok) return answer
+		throw Object.assign(new Error(answer.error), {code: answer.error, words: answer.words})
+	} catch (error) {
+		console.warn('board:', error.message)
+		error.words ||= '连不上世界榜。'
+		throw error
+	} finally {
+		clearTimeout(clock)
+	}
+}
+
+function told(mode, {tier, won, stage, kills, seconds}) {
+	if (mode === 'siege') return `${TIERS[tier] ?? ''} · ${stage ? `守到第 ${stage} 回合` : '第 1 回合没守住'} · 击破 ${kills}`
+	if (won) return `${seconds >= 60 ? Math.floor(seconds / 60) + ' 分 ' : ''}${seconds % 60} 秒通关`
+	return `打到第 ${stage} 关 · 击破 ${kills}`
+}
+
+/** Shows only these parts of the sheet. */
+function part(...ids) {
+	for (const id of ['modes', 'mine', 'enter', 'placed', 'trouble', 'rename', 'off', 'stay']) find(id).hidden = !ids.includes(id)
+	if (!ids.includes('modes')) find('rows').replaceChildren()
+	find('small').textContent = '只提交昵称和这局成绩'
+	find('off').textContent = '从榜上撤下我'
+	find('off').disabled = find('send').disabled = false
+}
+function place(words, small = '') {
+	find('placed').firstChild.textContent = words
+	find('placed').lastChild.textContent = small
+}
+function trouble(error, action) {
+	find('why').textContent = error.words
+	find('retry').hidden = !action
+	repeat = action
+	find('trouble').hidden = false
+}
+
+/** The name and the result, before the game goes on the board. */
+function askName(error) {
+	part('mine', 'enter')
+	find('top').textContent = '上世界榜'
+	find('mine').textContent = `${MODES[game.mode][1]} · ${told(game.mode, game.facts)}`
+	find('nick').value ||= player.name ?? ''
+	find('send').textContent = game.place ? '改名' : '上榜'
+	if (error) trouble(error)
+	if (!touch) find('nick').focus() // On a phone the keyboard would hide the rest at once.
+}
+
+async function submit() {
+	const played = game
+	const name = (find('enter').hidden ? player.name : find('nick').value).trim()
+	if (!name || [...name].length > 12) return askName({words: name ? '名字最多 12 个字。' : '先起个名字。'})
+	const now = ++turn
+	if (!find('enter').hidden) find('send').disabled = true
+	else {
+		part('placed')
+		place('正在上榜…')
+	}
+	find('trouble').hidden = true
+	try {
+		// Kept before it is sent: if only the answer gets lost, the player can still be taken off.
+		player.key ??= [...crypto.getRandomValues(new Uint8Array(16))].map((byte) => byte.toString(16).padStart(2, '0')).join('')
+		player.on = true
+		remember()
+		const answer = await ask('', {action: 'submit', mode: played.mode, key: player.key, name, game: played.facts})
+		player.name = answer.row?.name ?? name
+		remember()
+		played.place = answer.place
+		offer()
+		if (now !== turn) return
+		find('nick').blur()
+		find('nick').value = ''
+		await list(played.mode, answer)
+	} catch (error) {
+		if (now !== turn) return
+		if (['bad_name', 'bad_game'].includes(error.code)) return askName(error)
+		find('send').disabled = false
+		if (find('enter').hidden) part()
+		trouble(error, submit)
+	}
+}
+
+/** One of the three lists. `own` is the answer that already says where this player is. */
+async function list(mode, own) {
+	const now = ++turn
+	shownMode = mode
+	find('top').textContent = '世界榜'
+	part('modes', 'placed', ...player.on ? ['off'] : [], ...game?.place && game.mode === mode ? ['rename'] : [])
+	for (const button of find('modes').children) button.setAttribute('aria-pressed', button.value === mode)
+	find('rows').replaceChildren()
+	const say = () => place(`世界第 ${own.place} 名`, `共 ${own.total} 人${own.better === false ? '，这局没超过你以前的成绩' : ''}`)
+	own ? say() : place('正在看榜…')
+	try {
+		const [board, mine] = await Promise.all([ask('?mode=' + mode),
+			own ?? (player.on && player.key ? ask('', {action: 'me', mode, key: player.key}).catch(() => null) : null)])
+		if (now !== turn) return
+		own = mine?.place ? mine : null
+		if (own) say()
+		else place(board.rows.length ? '' : '还没有人上榜', board.rows.length ? `共 ${board.total} 人` : '')
+		fillRows(mode, board.rows, own && {...own.row, place: own.place})
+	} catch (error) {
+		if (now !== turn) return
+		if (!own) find('placed').hidden = true
+		trouble(error, () => list(mode, own))
+	}
+}
+
+/** What players have written only ever goes in as text. */
+function fillRows(mode, rows, own) {
+	const same = (row) => own && ['place', 'name', 'mech', 'stage', 'kills', 'seconds', 'when'].every((key) => row[key] === own[key])
+	const line = (row, mine, far) => {
+		const item = document.createElement('li')
+		item.classList.toggle('mine', mine)
+		item.classList.toggle('far', far)
+		for (const [tag, text] of [['b', row.place], ['i', row.mech], ['span', row.name], ['em', told(mode, row)]]) item.appendChild(document.createElement(tag)).textContent = text
+		return item
+	}
+	const mine = rows.findIndex(same)
+	find('rows').replaceChildren(...rows.map((row, i) => line(row, i === mine, false)), ...own && mine < 0 ? [line(own, true, true)] : [])
+	find('rows').scrollTop = 0
+	find('rows').querySelector('.mine')?.scrollIntoView({block: 'nearest'})
+}
+
+/** Asks once more, then takes the player off all three lists. */
+async function leave() {
+	if (find('stay').hidden) {
+		find('small').textContent = '三个榜上都会撤下。'
+		find('off').textContent = '撤下'
+		find('stay').hidden = false
+		return
+	}
+	const now = ++turn
+	find('off').disabled = true
+	find('trouble').hidden = true
+	try {
+		await ask('', {action: 'remove', key: player.key})
+		delete player.key
+		player.on = false
+		remember()
+		if (game) game.place = 0
+		offer()
+		if (now !== turn) return
+		await list(shownMode)
+		if (turn === now + 1) find('small').textContent = '已经撤下了。'
+	} catch (error) {
+		if (now !== turn) return
+		find('off').disabled = false
+		trouble(error, leave)
+	}
+}
+
+/** While it is open everything behind it is out of reach, also for the keyboard: that is what a modal dialog does. */
+function openSheet() {
+	sheet.showModal()
+	fit()
+	if (!game) list(shownMode)
+	else if (game.place) list(game.mode)
+	else if (player.name) submit()
+	else askName()
+}
+
+/** The keyboard of a phone takes the lower half, and Safari moves the page. */
+function fit() {
+	const view = window.visualViewport
+	if (!sheet.open || !touch || !view) return
+	sheet.style.setProperty('--top', view.offsetTop + 'px')
+	sheet.style.setProperty('--high', view.height + 'px')
+	sheet.classList.toggle('tight', view.height < 230)
+}
+
+for (const [mode, [words]] of Object.entries(MODES)) {
+	const button = document.createElement('button')
+	button.type = 'button'
+	button.value = mode
+	button.textContent = words
+	button.onclick = () => list(mode)
+	find('modes').append(button)
+}
+find('look').onclick = find('rank').onclick = openSheet
+find('shut').onclick = () => sheet.close()
+find('retry').onclick = () => { find('trouble').hidden = true; repeat() }
+find('enter').onsubmit = (event) => { event.preventDefault(); submit() }
+find('rename').onclick = () => { turn++; find('nick').value = ''; askName() }
+find('off').onclick = leave
+find('stay').onclick = () => { find('stay').hidden = true; find('off').textContent = '从榜上撤下我'; find('small').textContent = '只提交昵称和这局成绩' }
+sheet.addEventListener('click', (event) => { // Beside it.
+	const box = sheet.getBoundingClientRect()
+	if (event.target === sheet && event.detail && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) sheet.close()
+})
+sheet.addEventListener('close', () => {
+	turn++
+	shut = performance.now()
+	find('nick').blur()
+	window.scrollTo(0, 0) // Safari leaves the page where the keyboard had pushed it.
+	if (running && find('cover').hidden) canvas.focus()
+})
+for (const name of ['resize', 'scroll']) window.visualViewport?.addEventListener(name, fit)
+
+// The game behind the sheet keeps its size while the keyboard comes and goes.
+let shut = -Infinity // When the sheet was closed.
+const height = touch && Object.getOwnPropertyDescriptor(window, 'innerHeight')?.get
+if (height) {
+	let wide = 0, high = 0
+	Object.defineProperty(window, 'innerHeight', {configurable: true, get: () => {
+		if (!sheet.open && performance.now() - shut > 700 || innerWidth !== wide) {
+			wide = innerWidth
+			high = height.call(window)
+		}
+		return high
+	}})
+}
+
+/** An address that ends in #board, like the button in 仁熙游戏厅: the board opens while the game is still loading. */
+function linked() {
+	if (location.hash === '#board' && !sheet.open && (!running || stood === 'title')) openSheet()
+}
+window.addEventListener('hashchange', linked)
+linked()
+
+/* ---- An address that ends in ?info: a line that says enough about a problem for one picture of the screen. ---- */
+
+function inform() {
+	let fault = '', pictures = 0, since = performance.now()
+	const note = (what) => { fault = String(what?.message ?? what).slice(0, 160) }
+	const real = console.error
+	console.error = (...all) => { note(all.map((one) => one?.message ?? one).join(' ')); real.apply(console, all) }
+	window.addEventListener('error', (event) => note(event.message))
+	window.addEventListener('unhandledrejection', (event) => note(event.reason))
+	const count = () => { pictures++; requestAnimationFrame(count) }
+	count()
+	const system = navigator.userAgent.match(/(?:iPhone OS|CPU OS|Android) [\d_.]+/)?.[0] ?? ''
+	find('info').hidden = false
+	setInterval(() => {
+		const now = performance.now()
+		const size = [canvas.width, canvas.height].map((side) => Math.round(side * battle.scale)).join('x')
+		find('info').textContent = `${Math.round(pictures * 1000 / (now - since))} fps · 3D ${size} / ${canvas.width}x${canvas.height} · ${innerWidth}x${innerHeight} · lean ${battle.lean}, ended ${kept(FELL)} · kept ${lasting} · ${system} · ${FILES.folder.slice(-4)} · ${fault || 'no error'}`
+		pictures = 0
+		since = now
+	}, 1000)
+}
+if (battle.info) inform()
+
+/* ---- Is this the right machine? ---- */
+
+function webgl2() {
+	try { return Boolean(document.createElement('canvas').getContext('webgl2')) } catch { return false }
+}
+
+function begin() {
+	if (!window.WebAssembly || !window.DecompressionStream || !webgl2()) {
+		skip()
+		notice(touch ? '这个浏览器打不开游戏。请换新版的 Safari 或 Chrome 打开这个网址。' : '这个浏览器打不开游戏（需要 WebGL 2）。请用新版的 Chrome、Edge、Firefox 或 Safari，并打开硬件加速。', '', null)
+		return
+	}
+	const fell = touch ? spare() : 0
+	if (fell > 1 || location.hash === '#board') skip()
+	if (fell) find('spared').hidden = false
+	// Not again and again without being asked.
+	if (fell > 1) notice('手机内存不够，游戏被浏览器关掉了。请关掉别的网页和应用，再试一次。', '再试一次', load)
+	else arrived.then(load)
+}
+
+find('start').onclick = () => start(false)
+find('full').onclick = () => start(true)
+begin()
+</script>
+</body>
+</html>
