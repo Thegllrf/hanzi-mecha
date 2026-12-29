@@ -1,7 +1,9 @@
-The two fonts in this folder are changed versions of fonts by Adobe and Google, from
+The fonts in this folder are changed versions of fonts by Adobe and Google, from
 https://github.com/notofonts/noto-cjk/releases (reduced to fewer characters, renamed, other line height):
 
 Glyph Siege Sans (sans.ttf), from Noto Sans SC 2.004
+  (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Glyph Siege Sans JA (sans_ja.ttf), Glyph Siege Sans KO (sans_ko.ttf), from Noto Sans JP and Noto Sans KR 2.004
   (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 Glyph Siege Serif (serif.otf), from Noto Serif SC 2.003
   (c) 2017-2024 Adobe (http://www.adobe.com/).

@@ -574,6 +574,31 @@ function art(input){
   ['....kkkk....','...khhhhk...','..khhhhhhk..','..khsssshk..','..khksskhk..','..khsssshk..','..khsmmshk..','..khksskhk..','...kksskk...','..kkwsswkk..','.kddwwwwddk.','.kdddwwdddk.','.kdkddddkdk.','.kdkddddkdk.','.kdkyyyykdk.','.kskddddksk.','.kkkddddkkk.','...kddddk...','..kdlddldk..','..kdlddldk..','..kdlddldk..','..kdlddldk..','..kddddddk..','..kkkkkkkk..','...kskksk...','...kskksk...','...kskksk...','...kskksk...','...kskksk...','...kbkkbk...','..kbbkkbbk..','..kkkkkkkk..'].forEach((line,j)=>[...line].forEach((k,i)=>{
    const c={k:d,h:'#5a3a4d',s:'#ffd9bd',m:'#b8455c',d:'#3f9fcf',l:'#a9e4ff',w:white,y,b:'#6b3450'}[k];if(c)r(26+i,8+j,1,1,c)}));
   stroke(37,20,47,25,white,1);box(46,23,13,9,white,1);r(48,25,9,1,burg);r(48,27,6,1,burg);for(let i=0;i<3;i++)r(5+i*3,30-i*2,2,8+i*2,'#ffe9a6');break;
+ case 'snow':
+  // 雪球从坡上滚下来，越滚越大，卷进去的是钞票和硬币。
+  for(let x=0;x<W;x++){const h=13+Math.floor(x*.42);r(x,h-1,1,1,d);r(x,h,1,H,white);r(x,h+4,1,H,'#dcecff');r(x,h+11,1,H,silver)}
+  dot(7,11,3,d);dot(7,11,2,white);dot(19,13,5,d);dot(19,13,4,white);r(18,15,5,2,silver);
+  stroke(3,3,10,5,white,1);stroke(13,3,24,6,white,1);stroke(1,7,3,8,white,1);
+  stroke(30,5,24,1,d,7);stroke(30,5,25,2,m,5);stroke(57,9,62,5,d,7);stroke(57,9,61,6,m,5);
+  dot(44,20,17,d);dot(44,20,16,white);
+  for(let i=0;i<200;i++){const a=.15+i*.03,q=15.4-i*.068;if(q>1.5)r(Math.round(44+q*Math.cos(a)),Math.round(20+q*Math.sin(a)),2,1,i%9<6?'#a9c4ee':silver)}
+  for(let i=0;i<30;i++){const a=.2+i*.05;r(Math.round(44+15*Math.cos(a)),Math.round(20+15*Math.sin(a)),2,2,'#a9c4ee')}
+  coin(33,32,4);coin(58,28,3);star(37,10,2,'#fffef9');break;
+ case 'rich':
+  // 咱爸的脸长在取款机上。
+  box(13,2,38,39,navy,2);r(15,4,34,3,blue);box(19,8,26,18,aqua,2);
+  r(25,11,14,13,d);r(26,12,12,11,sand);r(25,10,14,4,d);r(27,9,10,2,plum);r(25,15,6,4,d);r(33,15,6,4,d);r(31,16,2,1,d);r(27,16,2,1,white);r(35,16,2,1,white);
+  r(29,20,6,2,plum);r(30,22,4,1,z);
+  box(18,28,28,5,d,1);r(20,30,24,1,silver);for(let i=0;i<3;i++){box(20+i*8,30+i%2,8,9,m,1);r(22+i*8,33+i%2,4,2,w)}
+  coin(8,33,4);coin(56,30,4);coin(6,24,2);coin(58,20,3);star(55,8,3);break;
+ case 'lunch':
+  // 一份牛排，一张账单。
+  r(0,31,W,11,burg);r(0,31,W,2,z);for(let i=0;i<8;i++)r(i*8+2,34,4,8,'#7d2a3d');
+  oval(30,26,24,11,d);oval(30,25,23,10,white);oval(30,25,18,7,silver);
+  oval(29,23,13,6,d);oval(29,22,12,5,'#8a3f2c');oval(27,21,8,3,'#b85a3c');for(let i=0;i<4;i++)stroke(20+i*5,24,24+i*5,18,plum,1);
+  dot(43,26,2,g);dot(40,29,2,g);dot(17,28,2,y);
+  for(let i=0;i<3;i++)r(1+i*3,15,2,8,silver);r(1,22,8,2,silver);r(4,24,2,15,silver);
+  box(45,2,16,21,w,2);r(48,5,9,1,burg);r(48,8,6,1,dark);r(48,11,8,1,dark);r(50,14,6,6,z);r(52,13,2,8,z);r(51,16,4,1,w);break;
  case 'reign':
   dot(32,27,12,d);dot(32,27,10,sand);r(24,24,6,2,d);r(35,24,6,2,d);r(26,27,3,2,d);r(36,27,3,2,d);for(let i=0;i<7;i++)r(27+Math.floor(i/2),33+i,11-2*Math.floor(i/2),1,d);r(29,32,7,1,z);
   box(22,9,21,8,d,1);r(23,10,19,6,burg);box(11,4,43,6,d,1);r(12,5,41,2,y);
@@ -708,6 +733,9 @@ const says={
  beam:['小魔鬼，妳得罪大天使了！我要发射光束了。','情人节，早上四点五十五分发的。'],
  edict:['从今天开始，我把我的娃娃扔了！','一分半钟后：“你们有没有看到我的圣旨啊！”'],
  doll:['娃娃不好用！太重！','九秒前他说：“都说了，我早扔了。”'],
+ snow:['复利10%很强的了。','一个半月后他给自己算财富自由，按那个算法，年化要 12%。'],
+ rich:['我有一个富爸爸可以被我变现。','五个月后：“确实，真富爸爸不会这样养。”'],
+ lunch:['巴菲特的午餐收费多少来着？','群友想见他，要先付两千。八秒后他说：“我暂时比他低一些。”'],
  reign:['我摊牌了，我是秦始皇！',''],
  mirror:['反弹给你啊，有没有口德。',''],
  over:['我超预算了，口亨。','前一天他说：“没有预算乱花钱的男人是坏人。”'],
@@ -774,7 +802,11 @@ const signature=[
  ['fame','流量变米',1,'人情',{attack:9,loot:8,gone:true},{attack:13,loot:10}],
  ['twice','行，双标',1,'人情',{formGuard:4,lasting:true},{formGuard:6}],
  // 圣旨说扔了，下一场又在牌组里。
- ['doll','硅胶娃娃',3,'人情',{guard:22},{guard:30}]
+ ['doll','硅胶娃娃',3,'人情',{guard:22},{guard:30}],
+ // 复利、咱爸和巴菲特。票是路演赢来的那种，午餐要自己掏。
+ ['snow','滚雪球',1,'手艺',{attack:5,roll:1},{attack:7}],
+ ['rich','变现富爸爸',0,'人情',{energy:1,cash:6,gone:true},{energy:2}],
+ ['lunch','巴菲特午餐',1,'排场',{fee:4,power:2,draw:2},{power:3}]
 ];
 // 对手塞进牌堆的废牌，只在当场有效，不进奖励。
 const trash=[
@@ -782,12 +814,12 @@ const trash=[
  ['seen','已读不回',0,'吐槽',{fade:true,dead:true}]
 ];
 const empty={attack:0,guard:0,heal:0,draw:0,dot:0,power:0,chain:0,stash:0,focus:0,rupture:0,form:'',
- times:0,vuln:0,weak:0,halo:0,purge:0,thorn:0,energy:0,owe:0,again:0,later:0,pass:0,loot:0,lost:0,hoard:0,goneGuard:0,goneDraw:0,haloTurn:0,formGuard:0,toss:0};
+ times:0,vuln:0,weak:0,halo:0,purge:0,thorn:0,energy:0,owe:0,again:0,later:0,pass:0,loot:0,lost:0,hoard:0,goneGuard:0,goneDraw:0,haloTurn:0,formGuard:0,toss:0,cash:0,fee:0,roll:0};
 const tag=k=>k.tag==='吐槽';
 function copyForTower(record,boost){
  const base=record.id;
- const rarity=['crew','ribbon','launch','boss','purge','save','reign','roster'].includes(base)?'典藏':
-  ['relay','press','stage','deposit','snake','lake','mecha','check','sleep','tea','audit','quiet','spin','edict','refuse','mirror','over','again','bleed','pass','fame','twice','doll'].includes(base)?'稀有':'普通';
+ const rarity=['crew','ribbon','launch','boss','purge','save','reign','roster','rich'].includes(base)?'典藏':
+  ['relay','press','stage','deposit','snake','lake','mecha','check','sleep','tea','audit','quiet','spin','edict','refuse','mirror','over','again','bleed','pass','fame','twice','doll','snow','lunch'].includes(base)?'稀有':'普通';
  function variant(upgraded){
   const [say,note]=says[base];
   const k={...empty,...record,...(upgraded?boost:null),base,upgraded,rarity,say,note};
@@ -803,6 +835,8 @@ function copyForTower(record,boost){
   else if(k.purge===99)effect(1,'每张攻'+k.attack,'把其余手牌全部拉黑，每张造成 '+k.attack+' 点伤害');
   else if(k.times)effect(1,'攻'+k.attack+'×'+k.times,'造成 '+k.attack+' 点伤害，连打 '+k.times+' 下');
   else effect(k.attack,'攻'+k.attack,'造成 '+k.attack+' 点伤害');
+  effect(k.roll,'打完翻倍','复利：每打一次，这一场里它的伤害就翻一倍，最多翻三次');
+  effect(k.fee,'花'+k.fee+'票','要付 '+k.fee+' 票才能打出');
   effect(k.lost,'越亏越高','自己每亏 '+k.lost+' 血，伤害再 +1');
   effect(k.later,'下轮炸'+k.later,'下一轮开始时造成 '+k.later+' 点伤害');
   effect(k.guard,'盾'+k.guard,'获得 '+k.guard+' 点护盾');
@@ -818,6 +852,7 @@ function copyForTower(record,boost){
   effect(k.purge===1,'拉黑1张','拉黑手里 1 张牌，先挑吐槽，没有就挑最左边那张。拉黑的牌本场不再出现');
   effect(k.thorn,'反弹'+k.thorn,'对方每打一下，自己吃 '+k.thorn+' 点');
   effect(k.energy,'+'+k.energy+'费','这一轮多 '+k.energy+' 费');
+  effect(k.cash,'+'+k.cash+'票','马上到手 '+k.cash+' 票');
   effect(k.owe,'下轮−'+k.owe+'费','下一轮少 '+k.owe+' 费');
   effect(k.again,'下击×2','这一轮下一张攻击牌的伤害打两遍');
   effect(k.pass,'免死','下一次掉血直接免掉');
@@ -1257,7 +1292,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   const beasts={lobby:'石像守门人',audit:'吃票的宝箱',review:'蒙眼大法师',partner:'喷火的黄金鹅',elite:'黑甲审判官',roof:'三首恶龙'};
   const heads=f=>Math.ceil(3*f.hp/f.max);
   // 旁人的话都是群友说过的。
-  const murmurs=['少在这发癫了。','这是真人么？','有病是吧？','仁熙这是人类的操作吗？','没法吐槽。','我不行了。'];
+  const murmurs=['少在这发癫了。','这是真人么？','有病是吧？','仁熙这是人类的操作吗？','没法吐槽。','我不行了。','巴菲特和马斯克也是仁熙家族的。','穷爸爸到底在哪啊？'];
   const rally=[
     ['三首恶龙倒下了','金光大作，王座就在眼前。','颤抖吧，凡人们！','发癫'],
     ['他举起了剑','没有人拦他。','我的帝国版图是整个地球，谢谢。','再发一会儿'],
@@ -1290,9 +1325,9 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   ];
   // 名字、打法、起手牌、战后更容易碰到的牌。
   const schools=[
-    ['连珠炮','先铺垫，再用「我人还活着」收尾。',['pitch','lips','turn','rebut','relay'],['lips','again','loan','rebut','relay','bleed']],
+    ['连珠炮','先铺垫，再用「我人还活着」收尾。',['pitch','lips','turn','rebut','relay'],['lips','again','loan','rebut','relay','bleed','rich']],
     ['舆论战','让对方背上质疑，再用「你去过几家LV」引爆。',['leak','leak','audit','press','timid'],['crack','timid','leak','press','audit','mirror']],
-    ['长线派','打出能力叠加攻力，留一张大牌等蓄费。',['deposit','ribbon','stage','wait','crew'],['save','over','wait','crew','ribbon','stage','mirror']],
+    ['长线派','打出能力叠加攻力，留一张大牌等蓄费。',['deposit','ribbon','stage','wait','crew'],['save','over','wait','crew','ribbon','stage','mirror','snow','lunch']],
     ['登基派','攒满 10 点光环进大帝形态，那一轮打人三倍。',['beam','beam','glow','edict','doll'],['glow','beam','edict','doll','reign','again','lips','twice']],
     ['黑名单','把手牌拉黑换护盾，最后一口气全拉黑。',['mute','mute','refuse','fickle','purge'],['mute','refuse','roster','purge','fickle','fame','pass']]
   ];
@@ -1305,8 +1340,8 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   };
   // 躁形态是资本家，郁形态是人民的人。两边都是他自己的话，一样理直气壮。
   const formLines={
-    up:['资本家就是最伟大的人。','你骂资本家，只是仇富心态作祟罢了。','我要榨干美国资本家的米。'],
-    down:['我的共产主义镰刀饥渴难耐。','我会给人民发钱。其他的资本家不会。','我的初心是为了毁灭资本主义世界，谢谢。'],
+    up:['资本家就是最伟大的人。','你骂资本家，只是仇富心态作祟罢了。','我要榨干美国资本家的米。','我不需要懂金融，我只需要懂巴菲特。'],
+    down:['我的共产主义镰刀饥渴难耐。','我会给人民发钱。其他的资本家不会。','我的初心是为了毁灭资本主义世界，谢谢。','别整天用钱来量化所有的工作。'],
     out:['不聊了，没意思，都是口嗨。'],
     king:['颤抖吧，凡人们！愚蠢的人类啊！','我要颁布圣旨了。']
   };
@@ -1348,7 +1383,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   // 对方这一轮每下打多少，和一共打多少。
   const each=(f,hit=f.hit)=>hit?Math.floor((hit+f.rage)*taken(f)):0;
   const incoming=g=>{const f=g.fight,sum=each(f)*swings(f);return sum?Math.max(0,sum-(double(g)?2:0)):0};
-  const counters=['wall','rage','foeVuln','foeWeak','vuln','weak','glow','thorn','again','later','pass','owe','hoard','goneGuard','goneDraw','haloTurn','formGuard','fan','hush'];
+  const counters=['wall','rage','foeVuln','foeWeak','vuln','weak','glow','thorn','again','later','pass','owe','hoard','goneGuard','goneDraw','haloTurn','formGuard','fan','hush','rolled'];
   function shift(f,to){
     // 郁形态的费用在离开时才给。
     const from=f.form||'',next=to==='out'?'':to;
@@ -1457,11 +1492,14 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   }
   // X 费牌花光剩下的费用，至少要有 1 费。
   const price=(f,x)=>x.x?Math.max(1,f.charge):x.cost;
-  const playable=(f,x)=>!x.dead&&price(f,x)<=f.charge;
+  // 午餐要付票，兜里不够就打不出。
+  const playable=(f,x,money=Infinity)=>!x.dead&&price(f,x)<=f.charge&&(x.fee|0)<=money;
+  // 复利：打过几次就翻几番，三番封顶。
+  const fold=f=>2**Math.min(3,f.rolled);
   function forecast(g,x){
     const f=g.fight,times=(x.x?f.charge:x.purge===99?Math.max(0,f.hand.length-1):x.times||1)*(x.attack?1+f.again:1);
     const k=(f.form==='king'?3:f.form==='up'?2:1)*(f.foeVuln?1.5:1)*(f.weak?.75:1);
-    const one=x.attack?x.attack+f.power+Number(double(g))+(x.lost?Math.floor((g.max-g.hp)/x.lost):0):0;
+    const one=x.attack?x.attack*(x.roll?fold(f):1)+f.power+Number(double(g))+(x.lost?Math.floor((g.max-g.hp)/x.lost):0):0;
     const extra=(x.attack?f.boost:0)+(x.chain||0)*f.played+(x.rupture||0)*f.dot;
     const raw=times?Math.floor(one*k)*times+Math.floor(extra*k):0;
     const heal=Math.min(x.heal,g.max-g.hp),combo=!f.combo&&f.last===x.tag&&!x.trash;
@@ -1469,9 +1507,10 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   }
   function play(g,i,kit){
     const f=g.fight,x=kit.byId[f.hand[i]];
-    if(!x||!playable(f,x))return null;
+    if(!x||!playable(f,x,g.money))return null;
     const {raw,heal,combo}=forecast(g,x),before=heads(f),shell=f.guard;
     if(x.attack){f.boost=0;f.again=0}
+    f.rolled+=x.roll|0;g.money+=(x.cash|0)-(x.fee|0);
     g.hp+=heal;const damage=strike(f,raw);f.charge-=price(f,x);f.guard+=x.guard;f.played++;
     if(combo){f.combo=true;f.charge++}
     f.charge+=x.energy;f.foeVuln+=x.vuln;f.foeWeak+=x.weak;
@@ -1490,7 +1529,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     const old=f.cycles,n=draw(g,x.draw+gone*f.goneDraw),guard=f.guard-shell;
     if(x.lasting)f.active.push(x.id);else if(!x.gone)f.used.push(x.id);
     const calm=Boolean(form&&from==='down');
-    const acts=[damage?'伤害 '+damage:raw?'被对方的盾挡住':'',guard?'盾 +'+guard:'',heal?'回血 '+heal:'',x.draw||n?'抽 '+n:'',x.dot?'质疑 +'+x.dot:'',x.vuln?'对方破防':'',x.weak?'对方心虚':'',out?'扔了 '+out+' 个娃娃':'',x.halo?'光环 '+f.glow+'/10':'',gone?'拉黑 '+gone+' 张':'',x.power?'攻力 +'+x.power:'',x.thorn?'反弹 +'+x.thorn:'',x.energy?'+'+x.energy+' 费':'',x.focus?'下轮 +'+x.focus+' 费':'',x.stash?'可留 '+f.stash+' 张':'',combo?'连招 +1 费':'',form?(forms[form]?.[0]||'冷静了'):'',calm?'返 2 费':'',f.cycles>old?'洗牌':''].filter(Boolean);
+    const acts=[damage?'伤害 '+damage:raw?'被对方的盾挡住':'',guard?'盾 +'+guard:'',heal?'回血 '+heal:'',x.draw||n?'抽 '+n:'',x.dot?'质疑 +'+x.dot:'',x.vuln?'对方破防':'',x.weak?'对方心虚':'',out?'扔了 '+out+' 个娃娃':'',x.halo?'光环 '+f.glow+'/10':'',gone?'拉黑 '+gone+' 张':'',x.power?'攻力 +'+x.power:'',x.thorn?'反弹 +'+x.thorn:'',x.energy?'+'+x.energy+' 费':'',x.cash?'+'+x.cash+' 票':'',x.fee?'−'+x.fee+' 票':'',x.roll?'雪球 ×'+fold(f):'',x.focus?'下轮 +'+x.focus+' 费':'',x.stash?'可留 '+f.stash+' 张':'',combo?'连招 +1 费':'',form?(forms[form]?.[0]||'冷静了'):'',calm?'返 2 费':'',f.cycles>old?'洗牌':''].filter(Boolean);
     g.log=x.name+' · '+(acts.join('，')||'已打出');
     const head=fallen(f,before);
     if(!f.hp){f.loot=x.loot;victory(g,kit)}
@@ -1567,7 +1606,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     function pick(id,i,action,label,disabled=false,active=false){
       const card=byId[id],held=action==='play'&&g.fight.keep.includes(i);
       return '<button type="button" data-card="'+id+'" data-ct="'+action+'" data-arg="'+i+'" class="ct-card'+(active?' ct-selected':'')+'" '+(disabled?'disabled':'')+'>'+
-        kit.html(id,{compact:true})+'<small class="ct-kind" style="color:'+card.color+'">'+(held?'◆ 已留':card.tag)+'</small>'+(label?'<strong>'+label+'</strong>':'')+'</button>';
+        kit.html(id,{compact:true,description:card.roll&&action==='play'?'攻'+card.attack*fold(g.fight)+(g.fight.rolled<3?' 打完翻倍':' 封顶'):null})+'<small class="ct-kind" style="color:'+card.color+'">'+(held?'◆ 已留':card.tag)+'</small>'+(label?'<strong>'+label+'</strong>':'')+'</button>';
     }
     const route=()=>'<div class="ct-route">'+paths.map((_,i)=>'<i class="'+(i<g.floor-1?'past':i===g.floor-1?'now':'')+'">'+(i+1)+'F</i>').join('')+'</div>';
     function top(){
@@ -1590,8 +1629,8 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     function fight(){
       const f=g.fight,hit=incoming(g),raw=Math.max(0,hit-f.guard),cut=shield(g)?Math.floor(raw/2):raw,net=f.pass?0:cut,lethal=f.dot>=f.hp,form=forms[f.form];
       const color=net===0||lethal?'safe':net>=g.hp?'danger':'';
-      const cheap=f.hand.some(id=>playable(f,byId[id])&&!byId[id].trash),now=move(f);
-      const mine=[f.vuln&&['bad','破防 '+f.vuln],f.weak&&['bad','心虚 '+f.weak],(f.glow||f.haloTurn)&&['glow','光环 '+f.glow+'/10'],f.power&&['','攻力 +'+f.power],f.boost&&['','首击 +'+f.boost],f.again&&['','下击 ×'+(1+f.again)],f.thorn&&['','反弹 '+f.thorn],f.pass&&['','免死 '+f.pass],f.later&&['','下轮炸 '+f.later],f.hoard&&['','盾不清'],f.goneGuard&&['','拉黑 +'+f.goneGuard+' 盾'],f.goneDraw&&['','拉黑抽 '+f.goneDraw],f.formGuard&&['','换形态 +'+f.formGuard+' 盾'],f.stash&&['','留牌 '+f.keep.length+'/'+f.stash],f.focus-f.owe&&['','下轮 '+(f.focus>f.owe?'+':'−')+Math.abs(f.focus-f.owe)+' 费']].filter(Boolean);
+      const cheap=f.hand.some(id=>playable(f,byId[id],g.money)&&!byId[id].trash),now=move(f);
+      const mine=[f.vuln&&['bad','破防 '+f.vuln],f.weak&&['bad','心虚 '+f.weak],(f.glow||f.haloTurn)&&['glow','光环 '+f.glow+'/10'],f.power&&['','攻力 +'+f.power],f.boost&&['','首击 +'+f.boost],f.again&&['','下击 ×'+(1+f.again)],f.thorn&&['','反弹 '+f.thorn],f.pass&&['','免死 '+f.pass],f.later&&['','下轮炸 '+f.later],f.rolled&&['','雪球 ×'+fold(f)],f.hoard&&['','盾不清'],f.goneGuard&&['','拉黑 +'+f.goneGuard+' 盾'],f.goneDraw&&['','拉黑抽 '+f.goneDraw],f.formGuard&&['','换形态 +'+f.formGuard+' 盾'],f.stash&&['','留牌 '+f.keep.length+'/'+f.stash],f.focus-f.owe&&['','下轮 '+(f.focus>f.owe?'+':'−')+Math.abs(f.focus-f.owe)+' 费']].filter(Boolean);
       const his=[f.wall&&['','盾 '+f.wall],f.rage&&['','攻力 +'+f.rage],f.foeVuln&&['good','破防 '+f.foeVuln],f.foeWeak&&['good','心虚 '+f.foeWeak],f.dot&&['good','质疑 '+f.dot]].filter(Boolean);
       const tags=(list,who)=>list.map(([c,t])=>'<b class="ct-mark'+(c?' ct-'+c:'')+(who?' ct-his':'')+'">'+(who?'敌 ':'')+t+'</b>').join('');
       const effects=(form?'<b class="ct-form-'+f.form+'">'+form[0]+'：'+form[2]+'</b>':'')+tags(mine)+tags(his,true);
@@ -1611,17 +1650,17 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       const f=g.fight,x=byId[f.hand[selected]],report=el.querySelector('.ct-report');
       if(!report)return;
       el.querySelectorAll('[data-ct=play]').forEach((b,i)=>{
-        b.classList.toggle('ct-selected',i===selected);b.classList.toggle('ct-costly',!playable(f,byId[f.hand[i]]));
+        b.classList.toggle('ct-selected',i===selected);b.classList.toggle('ct-costly',!playable(f,byId[f.hand[i]],g.money));
         b.setAttribute('aria-pressed',String(i===selected));
       });
       if(!x){
         report.innerHTML='<div>'+e(g.log)+'</div><small>'+(f.stash>f.keep.length?'点选手牌可保留到下轮。':quick&&!f.stash?'点牌立即打出，玩法里可关闭。':'点牌看效果，再点一次出牌。')+'</small>';return;
       }
-      const {raw,damage,times,heal,combo}=forecast(g,x),ok=playable(f,x),up=incoming({...g,fight:{...f,form:'up'}}),held=f.keep.includes(selected),canHold=held||f.keep.length<f.stash;
+      const {raw,damage,times,heal,combo}=forecast(g,x),ok=playable(f,x,g.money),up=incoming({...g,fight:{...f,form:'up'}}),held=f.keep.includes(selected),canHold=held||f.keep.length<f.stash;
       const info=[damage?'实伤 '+damage+(raw>damage?'（盾挡 '+(raw-damage)+'）':''):raw?'会被盾挡光':'',x.halo&&f.glow+x.halo+x.toss*dolls(f,kit)>=10&&f.form!=='king'?'进大帝形态':'',heal?'回 '+heal:'',combo?'连招 +1 费':'',x.form==='up'&&f.form!=='up'&&damage<f.hp?'这轮敌攻变 '+up:'',x.form&&x.form!=='down'&&f.form==='down'?'返 2 费':''].filter(Boolean);
       report.innerHTML='<div class="ct-read"><b>'+x.name+'</b>　'+x.detail+'</div><div class="ct-play-bar">'+
         '<strong>'+info.join(' · ')+'</strong>'+(canHold?btn('keep',held?'取消留牌':'留到下轮'):'')+
-        btn('fire',x.dead?'打不出去':!ok?'费用不足':'出牌 · '+price(f,x)+' 费','gold','',!ok)+'</div>';
+        btn('fire',x.dead?'打不出去':x.fee>g.money?'票不够':!ok?'费用不足':'出牌 · '+price(f,x)+' 费','gold','',!ok)+'</div>';
     }
     function library(){
       const editing=overlay==='upgrade',removing=overlay==='prune',viewing=overlay==='view',shop=g.phase==='shop';
@@ -1650,6 +1689,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
         ['躁和郁','躁形态是资本家：打人翻倍，挨打也翻倍。郁形态是无产斗士：平时没事，离开时返 2 费。同时只有一种形态，进大帝也算离开郁。'],
         ['拉黑','拉黑的牌本场不再出现，下一场回来。让你拉黑时先挑废牌，没有就挑最左边那张。「过期」的牌留在手里过轮就自动拉黑。'],
         ['圣旨和娃娃','「发布圣旨」把「硅胶娃娃」从手牌和牌堆里全扔掉，每个多攒 2 点光环。只扔得掉这一场，下一场它又回来。'],
+        ['票和复利','「变现富爸爸」每场给一次票，「巴菲特午餐」要付票。「滚雪球」每打一次，这一场里伤害翻一倍，最多翻三次，换一场从头滚。'],
         ['废牌','「群友吐槽」花 1 费才能拉黑，「已读不回」打不出去，占一个位置，轮末自己消失。'],
         ['反弹、免死、你等着','反弹：对方每打一下，自己先吃几点。免死：下一次掉血免掉。你等着：伤害到下一轮开始才炸。'],
         ['连招与连击','每轮首次连续打出同类牌返 1 费。连击牌另外按本轮已经打过的总张数加伤。'],
@@ -1793,7 +1833,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
         case 'back':overlay='';inspect=-1;break;
         case 'enter':enter(g,arg,kit);fx={kind:'deal',draw:g.fight?.hand.length};break;
         case 'play':
-          if((selected!==i&&(!quick||f.stash))||!playable(f,byId[f.hand[i]])){
+          if((selected!==i&&(!quick||f.stash))||!playable(f,byId[f.hand[i]],g.money)){
             selected=i;focusCard();return;
           }
           fx=play(g,i,kit);break;
@@ -1840,4 +1880,9 @@ ManorClimb.open({
   reward:async()=>'登顶成功！三个饭已经走远了。'
 });
 </script>
-</body></html>
+<script>
+if(location.origin==='https://renxijituan.com')addEventListener('load',()=>{
+  const tag=document.createElement('script');tag.type='module';tag.src='https://static.cloudflareinsights.com/beacon.min.js';
+  tag.dataset.cfBeacon=JSON.stringify({token:'7cd86314b0b84292a322fbe5cbcfd619',spa:false,send:{to:'https://play.renxijituan.com/cdn-cgi/rum'}});document.head.append(tag);
+});
+</script></body></html>
