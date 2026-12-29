@@ -72,6 +72,8 @@ dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3p
 .dk-solo.dk-plus>b{color:#9bffd0}
 .dk-solo.dk-card.dk-plus:after{content:"";height:40%;position:absolute;left:3%;right:3%;top:3px;pointer-events:none;background:linear-gradient(110deg,transparent 38%,#fefff56a 46%,#fff7caaa 48%,transparent 56%);background-size:300% 100%;background-position:0 0}
 @media(prefers-reduced-motion:no-preference){.dk-solo.dk-card.dk-plus:after{animation:dk-glint 5.1s ease-out infinite}@keyframes dk-glint{0%,64%{background-position:100% 0}93%,100%{background-position:0 0}}}
+/* 六个字的牌名在窄牌上横向收一点，字高不变。 */
+.dk-solo.dk-card>b s{display:inline-block;text-decoration:none}
 @container (max-width:125px){
  .dk-card.dk-solo>i,.dk-card.dk-solo>u{width:21px;height:21px;border-width:1px;font-size:14px}
  .dk-card.dk-solo>b{font-size:14px}
@@ -81,6 +83,7 @@ dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3p
  .dk-card.dk-solo>i,.dk-card.dk-solo>u{width:18px;height:18px;font-size:13px;border-width:1px}
  .dk-card.dk-solo>u{width:16px;height:16px}
  .dk-card.dk-solo>b{font-size:13px;letter-spacing:0}
+ .dk-solo.dk-card>b s{transform:scaleX(.86);margin:0 -7px}
  .dk-card.dk-solo>span{font-size:11px}
  .dk-card.dk-solo.dk-sm>span{gap:0 3px}
 }
@@ -91,6 +94,7 @@ dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3p
  .dk-card.dk-solo>i,.dk-card.dk-solo>u{width:16px;height:16px;font-size:12px}
  .dk-card.dk-solo>u{width:14px;height:14px}
  .ct-game .ct-hand .ct-card .dk-solo.dk-card>b,.dk-card.dk-solo>b{font-size:11px;letter-spacing:-.03em}
+ .dk-solo.dk-card>b s{transform:scaleX(.82);margin:0 -8px}
  .ct-game .ct-hand .ct-card .dk-solo.dk-card>span,.dk-card.dk-solo>span{font-size:10.5px}
 }
 @media(max-width:640px){
@@ -138,6 +142,7 @@ dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3p
 .ct-review>div>b{color:#ffe2a2}
 .ct-review .dk-card{flex:1;max-height:none}
 .ct-review.ct-single{max-width:236px;grid-template-columns:minmax(0,1fr)}
+.ct-origin{max-width:480px;margin:0 auto;padding:8px 14px;border-left:3px solid #ffd369;background:#1d1539;border-radius:4px 10px 10px 4px;color:#fff2cd;font-weight:800;line-height:1.5}.ct-origin small{display:block;color:#cfc0f5;font-size:12px;font-weight:650}
 .ct-library,.ct-hand{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .ct-hand{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;padding:3px 0}
 .ct-hand .ct-card{flex:1 1 0%;max-width:176px}
@@ -243,11 +248,11 @@ dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3p
 'use strict';
 const tints={话术:'#ff9268',排场:'#ffd369',手艺:'#72dafa',人情:'#74edba'};
 const cards=[
- ['pitch','画个大饼',1,6,0,0,0,'话术'],['ppt','百页路演',2,13,0,0,0,'话术'],['boss','董事长发言',3,22,0,0,0,'话术'],
- ['diploma','镀金证书',1,0,6,0,0,'排场'],['lake','湖景样板间',2,0,14,0,0,'排场'],['cap','空降校友',1,4,3,0,0,'排场'],
- ['check','BCC 抽查',2,9,5,0,0,'手艺'],['cart','奶奶推车',1,0,4,2,0,'人情'],['tea','湖畔下午茶',1,0,0,4,1,'人情'],
- ['fish','带薪摸鱼',0,0,2,0,1,'人情'],['snake','蛇形走位',1,4,0,0,1,'手艺'],['mecha','机甲施工',2,11,3,0,0,'手艺'],
- ['turn','加个需求',0,3,0,0,0,'话术'],['sleep','原地补觉',2,0,6,6,0,'人情'],['launch','原地上市',3,16,8,0,0,'排场'],['plan','连夜改图',1,0,3,0,2,'手艺']
+ ['pitch','只差融资',1,6,0,0,0,'话术'],['ppt','一字一千',2,13,0,0,0,'话术'],['boss','股东大会',3,22,0,0,0,'话术'],
+ ['diploma','学历报数',1,0,6,0,0,'排场'],['lake','堂哥大豪斯',2,0,14,0,0,'排场'],['cap','捐到清华认输',1,4,3,0,0,'排场'],
+ ['check','绝无减刑',2,9,5,0,0,'手艺'],['cart','奶奶也是股东',1,0,4,2,0,'人情'],['tea','红酒课回本',1,0,0,4,1,'人情'],
+ ['fish','总裁很忙',0,0,2,0,1,'人情'],['snake','只开兰博基尼',1,4,0,0,1,'手艺'],['mecha','我不用 AI',2,11,3,0,0,'手艺'],
+ ['turn','被我面试了',0,3,0,0,0,'话术'],['sleep','董事长睡懒觉',2,0,6,6,0,'人情'],['launch','登基称帝',3,16,8,0,0,'排场'],['plan','又延期了',1,0,3,0,2,'手艺']
 ].map(([id,name,cost,attack,guard,heal,draw,tag],icon)=>{
  const text=[attack&&'攻 '+attack,guard&&'防 '+guard,heal&&'回 '+heal,draw&&'抽 '+draw].filter(Boolean).join(' · ');
  return Object.freeze({id,name,cost,attack,guard,heal,draw,tag,icon,text,color:tints[tag]})
@@ -288,7 +293,7 @@ function art(input){
   }};
  const inset=(x,h,hue)=>{box(x,h,6,9,hue);r(x+1,h+1,4,1,w);r(x+3,h+2,1,6,plum)};
  for(let i=0;i<6;i++)r(0,i*7,W,7,pal[i]);
- if(['check','turn','pitch','rebut','mecha','press','crew','boss','ribbon','relay'].includes(id)){
+ if(['check','turn','pitch','rebut','mecha','press','crew','boss','ribbon','relay','launch'].includes(id)){
   burst(32,23);dot(32,23,19,pal[4]);dot(32,23,16,pal[5]);
  }else{
   const sx=card.icon%2?18:45;
@@ -303,7 +308,7 @@ function art(input){
  }
  for(let i=0;i<15;i++)r((i*13+card.icon*7)%W,(i*11+card.icon*5)%38,1,1,w);
  let floor=true;
- if(['lake','fish','cable','snake','cart'].includes(id)){
+ if(['lake','cart'].includes(id)){
   r(0,30,W,12,navy);r(0,31,W,2,blue);
   for(let j=0;j<16;j++)r((19*j)%W,32+(j*7)%10,4+(j%5),1,[blue,b,pal[4],aqua][j%4]);
   floor=false;
@@ -322,7 +327,8 @@ function art(input){
   box(12,8,40,25,w,2);r(14,10,36,4,z);r(16,11,9,1,white);
   dot(24,22,6,v);r(24,16,5,6,o);r(24,21,1,3,w);r(30,17,17,2,plum);
   for(let i=0;i<4;i++)r(32+i*4,26-2*i,3,3+i*2,[m,blue,z,o][i]);
-  stroke(47,22,55,34,d,2);dot(47,22,2,z);break;
+  stroke(47,22,55,34,d,2);dot(47,22,2,z);
+  coin(56,11,4);coin(8,33,4);break;
  case 'boss':
   box(20,8,24,21,sand,2);r(22,12,18,10,'#ffd09b');r(22,23,8,3,'#ffd09b');
   r(18,8,27,5,d);r(22,5,18,6,d);r(25,3,14,2,d);r(18,11,5,9,d);
@@ -347,14 +353,16 @@ function art(input){
   box(19,16,26,14,dark,2);r(21,25,21,3,v);r(22,27,12,1,purple);
   for(let i=-8;i<=8;i++){const dx=2*Math.abs(i);r(12+dx,15+i,41-2*dx,1,d)}
   for(let i=-6;i<=6;i++){const dx=2*Math.abs(i);r(16+dx,15+i,33-2*dx,1,i<0?v:dark)}
-  r(31,14,17,2,y);r(46,15,2,12,y);box(44,26,6,8,o);r(45,27,3,2,w);dot(32,15,2,y);r(31,14,2,1,w);break;
+  r(31,14,17,2,y);r(46,15,2,12,y);box(44,26,6,8,o);r(45,27,3,2,w);dot(32,15,2,y);r(31,14,2,1,w);
+  coin(12,30,4);coin(19,36,4);coin(27,38,3);coin(54,35,4);break;
  case 'check':
-  paper(16,8,26,28);
-  for(let y=13;y<=25;y+=4)r(21,y,15,1,plum);
-  stroke(34,25,45,34,d,7);stroke(35,26,46,35,burg,5);stroke(38,26,48,34,z,2);
-  dot(31,19,13,d);dot(31,19,11,y);dot(31,19,9,navy);dot(31,19,8,b);
-  stroke(24,18,29,12,aqua,2);r(30,13,3,8,d);r(30,23,3,3,d);
-  star(39,11,3);break;
+  box(13,6,38,32,plum,2);r(15,8,34,28,'#2b2046');
+  box(23,29,18,8,silver,1);r(24,32,16,2,plum);
+  dot(32,21,9,d);dot(32,21,8,sand);r(24,12,17,5,d);r(26,11,13,2,d);
+  r(27,20,3,2,d);r(35,20,3,2,d);r(28,22,1,6,b);r(36,22,1,6,b);r(30,27,6,1,d);r(29,28,1,1,d);r(36,28,1,1,d);
+  for(let x of [16,22,32,42,47]){r(x,8,2,28,d);r(x,8,1,28,silver)}
+  box(20,29,6,4,sand);box(39,29,6,4,sand);
+  box(42,2,13,12,w,2);r(46,4,5,1,burg);r(50,5,1,5,burg);r(47,7,4,1,burg);r(46,10,5,1,burg);break;
  case 'cart':
   for(let x of [21,40]){dot(x,34,5,d);dot(x,34,3,silver);dot(x,34,1,d)}
   for(let [x,h] of [[21,13],[29,16],[39,11]]){
@@ -364,23 +372,25 @@ function art(input){
   r(44,10,3,11,d);box(44,7,9,5,silver);
   for(let i=0;i<3;i++)r(5-i*2,20+i*4,6+2*i,1,white);break;
  case 'tea':
-  oval(32,34,19,4,d);oval(32,33,18,3,silver);r(20,32,22,2,white);
-  box(38,17,13,13,w,2);box(42,20,6,7,plum);
-  box(17,15,26,18,w,2);r(19,18,18,12,white);r(19,17,22,4,o);r(21,18,18,3,burg);
-  for(let i=0;i<3;i++){r(22+i*7,10,2,4,white);r(24+i*7,6,2,5,white)}
-  r(36,18,1,8,d);box(33,24,7,6,m);
-  r(25,26,5,2,z);r(26,28,3,1,z);r(27,29,1,1,z);break;
+  box(17,3,7,10,leaf,2);box(13,11,15,27,leaf,2);r(15,13,2,22,m);r(18,3,5,3,burg);
+  box(14,20,13,10,w,1);r(17,23,7,1,burg);r(17,26,5,1,burg);
+  for(let j=-4;j<=10;j++){const a=Math.round(Math.sqrt(104-j*j));r(41-a,15+j,2*a+1,1,d)}for(let j=-4;j<=8;j++){const a=Math.round(Math.sqrt(66-j*j));r(41-a,15+j,2*a+1,1,silver)}oval(41,11,9,2,d);oval(41,11,7,1,white);
+  for(let j=0;j<8;j++){const a=Math.round(Math.sqrt(64-j*j));r(41-a,15+j,2*a+1,1,j?burg:z)}
+  r(36,16,2,4,p);r(40,25,3,10,d);r(41,24,1,11,white);oval(41,36,8,2,d);oval(41,35,7,1,silver);
+  coin(55,30,4);coin(51,36,3);break;
  case 'fish':
-  for(let i=0;i<10;i++){r(10+i,12+i,2,22-i*2,d);if(i>0&&i<9)r(11+i,14+i,1,18-i*2,z)}
-  r(26,9,12,9,burg);oval(33,22,15,11,d);oval(33,22,13,9,z);oval(34,25,11,6,w);oval(34,22,11,5,z);
-  r(29,14,4,15,w);r(31,16,3,10,white);dot(41,20,3,d);r(40,18,2,2,white);r(44,24,4,1,d);
-  box(34,34,4,5,b);coin(30,7,4);break;
+  dot(17,29,8,d);dot(47,29,8,d);box(12,13,40,18,v,2);dot(17,28,6,v);dot(47,28,6,v);r(16,15,32,2,purple);
+  r(17,20,10,4,d);r(20,17,4,10,d);r(18,21,8,2,w);r(21,18,2,8,w);
+  dot(43,18,2,z);dot(47,22,2,y);dot(39,22,2,g);dot(43,26,2,b);
+  r(30,21,4,2,d);r(29,14,7,2,d);
+  box(29,1,7,5,burg);for(let i=0;i<7;i++)r(30-Math.min(i,2)+Math.max(0,i-4),6+i,5+2*Math.min(i,2)-2*Math.max(0,i-4),1,z);r(32,6,1,6,burg);break;
  case 'snake':
-  box(10,27,31,9,m,2);r(13,29,23,2,g);box(33,14,9,16,m,2);r(35,18,5,13,g);r(31,29,9,2,g);
-  box(25,6,22,16,g,2);r(27,8,18,2,'#c9ff65');r(27,18,18,2,w);
-  r(37,11,4,5,d);r(37,11,2,2,white);r(41,17,9,2,z);r(50,16,3,1,z);r(50,19,3,1,z);
-  for(let x=16;x<30;x+=5)r(x,31,2,2,leaf);
-  dot(18,17,5,burg);dot(18,16,4,z);r(16,14,2,2,w);r(18,8,2,5,d);r(20,9,4,2,g);break;
+  for(let i=0;i<4;i++)r(1+i*2,16+i*5,10-i,1,white);
+  for(let i=0;i<11;i++)r(25-i,12+i,17+Math.floor(i*2.1),1,d);
+  for(let i=0;i<9;i++)r(26-i,14+i,14+Math.floor(i*1.9),1,i<1?y:aqua);r(30,13,2,10,y);
+  r(6,22,52,11,d);r(8,24,48,7,y);r(8,24,46,2,w);r(8,29,49,2,o);r(3,17,12,3,d);r(4,17,10,2,o);r(9,19,2,4,d);
+  r(53,25,4,2,white);r(6,25,2,3,z);r(26,26,8,1,o);r(38,26,5,3,d);
+  for(let x of [17,46]){dot(x,32,6,d);dot(x,32,4,silver);dot(x,32,2,plum);r(x,29,1,7,white)}break;
  case 'mecha':
   box(15,13,34,20,blue,2);box(20,7,24,29,white,2);box(18,16,28,11,d,2);
   r(21,19,22,4,aqua);r(23,20,16,1,white);r(30,18,4,6,d);
@@ -388,11 +398,12 @@ function art(input){
    stroke(28,14,28+side*12,3,d,7);stroke(29,15,29+side*12,4,o,5);
    stroke(30,15,30+side*12,4,y,3);stroke(31,14,31+side*12,3,w)
   }
-  box(27,25,10,12,z,2);r(29,27,6,3,sand);r(21,29,4,3,navy);r(39,29,4,3,navy);break;
+  box(27,25,10,12,z,2);r(29,27,6,3,sand);r(21,29,4,3,navy);r(39,29,4,3,navy);
+  for(const [n,c] of [[2,burg],[1,z]])for(let i=0;i<90;i++){const a=i*Math.PI/45;dot(32+Math.round(18*Math.cos(a)),21+Math.round(18*Math.sin(a)),n,c)}stroke(19,9,44,33,burg,5);stroke(20,10,44,33,z,3);break;
  case 'turn':
-  box(18,7,25,30,white,2);r(20,9,21,5,navy);r(22,11,6,1,w);r(22,17,12,1,dark);r(22,21,14,1,dark);
-  dot(40,24,12,d);dot(40,24,10,z);dot(40,23,8,y);
-  r(38,16,4,15,w);r(33,21,14,4,w);r(34,22,12,1,white);r(39,17,1,13,white);break;
+  paper(13,5,27,33);box(17,10,11,11,b);dot(22,14,2,sand);r(19,17,7,3,navy);
+  r(30,12,6,1,dark);r(30,15,5,1,dark);r(30,18,6,1,dark);for(let i=0;i<4;i++)r(17,24+i*3,i===3?9:17,1,dark);
+  dot(43,28,10,d);dot(43,28,8,z);dot(43,27,7,p);r(37,31,13,2,z);stroke(38,23,46,31,white,3);stroke(46,23,38,31,white,3);break;
  case 'sleep':
   dot(40,11,8,y);dot(44,9,7,pal[1]);star(51,15);star(34,5,1);
   box(11,24,43,12,v,2);box(11,15,6,23,o);
@@ -400,68 +411,67 @@ function art(input){
   box(25,19,27,13,blue,2);r(28,21,20,4,b);r(12,35,4,4,d);r(49,35,4,4,d);
   star(33,26,2,w);star(43,23,2,w);break;
  case 'launch':
-  box(19,32,29,6,dark);
-  for(let i=0;i<4;i++){box(17+i*7,29-i*4,8,8+i*4,[purple,b,m,y][i]);r(19+i*7,30-i*4,4,1,white)}
-  stroke(11,27,24,14,d,6);stroke(24,14,32,21,d,6);stroke(32,21,46,7,d,6);
-  stroke(12,28,25,15,g,4);stroke(25,15,33,22,g,4);stroke(33,22,47,8,g,4);
-  box(39,6,14,6,g);box(47,7,6,12,g);r(41,7,10,2,w);coin(18,11,4);break;
+  r(8,36,48,4,burg);r(8,36,48,1,z);
+  box(21,12,22,24,burg,2);r(24,15,16,14,z);for(let i=0;i<3;i++)dot(27+i*5,20,1,y);
+  box(14,23,9,14,o,2);box(41,23,9,14,o,2);r(15,24,6,2,y);r(43,24,6,2,y);box(19,28,26,6,y,2);r(21,30,22,1,w);
+  for(let x of [22,30,38]){r(x-1,2,6,9,d);r(x,3,4,8,y);r(x,3,2,8,w)}r(20,7,24,7,d);r(21,8,22,5,y);r(21,8,22,1,w);dot(27,10,1,z);dot(32,10,1,b);dot(37,10,1,z);
+  star(51,10,3);star(12,13,3);break;
  case 'plan':
-  box(13,7,34,30,navy,2);r(15,9,30,26,blue);
-  for(let x=17;x<46;x+=5)r(x,9,1,26,b);
-  for(let j=11;j<35;j+=5)r(15,j,30,1,b);
-  box(18,12,20,16,navy);r(19,13,18,14,white);r(21,15,14,10,navy);
-  r(27,14,2,7,white);r(31,19,4,2,white);r(19,30,13,2,white);
-  box(13,5,5,32,silver);r(14,6,1,29,white);box(42,6,6,31,silver);
-  stroke(31,31,48,14,d,6);stroke(32,32,49,15,y,4);stroke(33,32,50,15,o,2);
-  r(30,35,3,3,burg);r(48,14,5,4,z);star(40,5);break;
+  box(12,7,36,31,w,2);r(14,9,32,7,z);r(14,9,32,2,p);for(let x of [19,39]){r(x-1,3,5,8,d);r(x,4,3,6,silver)}
+  for(let j=0;j<3;j++)for(let i=0;i<5;i++){r(17+i*6,19+j*6,5,5,'#e2cda7');if(j*5+i<8){stroke(17+i*6,19+j*6,21+i*6,23+j*6,z);stroke(21+i*6,19+j*6,17+i*6,23+j*6,z)}}
+  r(31,27,19,7,d);for(let i=0;i<9;i++)r(49+i,22+i,1,17-2*i,d);
+  r(32,28,18,5,o);r(32,28,18,2,y);for(let i=0;i<7;i++)r(50+i,24+i,1,13-2*i,i<3?y:o);break;
  case 'leak':
-  box(16,20,11,13,b,2);stroke(22,23,26,35,d,4);
-  for(let i=0;i<11;i++){r(24+i*2,18-i,3,9+i*2,d);r(24+i*2,20-i,3,5+i*2,i<7?white:silver)}
-  box(41,7,6,31,burg);r(42,9,2,25,z);r(19,22,5,3,aqua);
-  for(let i=0;i<3;i++)stroke(48,19+3*i,56,14+8*i,w,2);break;
+  paper(12,5,27,33);r(17,10,14,2,burg);for(let i=0;i<5;i++)r(17,15+i*4,[17,12,16,9,13][i],2,d);
+  arc(43,20,8,d);arc(43,20,7,d);arc(43,21,6,silver);arc(43,21,5,silver);r(35,20,3,5,d);r(49,20,3,5,d);r(37,20,2,5,silver);r(48,20,2,5,silver);
+  box(33,22,21,16,y,2);r(35,24,17,2,w);r(35,34,17,2,o);dot(43,28,2,d);r(42,29,3,5,d);break;
  case 'audit':
-  paper(13,9,27,27);r(17,13,18,3,navy);for(let j=0;j<2;j++)for(let i=0;i<4;i++)r(17+i*5,19+j*5,3,3,blue);
-  box(29,14,20,24,plum,2);r(32,17,14,5,aqua);r(39,19,6,1,leaf);
-  for(let j=0;j<3;j++)for(let i=0;i<3;i++)r(32+i*5,24+j*4,4,3,i===2?z:white);
-  dot(41,7,4,y);dot(43,5,4,pal[1]);break;
+  oval(27,23,18,9,d);oval(27,23,16,8,y);oval(26,20,13,5,sun);
+  for(let [x,h,c] of [[16,22,g],[20,18,o],[25,16,g],[29,20,z],[24,21,w],[34,19,g],[19,23,w],[31,16,w],[37,22,o]])r(x,h,3,2,c);
+  for(let i=0;i<12;i++)r(8+i,25+i,39-2*i,1,d);for(let i=0;i<10;i++)r(10+i,25+i,35-2*i,1,i<2?white:z);r(17,29,20,2,y);r(20,37,15,2,d);
+  dot(44,14,11,d);dot(44,14,9,silver);dot(44,14,8,aqua);r(39,11,6,4,y);r(45,15,5,4,g);r(40,17,4,3,o);r(46,9,4,3,w);r(39,8,4,2,white);
+  stroke(51,21,58,32,d,6);stroke(52,22,58,31,burg,4);stroke(52,22,58,31,z,1);break;
  case 'press':
-  box(16,8,33,23,w,2);r(19,10,23,2,white);r(21,29,9,5,d);r(21,31,5,6,d);r(23,28,4,4,w);
-  r(27,13,10,3,burg);r(26,15,4,3,z);r(35,15,4,5,z);r(31,19,6,3,z);r(31,21,3,2,z);r(31,25,3,3,z);
-  stroke(44,22,51,32,d,4);dot(43,21,6,d);dot(43,20,4,dark);r(40,18,5,2,b);break;
+  for(let i=0;i<3;i++)arc(31,15,11-i,i===1?o:d);
+  box(11,14,40,24,'#7c4530',2);r(13,16,36,3,'#a5663f');
+  for(let j=0;j<4;j++)for(let i=0;i<7;i++){const x=15+i*5+(j%2)*2,h=21+j*4;if(x<47){r(x,h,3,1,y);r(x+1,h-1,1,3,y)}}
+  box(26,14,10,9,y,2);r(28,16,6,2,w);r(30,19,2,2,d);
+  box(43,5,14,19,w,2);dot(50,9,1,d);r(47,12,5,2,z);r(51,13,2,4,z);r(49,16,2,2,z);r(49,20,2,2,z);break;
  case 'rebut':
-  box(15,30,33,8,burg,2);r(17,32,29,2,y);
-  stroke(26,28,38,12,d,8);stroke(27,29,39,13,navy,5);stroke(27,29,39,13,b,2);
-  dot(43,13,8,d);dot(43,12,6,silver);r(39,9,7,2,white);stroke(38,14,44,17,navy,2);
-  for(let i=0;i<3;i++)stroke(23,17,11,7+i*9,v,3);
-  star(28,12,4);break;
+  box(8,5,48,31,navy,2);r(11,8,42,25,'#101a3e');for(let i=1;i<6;i++)r(11+i*7,8,1,25,'#1d2c63');for(let i=1;i<4;i++)r(11,8+i*6,42,1,'#1d2c63');
+  let a=[11,24];for(let b2 of [[20,24],[24,12],[29,31],[33,20],[36,24],[52,24]]){stroke(a[0],a[1],b2[0],b2[1],g,2);a=b2}
+  dot(41,12,3,z);dot(47,12,3,z);for(let i=0;i<7;i++)r(38+i,13+i,13-2*i,1,z);r(40,11,2,2,white);
+  r(27,36,10,3,d);r(21,38,22,2,d);break;
  case 'relay':
-  for(let i=0;i<3;i++)r(2+i*3,17+i*6,18-i*2,2,white);
-  for(let i=0;i<3;i++){paper(14+i*6,8+i*3,19,22);r(17+i*6,12+i*3,12,2,blue)}
-  stroke(32,28,49,11,d,6);stroke(33,29,50,12,y,4);stroke(35,29,52,12,o,2);r(31,32,3,3,plum);r(49,11,5,5,z);break;
+  for(let [x,h,c] of [[9,11,b],[24,20,purple],[39,29,p]]){box(x,h,12,38-h,c,2);r(x+2,h+2,2,34-h,white);}
+  for(let [x,h] of [[12,16],[27,24],[42,31]]){stroke(x+1,h,x+5,h+4,burg,2);stroke(x+5,h,x+1,h+4,burg,2)}
+  stroke(12,4,50,20,d,5);stroke(13,5,50,21,z,3);r(47,12,10,15,d);for(let i=0;i<8;i++)r(48+i,24-i*1.4,1,2+i*1.2,z);r(45,22,11,3,z);r(53,14,3,11,z);break;
  case 'ribbon':
-  r(0,20,64,8,burg);r(0,20,64,4,z);r(2,21,61,1,p);
-  stroke(22,8,34,28,d,5);stroke(34,28,44,8,d,5);stroke(23,9,35,29,white,3);stroke(35,29,45,9,silver,3);
-  stroke(29,32,36,25,o,3);stroke(38,32,31,25,y,3);
-  for(let x of [27,41]){dot(x,33,6,d);dot(x,33,5,y);dot(x,33,3,burg)}
-  dot(34,24,3,d);dot(34,24,2,y);star(35,16,4);break;
+  for(let i=0;i<3;i++)arc(31,12,8-i,i===1?w:d);
+  box(16,12,31,27,o,2);r(18,14,4,23,sand);r(18,34,27,3,'#c96a28');
+  r(18,23,27,4,burg);r(30,14,4,23,burg);r(18,23,27,1,z);r(30,14,1,23,z);
+  for(let s of [-1,1]){oval(32+s*6,24,6,4,d);oval(32+s*6,24,4,3,z);dot(32+s*6,24,1,burg)}dot(32,24,2,y);
+  star(52,9,5);star(11,18,3,w);star(53,24,3,w);break;
  case 'crew':
-  coin(32,11,7);
-  for(let side of [-1,1]){
-   const x=side<0?15:33;box(x,17,16,15,side<0?sand:'#ffd490');r(x+2,18,12,3,w);
-   box(side<0?9:46,17,10,18,side<0?navy:v,2);r(side<0?17:46,18,2,13,white);
-  }
-  stroke(28,19,38,29,d,6);stroke(29,20,39,30,sand,4);stroke(26,29,35,20,burg,4);stroke(25,28,34,19,w,3);
-  for(let i=0;i<3;i++){r(22+i*4,27+i,4,6,burg);r(22+i*4,27+i,3,5,sand)}break;
+  for(let s of [0,1]){const x=s?36:12;
+   box(x-3,26,21,13,s?burg:navy,2);r(x+6,28,2,10,y);
+   box(x,6,15,17,sand,2);r(x+2,8,11,3,'#ffe2bd');r(x-1,12,3,5,white);r(x+13,12,3,5,white);
+   r(x+2,13,11,1,d);r(x+2,14,5,3,d);r(x+8,14,5,3,d);r(x+3,14,1,1,silver);r(x+9,14,1,1,silver);
+   for(let i=0;i<11;i++)r(x+3+Math.floor(i/3),19+i,9-2*Math.floor(i/3),1,i%4===3?silver:white);r(x+6,20,3,1,burg)}
+  dot(32,32,6,d);dot(32,32,5,white);for(let i=-5;i<=5;i++){const a=Math.round(Math.sqrt(25-i*i));r(32,32+i,a+1,1,d)}dot(32,30,2,white);dot(32,34,2,d);r(32,30,1,1,d);r(32,34,1,1,white);break;
  case 'file':
-  box(14,11,35,24,o,2);box(14,8,15,6,y);paper(20,10,24,22);r(23,14,16,2,o);r(23,18,11,1,plum);
-  for(let j=0;j<6;j++){r(17-j,21+j*3,36,4,d);r(18-j,22+j*3,34,3,j<2?y:o)}
-  r(15,36,32,2,d);r(20,26,17,5,w);r(22,28,8,1,burg);break;
+  box(8,7,43,23,m,2);r(10,9,39,2,'#c9ff65');for(let i=0;i<6;i++)r(12+i,29+i,9-i,1,d);for(let i=0;i<4;i++)r(14+i,28+i,6-i,1,m);
+  r(14,14,28,3,white);r(14,20,19,3,white);
+  dot(46,27,11,d);dot(46,27,9,white);
+  stroke(41,26,50,26,navy,2);stroke(41,26,45,22,navy,2);stroke(41,27,45,31,navy,2);r(50,26,2,6,navy);r(46,31,6,2,navy);
+  for(let i=0;i<60;i++){const a=i*Math.PI/30;r(46+Math.round(9*Math.cos(a)),27+Math.round(9*Math.sin(a)),2,2,z)}stroke(40,21,52,33,z,2);break;
  case 'reserve':
   for(let x of [19,42])box(x,29,5,10,o);
   box(19,7,26,22,z,2);r(21,10,22,15,burg);box(17,24,30,10,z,2);r(18,26,27,2,p);
   for(let x of [13,43])box(x,20,9,13,o,2);
   for(let j=0;j<5;j++){r(23+j*3,12-j%2*3,4,6+j%2*3,y);r(23+j*3,12-j%2*3,3,2,w)}
-  r(24,17,15,2,sun);star(39,8,3);break;
+  r(24,17,15,2,sun);star(39,8,3);
+  stroke(23,8,40,25,d,6);stroke(40,8,23,25,d,6);stroke(24,9,41,26,z,4);stroke(41,9,24,26,z,4);break;
  case 'deposit':
   for(let j=0;j<3;j++)for(let s of [-1,1]){
    const x=s<0?5+j*4:39;
@@ -470,15 +480,16 @@ function art(input){
   coin(32,22,12);oval(32,5,9,3,y);oval(32,5,7,1,pal[1]);
   star(42,25,3);break;
  case 'cable':
-  for(let h of [4,6])arc(31,13,h,aqua);
-  dot(31,13,1,w);
-  for(let x of [13,36]){box(x,16,16,15,navy,2);r(x+3,18,10,6,b);r(x+3,24,10,4,aqua);for(let i=0;i<3;i++)r(x+3+i*4,13,2,8,y)}
-  stroke(19,31,23,37,d,4);r(24,36,20,4,d);stroke(43,36,44,29,d,4);
-  stroke(20,31,24,37,m,2);r(25,37,19,2,g);stroke(44,37,45,30,m,2);break;
+  box(5,9,29,10,silver,2);r(7,11,25,2,white);box(25,9,11,15,silver,2);r(27,11,2,11,white);box(23,22,15,4,blue,1);
+  box(14,5,5,6,silver,1);box(8,1,17,5,z,1);r(9,2,15,1,p);
+  coin(30,31,4);r(26,27,1,3,w);r(35,28,1,3,w);
+  for(let [x,h] of [[17,38],[44,38],[24,39],[37,39],[31,40],[50,35],[51,40]])coin(x,h,3);coin(48,24,3);coin(55,16,3);break;
  case 'stage':
   box(11,9,43,28,burg,2);r(13,11,38,23,dark);r(14,10,5,23,z);r(46,10,5,23,z);r(11,8,43,5,y);
   for(let i=0;i<19;i++)r(30-Math.floor(i/2),13+i,4+i,1,i>12?purple:v);
-  oval(32,31,11,2,white);box(28,16,8,6,sand);box(29,21,6,9,blue);r(28,29,3,3,d);r(34,29,3,3,d);
+  oval(32,31,11,2,white);box(20,15,8,7,sand);r(20,14,8,3,d);box(20,21,8,10,navy);r(23,22,2,6,white);r(24,22,1,3,z);
+  box(35,15,8,7,sand);r(34,13,10,3,white);r(34,15,2,9,white);for(let i=0;i<10;i++)r(36-Math.floor(i/2),21+i,7+2*Math.floor(i/2),1,i%4?white:p);
+  dot(30,14,1,z);dot(33,14,1,z);r(29,15,6,1,z);r(30,16,4,1,z);r(31,17,2,1,z);
   for(let i=0;i<6;i++)r(14+i*7,9,2,2,white);
   for(let i=0;i<7;i++)dot(7+i*8,40,4,d);break;
  case 'bell':
@@ -537,6 +548,41 @@ function html(arg,{compact=false,description=null,hideCost=false}={}){
  return '<div class="dk-card'+(compact?' dk-sm':'')+'" style="--tint:'+k.color+'">'+(hideCost?'':'<i>'+k.cost+'</i>')+art(k)+'<b>'+k.name+'</b><span>'+safe+'</span></div>';
 }
 
+// 每张牌的出处。前一句是他的原话，只补标点或截短，后一句是当时的经过。出牌时他会说前一句。
+const says={
+ pitch:['只要我这融资成了，立马翻身！',''],
+ ppt:['我的bp，一个字值一千块你信不信。',''],
+ boss:['集团总部股东大会现在开始！',''],
+ diploma:['学校，专业，资产，报数！','一小时前他说：“我不判断学历，不是我的赛道。”'],
+ lake:['我找一下堂哥的大豪斯，有拍。','群友：“没见过那么小的大豪斯。”'],
+ cap:['一直捐到清华认输。','中间他说：“好吧，我再想想。”'],
+ check:['绝无减刑。','判 bcc 三个月，群友问表现好能不能减。'],
+ cart:['我的奶奶也是股东，多说一句。','前一天他说：“没看到我的红线是不可提及家人吗？”'],
+ tea:['我靠在红酒课赚回一百万，你们行吗。','六天后：“这学费起码喝回来一千刀。”'],
+ fish:['总裁有空打游戏？','不到四分钟后：“我要玩。”'],
+ snake:['出门只开兰博基尼，不走路。','驾照：没有。'],
+ mecha:['我真做游戏，但我不用ai。','四天后：“我只有即梦充值了两千会员。”'],
+ turn:['你是什么东西，被我面试了吗？',''],
+ sleep:['董事长就是要睡懒觉的！','群友：“要你有什么用。”'],
+ launch:['朕现已正式登基称帝，各位爱卿请起吧。','四个多月后：“我从不装。”'],
+ plan:['又被我延期了。','十二天后他催别人：“是不是在偷懒？”'],
+ leak:['我的bp不可以外传哈。','四个月后他自己发在了群里。'],
+ audit:['公司注册了吗就董事长起来了。','炒饭集团，成立一天，估值三百亿。'],
+ press:['你去过几家lv，你敢进去吗？','半年后：“有钱人不买lv。”'],
+ rebut:['我公司破产，但我人还活着啊，你行吗？',''],
+ relay:['我破产三次，你能吗？','群友：“听起来像‘我小时候尿了裤子三次’。”'],
+ ribbon:['晒下包装就可以了，里面是什么无所谓。','群友：“巧克力吗。”'],
+ crew:['我有两个帮我看八字的老先生。','命硬，所以攻力常驻。'],
+ file:['这次我不撤回。','说之前刚撤回了一条。'],
+ reserve:['婚礼你是甭想来了。','群友：“还好这个婚礼不存在。”'],
+ deposit:['我爹定投我。','群友：“十倍做多仁熙，毕业后连个工作都找不到。”'],
+ cable:['我的生活费就是我的稳定现金流。',''],
+ stage:['明天开兰博基尼接你提亲。','才追小雨第五天。'],
+ bell:['仁熙集团就是和摩根大通达成了战略协议怎么了。','其实是去开了张卡。'],
+ sickle:['我会给人民发钱。其他的资本家不会。',''],
+ quiet:['失恋了。自闭了。','三分钟后：“好吧，结婚！”'],
+ spin:['不聊了，没意思，都是口嗨。','从中午一直聊到傍晚才说的。']
+};
 // The online table keeps its original 16-card deal pool. The tower gets
 // separate copies, so upgrading an item can never change a room's rules.
 const refinements={
@@ -546,18 +592,18 @@ const refinements={
  sleep:{guard:8,heal:9},launch:{attack:21,guard:10},plan:{guard:6}
 };
 const signature=[
- ['leak','风声走漏',1,'话术',{attack:3,dot:3},{attack:5,dot:4}],
- ['audit','连夜审计',2,'手艺',{guard:7,dot:5},{guard:10,dot:6}],
- ['press','追问到底',1,'话术',{attack:4,rupture:1},{attack:5,rupture:2}],
- ['rebut','答辩反击',1,'话术',{attack:4,chain:3},{attack:5,chain:4}],
- ['relay','接力赶稿',2,'手艺',{attack:7,chain:5},{attack:10,chain:6}],
- ['ribbon','揭幕剪彩',1,'排场',{power:2},{power:3}],
- ['crew','合伙入股',2,'人情',{power:3,focus:1},{power:4,focus:2}],
- ['file','项目归档',1,'手艺',{guard:4,stash:1},{guard:7,stash:2}],
- ['reserve','预留席位',0,'排场',{stash:1},{stash:2}],
- ['deposit','天使投资',1,'人情',{guard:3,focus:2},{guard:6,focus:2}],
- ['cable','借根网线',0,'人情',{focus:1},{focus:2}],
- ['stage','预演排练',1,'排场',{draw:2,stash:1},{draw:3,stash:2}],
+ ['leak','商业机密',1,'话术',{attack:3,dot:3},{attack:5,dot:4}],
+ ['audit','尽调炒饭',2,'手艺',{guard:7,dot:5},{guard:10,dot:6}],
+ ['press','你去过几家LV',1,'话术',{attack:4,rupture:1},{attack:5,rupture:2}],
+ ['rebut','我人还活着',1,'话术',{attack:4,chain:3},{attack:5,chain:4}],
+ ['relay','破产三次',2,'手艺',{attack:7,chain:5},{attack:10,chain:6}],
+ ['ribbon','晒下包装',1,'排场',{power:2},{power:3}],
+ ['crew','两位老先生',2,'人情',{power:3,focus:1},{power:4,focus:2}],
+ ['file','这次不撤回',1,'手艺',{guard:4,stash:1},{guard:7,stash:2}],
+ ['reserve','婚礼没你座',0,'排场',{stash:1},{stash:2}],
+ ['deposit','我爹定投我',1,'人情',{guard:3,focus:2},{guard:6,focus:2}],
+ ['cable','稳定现金流',0,'人情',{focus:1},{focus:2}],
+ ['stage','婚礼彩排',1,'排场',{draw:2,stash:1},{draw:3,stash:2}],
  // 躁和郁：出完这张牌才换形态，所以进躁的那一下自己不翻倍。
  ['bell','敲钟宣言',2,'排场',{attack:10,form:'up'},{cost:1}],
  ['sickle','全民发钱',2,'人情',{guard:10,form:'down'},{guard:14}],
@@ -570,7 +616,8 @@ function copyForTower(record,boost){
  const rarity=['crew','ribbon','launch','boss'].includes(base)?'典藏':
   ['relay','press','stage','deposit','snake','lake','mecha','check','sleep','tea','audit','quiet','spin'].includes(base)?'稀有':'普通';
  function variant(upgraded){
-  const k={...empty,...record,...(upgraded?boost:null),base,upgraded,rarity};
+  const [say,note]=says[base];
+  const k={...empty,...record,...(upgraded?boost:null),base,upgraded,rarity,say,note};
   k.type=k.power?'能力':k.attack?'进攻':'策略';
   if(upgraded){k.id+='+';k.name+='+'}
   const lines=[],short=[];
@@ -616,7 +663,7 @@ function towerHtml(arg,{compact=false,description=null,hideCost=false}={}){
   (hideCost?'':'<i>'+k.cost+'</i>')+
   '<u aria-hidden="true"></u>'+
   art(k)+
-  '<b>'+name+(k.upgraded?'<sup>+</sup>':'')+'</b>'+
+  '<b>'+(name.length>5?'<s>'+name+'</s>':name)+(k.upgraded?'<sup>+</sup>':'')+'</b>'+
   (compact?'':'<small>'+k.type+'　'+k.rarity+'</small>')+
   '<span>'+info+'</span></div>';
 }
@@ -1022,10 +1069,10 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     partner:['天使轮','胜得 18 票'],elite:['精英尽调','24 票、勋章和典藏选项'],roof:['三饭同天','赢得本局胜利']
   };
   const perks=[
-    ['激光笔','每轮首张攻击牌 +3 伤害'],
-    ['空气椅','每轮开始获得 3 护盾'],
-    ['保温杯','每场胜利恢复 6 点'],
-    ['镀金名片','每场首轮多 1 费'],
+    ['正品魔杖','排队一小时买的。每轮首张攻击牌 +3 伤害'],
+    ['胸垫','“我把胸垫起来了。”每轮开始获得 3 护盾'],
+    ['点夜宵了','说完要减肥七分半钟后。每场胜利恢复 6 点'],
+    ['即梦会员','充了两千。每场首轮多 1 费'],
     ['主角光环','挨打后，下轮首张攻击牌 +5 伤害'],
     ['双标','我打你 +1，你打我 −2。同一件事，两套标准'],
     ['咱爸的投资','每场胜利多拿 6 票。这不叫啃老'],
@@ -1034,8 +1081,8 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     ['八字很硬','血量归零时留 1 血，本局一次']
   ];
   const schools=[
-    ['连珠炮','先铺垫，再用「答辩反击」收尾。',['pitch','snake','turn','rebut','relay']],
-    ['舆论战','让对方背上质疑，再用「追问到底」引爆。',['leak','leak','audit','press','file']],
+    ['连珠炮','先铺垫，再用「我人还活着」收尾。',['pitch','snake','turn','rebut','relay']],
+    ['舆论战','让对方背上质疑，再用「你去过几家LV」引爆。',['leak','leak','audit','press','file']],
     ['长线派','打出能力叠加攻力，留一张大牌等蓄费。',['deposit','ribbon','stage','ppt','crew']]
   ];
   // 熙的原话。开场接对手的话，之后按这一下发生了什么来回嘴。
@@ -1050,11 +1097,10 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     out:['不聊了，没意思，都是口嗨。']
   };
   const forms={up:['躁形态','资本家','打人 ×2，挨打 ×2'],down:['郁形态','无产斗士','离开时返 2 费']};
-  const byTag={话术:'敲黑板！',手艺:'ue是未来！',排场:'你看这格局多大。',人情:'么么哒。',策略:'都给我耐心点。',能力:'涨一涨我的主角光环的能量值。'};
   function quip(g,fx){
     if(!fx)return '';
     if(fx.head)return headLines[fx.head]||'';
-    if(fx.form)return formLines[fx.form][g.draws%formLines[fx.form].length];
+    if(fx.form&&fx.base!=='quiet')return formLines[fx.form][g.draws%formLines[fx.form].length];
     if(fx.kind==='end'){
       if(fx.fated)return '耶稣的八字没有我的硬。';
       if(fx.cousin)return '别盒我爹了，盒我堂哥吧。';
@@ -1063,9 +1109,9 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       return fx.blocked?'區这个字防御力很强的。':'';
     }
     if(fx.kind==='borrow')return g.perks.includes(8)?'仁熙集团就是和摩根大通达成了战略协议怎么了。':'绝不贷款，恶臭的银行家们休想赚我的米。';
-    if(fx.damage>=20)return '颤抖吧，凡人们！';
-    if(fx.damage>=12)return '我踢人不会给理由的。';
-    return fx.combo?'准奏！':byTag[fx.tag]||'';
+    if(fx.damage>=26)return '颤抖吧，凡人们！';
+    // 出哪张牌就说哪张牌的原话。
+    return fx.say||'';
   }
   const initial=(school=0)=>({ver:2,school,phase:'map',floor:1,max:36,hp:36,money:10,deck:['pitch','pitch','diploma','cap','cart',...schools[school][2],'bell','sickle'],log:'',perks:[],done:[],draws:0,notice:''});
   function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
@@ -1170,7 +1216,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     g.log=x.name+' · '+(acts.join('，')||'已打出');
     const head=fallen(f,before);
     if(!f.hp)victory(g,kit);
-    return {kind:'play',head,form,calm:Boolean(form&&from==='down'),damage,heal,combo,draw:n,guard:x.guard,focus:x.focus,stash:x.stash,dot:x.dot,power:x.power,tag:x.tag};
+    return {kind:'play',head,form,calm:Boolean(form&&from==='down'),damage,heal,combo,draw:n,guard:x.guard,focus:x.focus,stash:x.stash,dot:x.dot,power:x.power,tag:x.tag,base:x.base,say:x.say};
   }
   function enhance(g,index,kit){
     const id=g.deck[index],mod=kit.byId[id]?.plus;
@@ -1293,11 +1339,12 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       const id=g.deck[inspect],x=byId[id];
       const header=editing?'选择一张牌强化':removing?'精简牌库':'随身牌组 · '+g.deck.length+' 张';
       const explanation=editing?'本局只强化选中的这张牌。'+(shop?'花费 10 票。':g.phase==='rest'?'会用掉这次休息机会。':'会代替本层选牌奖励。'):
-        removing?'确认后花费 8 票，永久从本局移除一张牌。':'点开看详细效果。'+(g.perks.length?'勋章　'+g.perks.map(i=>perks[i].join(' · ')).join('　'):'');
+        removing?'确认后花费 8 票，永久从本局移除一张牌。':'点开看详细效果和他的原话。'+(g.perks.length?'勋章　'+g.perks.map(i=>perks[i].join(' · ')).join('　'):'');
       if(x){
         const comparison=x.plus&&!removing;
         return '<h3>'+header+'</h3>'+text(explanation)+'<div class="ct-review'+(comparison?'':' ct-single')+'"><div><b>'+x.tag+' · 当前</b>'+kit.html(id)+'</div>'+
           (comparison?'<div><b>强化预览</b>'+kit.html(x.plus.id)+'</div>':'')+'</div>'+
+          '<p class="ct-origin">“'+x.say+'”'+(x.note?'<small>'+x.note+'</small>':'')+'</p>'+
           '<div class="ct-actions">'+btn('reselect','重新选择')+(viewing?btn('back','返回路演','mint'):editing?btn('enhance','确认强化','gold',inspect,!x.plus):btn('prune','确认移除','gold',inspect))+'</div>';
       }
       return '<h3>'+header+'</h3>'+text(explanation)+
