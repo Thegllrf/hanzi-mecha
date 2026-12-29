@@ -53,6 +53,7 @@ dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3p
 }
 .dk-solo.dk-move{--symbol:#82efec;--cut:polygon(10% 15%,50% 4%,90% 15%,85% 64%,72% 81%,50% 98%,28% 81%,15% 64%)}
 .dk-solo.dk-power{--symbol:#fee77b;--cut:polygon(50% 0,64% 31%,88% 10%,73% 45%,100% 51%,72% 61%,88% 91%,59% 73%,50% 100%,41% 73%,10% 91%,27% 60%,0 51%,27% 45%,12% 11%,36% 30%)}
+.dk-solo.dk-junk{--symbol:#b9aed2;--cut:polygon(18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%,0 18%);background:linear-gradient(165deg,#4b4a5e,#2a2938 66%,#23222f)}.dk-solo.dk-junk>i{filter:grayscale(.8)}
 .dk-solo.dk-card>svg{aspect-ratio:64/42;display:block;flex-shrink:0;image-rendering:pixelated;max-height:145px;box-shadow:0 1px 0 #0c0922,0 2px 0 #fdde9c44;border-radius:6px;background:linear-gradient(180deg,#262044,#443063 78%,#201431)}
 .dk-card.dk-sm.dk-solo>svg{max-height:99px}
 .dk-solo.dk-card>i,.dk-solo.dk-card>u{position:absolute;z-index:2;left:1px;top:1px;width:25px;height:25px;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;color:#241633;font:950 16px/1 system-ui,sans-serif;letter-spacing:0;text-indent:0}
@@ -130,7 +131,7 @@ dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3p
 .ct-game .ct-land canvas{aspect-ratio:166/144}
 .ct-star,.ct-hero,.ct-foe{pointer-events:none}
 .ct-starters,.ct-trio,.ct-library,.ct-hand,.ct-review,.ct-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ct-starters{gap:6px}
+.ct-starters{gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}.ct-starters button{grid-column:span 2}.ct-starters button:nth-child(n+4){grid-column:span 3}
 .ct-starters button{font-size:15px;color:#dad1ff;background:#3e3466;border:2px solid #7562ad;border-radius:9px;padding:7px 0;box-shadow:0 3px #180d32}
 .ct-starters button[aria-pressed=true]{background:#ffd76e;color:#29173a;border-color:#fff0a9;box-shadow:0 3px #a85f42}
 .ct-style,.ct-report,.ct-rules>div{background:var(--ct-shade);padding:9px 12px;border-radius:9px;color:#e4d6fc;font-size:14px}
@@ -225,6 +226,9 @@ dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3p
 .ct-real .ct-said,.ct-end:has([data-end="5"]) .ct-said{background:#ffffffef;color:#333}
 .ct-tall{width:min(100%,max(300px,58vh));margin-inline:auto}.ct-tall .ct-scene{max-height:none}
 .ct-up{box-shadow:0 0 0 2px #ff7a3c,0 0 20px #ff5b3d99}.ct-down{box-shadow:0 0 0 2px #6f9be0,0 0 20px #4f7fd099}
+.ct-king{box-shadow:0 0 0 2px #ffe684,0 0 26px #ffcf4dcc}.ct-effects .ct-form-king{background:#ffe08a;color:#4a2406}
+.ct-effects .ct-his{background:#5b2b45;color:#ffd3da}.ct-effects .ct-bad{background:#8a2f45;color:#ffe3dc}.ct-effects .ct-good{background:#1f5a55;color:#b9ffe6}.ct-effects .ct-glow{background:#6a4c14;color:#ffe684}
+.ct-intent small{display:block;font-size:.86em;line-height:1.4;font-weight:600;opacity:.82}
 .ct-effects .ct-form-up{background:#8f3323;color:#ffe3b0}.ct-effects .ct-form-down{background:#274a80;color:#d5ecff}
 .ct-tale{display:grid;gap:11px}.ct-end .ct-scene{max-height:none}.ct-end{max-width:620px;width:100%;margin:auto}
 @media(max-width:680px){.ct-peek b{top:4px;left:7px;font-size:11px;padding:1px 6px}}
@@ -275,7 +279,7 @@ function art(input){
  const d='#1c142e',plum='#422951',dark='#513464',silver='#bfcafa',white='#fffcf0',w='#ffebaf',
   burg='#98364b',z='#fd6349',p='#fa668c',o='#ef8d35',y='#ffcf42',sun='#ffe684',b='#55d1fb',navy='#2e57a4',
   blue='#5193d9',aqua='#88fff5',g='#81db54',m='#42c897',leaf='#1b817b',v='#8455cc',purple='#bc90ff',sand='#ffb772';
- const pal=skies[card.tag];
+ const pal=skies[card.tag]||['#1f1c33','#2c2946','#3b375a','#4b476e','#5d5983','#8a86ad'];
  const r=(x,h,l,k,color)=>{x=Math.floor(x);h=Math.floor(h);if(x>=W||x+l<=0)return;
   for(let j=Math.max(h,0);j<Math.min(h+k,H);j++)field[j].fill(color,Math.max(x,0),Math.min(W,x+l))};
  const box=(x,h,l,k,color,n=1)=>{r(x,h,l,k,d);r(x+n,h+n,l-2*n,k-2*n,color)};
@@ -293,7 +297,7 @@ function art(input){
   }};
  const inset=(x,h,hue)=>{box(x,h,6,9,hue);r(x+1,h+1,4,1,w);r(x+3,h+2,1,6,plum)};
  for(let i=0;i<6;i++)r(0,i*7,W,7,pal[i]);
- if(['check','turn','pitch','rebut','mecha','press','crew','boss','ribbon','relay','launch'].includes(id)){
+ if(['check','turn','pitch','rebut','mecha','press','crew','boss','ribbon','relay','launch','crack','beam','edict','reign','over','lips','wait','purge'].includes(id)){
   burst(32,23);dot(32,23,19,pal[4]);dot(32,23,16,pal[5]);
  }else{
   const sx=card.icon%2?18:45;
@@ -514,6 +518,98 @@ function art(input){
   stroke(20,14,27,12,d,1);stroke(37,12,44,14,d,1);stroke(22,28,25,30,d,2);stroke(25,30,31,30,d,2);stroke(33,28,38,26,d,2);stroke(38,26,42,29,d,2);
   r(27,3,10,4,o);r(25,5,14,2,y);r(33,3,8,4,burg);
   stroke(9,15,9,27,white,2);stroke(6,24,9,28,white,2);stroke(13,24,10,28,white,2);stroke(55,27,55,15,white,2);stroke(52,18,55,14,white,2);stroke(59,18,56,14,white,2);break;
+ case 'crack':
+  for(let i=0;i<32;i++){const a=i<15?15:Math.max(1,15-Math.round((i-14)*.85));r(32-a-1,5+i,2*a+3,1,d)}
+  for(let i=0;i<28;i++){const a=i<13?13:Math.max(0,13-Math.round((i-12)*.85));r(32-a,7+i,a,1,b);r(32,7+i,a+1,1,blue)}r(19,7,27,2,white);
+  for(const [c,n] of [[d,5],[white,2]]){stroke(35,5,28,14,c,n);stroke(28,14,37,20,c,n);stroke(37,20,29,34,c,n)}
+  for(let [x,h] of [[11,13],[8,24],[51,11],[54,22]]){box(x,h,5,4,b,1)}star(50,31,3);break;
+ case 'timid':
+  for(let i=0;i<3;i++){stroke(12-i*3,13+i*8,8-i*2,17+i*8,white,1);stroke(51+i*3,13+i*8,55+i*2,17+i*8,white,1)}
+  box(20,27,24,12,blue,2);dot(32,19,13,d);dot(32,19,11,'#b7d8f2');r(22,9,20,5,d);r(24,7,16,3,d);r(23,14,3,3,d);r(38,14,3,3,d);
+  dot(27,19,3,white);dot(37,19,3,white);r(27,19,2,2,d);r(36,19,2,2,d);
+  for(let i=0;i<6;i++)r(26+i*2,26+(i%2),2,1,d);dot(43,13,2,b);r(43,9,1,3,b);dot(20,17,2,b);r(20,13,1,3,b);break;
+ case 'mute':
+  box(15,3,24,36,navy,2);r(18,7,18,25,'#1c2550');dot(27,15,5,sand);r(22,10,11,3,d);box(19,21,16,8,purple,1);r(25,34,5,2,silver);
+  dot(43,26,12,d);dot(43,26,10,z);dot(43,26,7,white);stroke(38,21,47,30,z,4);
+  for(let i=0;i<3;i++)r(4+i*2,10+i*6,8-i*2,2,white);break;
+ case 'purge':
+  for(let i=0;i<9;i++){const x=8+i*6,t=[13,7,15,4,10,3,14,8,12][i];for(let j=0;j<30;j++){const a=Math.max(0,Math.min(4,Math.round((j-1)/4)));if(t+j<41)r(x-a,t+j,2*a+1,1,j<8?z:j<18?o:y)}}
+  for(let [x,h,c] of [[13,14,navy],[25,10,plum],[37,14,burg]]){box(x,h,14,21,d,1);r(x+2,h+2,10,17,c);stroke(x+4,h+6,x+9,h+12,white,2);stroke(x+9,h+6,x+4,h+12,white,2)}break;
+ case 'refuse':
+  for(let j=0;j<9;j++)r(32-2*j-2,4+j,4*j+5,1,d);for(let j=0;j<7;j++)r(32-2*j,6+j,4*j+1,1,j%6?silver:white);
+  box(14,12,37,5,silver,1);for(let i=0;i<4;i++)box(17+i*9,16,5,15,white,1);box(12,30,41,6,silver,2);dot(32,10,2,y);
+  dot(46,28,11,d);dot(46,28,9,z);r(40,26,13,4,white);break;
+ case 'roster':
+  box(13,3,38,36,'#2a2340',2);r(15,5,34,5,burg);r(20,7,24,1,w);
+  for(let j=0;j<3;j++){const h=13+j*8;dot(20,h+2,3,[z,o,g][j]);r(26,h,12,2,silver);r(26,h+3,8,1,purple);stroke(42,h-1,46,h+4,z,2);stroke(46,h-1,42,h+4,z,2)}break;
+ case 'glow':
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;stroke(32+Math.round(18*Math.cos(a)),13+Math.round(9*Math.sin(a)),32+Math.round(26*Math.cos(a)),13+Math.round(13*Math.sin(a)),sun,1)}
+  oval(32,12,17,6,d);oval(32,12,15,5,y);oval(32,11,13,3,white);oval(32,12,11,3,d);oval(32,13,10,2,pal[2]);
+  dot(32,29,10,d);dot(32,29,9,sand);r(23,19,19,6,d);r(26,18,13,2,d);r(27,28,3,2,d);r(35,28,3,2,d);r(29,34,7,1,d);r(30,35,5,1,white);
+  for(let s of [8,51]){r(s+2,20,3,13,g);for(let i=0;i<4;i++)r(s+3-i,17+i,2*i+1,1,g)}break;
+ case 'beam':
+  for(const [c,n] of [[o,13],[y,9],[white,4]])stroke(20,14,62,37,c,n);
+  for(let s of [-1,1])for(let j=0;j<4;j++){box(s<0?2+j*2:26-j*0,5+j*5,s<0?14-j*2:13-j*3,5,white,1)}
+  dot(21,15,9,d);dot(21,15,7,sand);r(15,9,13,4,d);r(18,15,2,3,d);r(24,15,2,3,d);r(19,20,6,1,d);oval(21,4,7,2,y);oval(21,4,4,1,pal[1]);star(49,10,4);break;
+ case 'edict':
+  box(11,9,42,25,y,2);r(13,11,38,21,'#ffe9a6');for(let i=0;i<5;i++)r(41-i*5,14,2,[15,12,15,9,13][i],burg);box(14,22,9,9,z,1);r(16,24,5,1,w);r(18,24,1,5,w);r(16,28,5,1,w);
+  for(let x of [6,50]){box(x,5,8,33,burg,2);r(x+2,7,2,29,z);r(x+1,3,6,3,y);r(x+1,37,6,3,y)}break;
+ case 'reign':
+  dot(32,27,12,d);dot(32,27,10,sand);r(24,24,6,2,d);r(35,24,6,2,d);r(26,27,3,2,d);r(36,27,3,2,d);for(let i=0;i<7;i++)r(27+Math.floor(i/2),33+i,11-2*Math.floor(i/2),1,d);r(29,32,7,1,z);
+  box(22,9,21,8,d,1);r(23,10,19,6,burg);box(11,4,43,6,d,1);r(12,5,41,2,y);
+  for(let x of [13,17,21,43,47,51])for(let j=0;j<5;j++)r(x-(x>40?1:0),11+j*3,2,2,[y,z,aqua,y,z][j]);break;
+ case 'mirror':
+  oval(38,18,15,16,d);oval(38,18,13,14,o);oval(38,18,11,12,aqua);oval(38,18,11,12,b);stroke(33,12,39,7,white,2);stroke(33,18,44,8,white,1);box(35,32,7,9,o,2);
+  stroke(4,10,24,17,d,4);stroke(5,11,24,18,z,2);
+  stroke(26,20,8,30,d,5);stroke(26,21,9,31,g,3);for(let i=0;i<6;i++)r(4+i,31-i,1,2*i+2,g);r(3,30,1,4,d);star(27,19,3);break;
+ case 'over':
+  for(let i=0;i<7;i++){const x=12+i*7,t=[9,4,11,2,8,5,12][i];for(let j=0;j<20;j++){const a=Math.min(4,Math.round(j/3));r(x-a,t+j,2*a+1,1,j<7?z:o)}}
+  box(9,17,46,21,v,2);r(11,20,42,4,d);r(14,27,8,6,y);r(16,27,1,6,o);r(14,30,8,1,o);for(let i=0;i<4;i++)r(27+i*6,29,4,2,w);r(27,33,14,1,purple);dot(48,33,3,z);dot(45,33,3,y);break;
+ case 'loan':
+  for(let [x,c] of [[5,b],[37,z]]){box(x,8,22,26,w,2);r(x+2,10,18,6,c);for(let j=0;j<2;j++)for(let i=0;i<3;i++)r(x+4+i*5,20+j*6,4,4,'#d8c39c')}
+  for(let i=0;i<9;i++)r(24-i,20+i,1,17-2*i,d);r(24,25,20,7,d);r(23,26,20,5,g);for(let i=0;i<7;i++)r(23-i,22+i,1,13-2*i,g);
+  coin(33,14,6);break;
+ case 'fickle':
+  for(const [q,c1,c2] of [[2,d,d],[0,z,b]]){for(let i=-9-q;i<=9+q;i++)for(let j=0;j<34;j++){const x=i*1.5/ (13+q),h=(16-j)/(12+q);if(Math.pow(x*x+h*h-1,3)-x*x*h*h*h<=0){r(32+i*1.4,5+j-(q?0:0),2,1,i<0?c1:c2)}}}
+  for(const [c,n] of [[d,4],[white,1]]){stroke(33,8,29,15,c,n);stroke(29,15,35,21,c,n);stroke(35,21,31,33,c,n)}
+  stroke(6,31,14,37,white,2);stroke(50,5,58,10,white,2);star(12,14,3);star(52,28,3);break;
+ case 'lips':
+  for(let [x,c,t] of [[11,burg,12],[27,z,6],[43,p,10]]){box(x,22,11,17,d,1);r(x+1,23,9,15,plum);r(x+1,24,9,2,y);box(x+1,16,9,7,y,1);r(x+3,17,2,4,white);
+   for(let i=0;i<10;i++)if(t+i<17)r(x+2+Math.max(0,4-i),t+i-1,7-Math.max(0,4-i),1,i?c:white);r(x+1,Math.max(t+3,4),1,16-t,d);r(x+9,t-1,1,18-t,d)}break;
+ case 'again':
+  for(const [n,c] of [[3,d],[2,aqua]])for(let i=4;i<56;i++){if(i>26&&i<33)continue;const a=i*Math.PI/30;dot(32+Math.round(15*Math.cos(a)),21+Math.round(14*Math.sin(a)),n,c)}
+  for(let i=0;i<8;i++){r(43+i,20-i+5,1,2*i>9?1:9-2*i<1?1:9-2*i,aqua)}for(let i=0;i<6;i++){r(12+i,19,12-2*i>0?1:1,1+i,aqua)}
+  r(25,14,14,3,white);r(36,17,3,5,white);r(25,20,14,3,white);r(25,22,3,5,white);r(25,26,14,3,white);break;
+ case 'bleed':
+  for(let i=0;i<9;i++){const x=8+i*6,t=[17,12,8,5,3,6,9,12,18][i];for(let j=0;j<24;j++){const a=Math.min(4,Math.round(j/3));if(t+j<40)r(x-a,t+j,2*a+1,1,j<8?z:j<16?o:y)}}
+  dot(25,17,9,d);dot(39,17,9,d);for(let i=0;i<19;i++)r(17+i,20+i,31-2*i,1,d);dot(25,17,7,burg);dot(39,17,7,burg);for(let i=0;i<17;i++)r(19+i,19+i,27-2*i,1,burg);dot(24,15,3,z);
+  stroke(21,25,42,15,w,6);stroke(22,15,42,25,w,6);r(29,18,2,2,o);r(34,18,2,2,o);r(29,22,2,2,o);r(34,22,2,2,o);break;
+ case 'save':
+  oval(31,24,18,12,d);oval(31,24,16,10,p);oval(29,20,11,4,'#ffa2bb');box(45,18,8,9,p,2);r(50,20,2,2,d);r(50,23,2,2,d);r(41,19,3,3,d);r(41,19,1,1,white);
+  for(let i=0;i<5;i++)r(34+i,9+i,6-i,1,d);r(36,12,4,3,burg);for(let x of [19,26,36,41])box(x,33,6,7,p,1);stroke(13,21,8,17,d,2);r(25,12,11,2,d);coin(30,6,4);break;
+ case 'wait':
+  dot(29,25,14,d);dot(29,25,12,'#3b3560');dot(24,20,3,silver);r(22,18,2,2,white);box(26,8,9,6,silver,1);
+  stroke(33,9,41,4,d,4);stroke(33,9,41,4,sand,2);stroke(41,4,49,9,d,4);stroke(41,4,49,9,sand,2);dot(51,11,5,z);dot(51,11,3,y);star(51,11,5,white);
+  dot(31,27,7,white);r(31,22,1,6,burg);r(31,27,5,1,burg);break;
+ case 'pass':
+  stroke(24,1,32,8,burg,2);stroke(40,1,32,8,burg,2);box(20,7,25,29,y,2);r(22,9,21,2,white);r(22,32,21,2,o);r(20,14,1,14,d);dot(32,11,1,d);
+  box(24,13,17,18,w,1);r(30,15,2,2,burg);r(28,17,9,1,burg);r(28,17,1,5,burg);r(36,17,1,5,burg);r(28,21,9,1,burg);r(32,17,1,5,burg);stroke(31,22,27,28,burg,1);r(34,22,1,6,burg);r(34,28,5,1,burg);r(38,26,1,3,burg);
+  r(30,36,4,5,burg);star(50,10,4);star(13,27,3);break;
+ case 'fame':
+  oval(32,20,18,10,d);oval(32,20,16,9,white);for(let i=0;i<22;i++)r(18+(i*7)%28,14+(i*5)%9,2,1,silver);
+  for(let i=0;i<14;i++)r(12+i*.9,23+i,41-1.8*i,1,d);for(let i=0;i<12;i++)r(14+i*.9,23+i,37-1.8*i,1,i<2?sun:o);r(23,36,19,3,d);
+  box(21,6,23,15,z,2);for(let i=0;i<4;i++)r(30+i*2,9+i,2,9-2*i,white);for(let i=0;i<3;i++)r(49+i*4,14-i*4,3,6+i*4,g);break;
+ case 'twice':
+  r(30,8,5,28,d);r(31,8,3,27,y);box(21,35,23,5,o,2);dot(32,7,3,y);stroke(10,18,54,8,d,4);stroke(11,18,54,8,y,2);
+  for(let [x,h,c] of [[12,19,z],[52,9,b]]){stroke(x,h,x-7,h+11,silver,1);stroke(x,h,x+7,h+11,silver,1);oval(x,h+12,9,3,d);oval(x,h+11,8,2,c)}
+  coin(12,25,4);coin(6,28,2);r(50,17,5,3,white);break;
+ case 'junk':
+  box(6,5,27,16,silver,2);r(11,10,17,2,d);r(11,14,11,2,d);r(12,21,5,3,d);r(13,20,3,3,silver);
+  box(27,15,32,18,w,2);r(47,33,5,4,d);r(47,32,3,3,w);dot(36,23,2,d);dot(43,23,2,d);dot(50,23,2,d);
+  dot(14,33,6,d);dot(14,33,5,z);r(12,27,5,2,leaf);r(12,31,2,2,p);break;
+ case 'seen':
+  box(9,7,46,24,'#7a769a',2);r(11,9,42,2,silver);r(15,14,25,3,white);r(15,20,17,3,white);for(let i=0;i<5;i++)r(46-i,31+i,6-i,1,d);
+  for(let s of [0,8]){stroke(37+s,24,40+s,27,aqua,2);stroke(40+s,27,46+s,20,aqua,2)}break;
  }
  star(10,9,2);star(55,31,2);star(7,29,1);
  if(card.upgraded){for(let [x,j] of [[14,25],[43,4],[51,15],[37,36],[22,6]])star(x,j,2,y);star(15,14,3)}
@@ -581,7 +677,31 @@ const says={
  bell:['仁熙集团就是和摩根大通达成了战略协议怎么了。','其实是去开了张卡。'],
  sickle:['我会给人民发钱。其他的资本家不会。',''],
  quiet:['失恋了。自闭了。','三分钟后：“好吧，结婚！”'],
- spin:['不聊了，没意思，都是口嗨。','从中午一直聊到傍晚才说的。']
+ spin:['不聊了，没意思，都是口嗨。','从中午一直聊到傍晚才说的。'],
+ crack:['他破防了。','说的是 bcc。'],
+ timid:['废物啊，怂不怂啊。',''],
+ mute:['谁吵我我拉黑谁！','十一分钟后：“睡了，吵我的人拉黑。”'],
+ purge:['炒饭的所有小号，都必须拉黑到底。',''],
+ refuse:['拒绝贷款，来一个拉黑一个。',''],
+ roster:['我的黑名单上，有三个人都是炒饭，服了。',''],
+ glow:['涨一涨我的主角光环的能量值。','前一句是：“继续笑话我！各位！”'],
+ beam:['小魔鬼，妳得罪大天使了！我要发射光束了。','情人节，早上四点五十五分发的。'],
+ edict:['大家听好了，我要发布圣旨了！','两分钟后：“你们有没有看到我的圣旨啊！”'],
+ reign:['我摊牌了，我是秦始皇！',''],
+ mirror:['反弹给你啊，有没有口德。',''],
+ over:['我超预算了，口亨。','前一天他说：“没有预算乱花钱的男人是坏人。”'],
+ loan:['我今天挪用下周预算哈。',''],
+ fickle:['我变心了。','四天后：“我非常专一，谢谢。”'],
+ lips:['306 307 333。','他在背口红色号。群友：“你这电话少了一位数啊。”'],
+ again:['再来一遍，前面没听到！',''],
+ bleed:['越亏越有戏。',''],
+ save:['攒着！','一个多月前他说：“穷人才存钱。”'],
+ wait:['你等着！',''],
+ pass:['美硕帮都有免死金牌，无论怎么骂我都没事。',''],
+ fame:['流量越大米就越多啊。',''],
+ twice:['行，双标。',''],
+ junk:['我就是要大家多多来骂我。','群友：“少在这发癫了。”'],
+ seen:['明明喜欢我，还故意已读不回。','说的是 bcc。十分钟后：“不回我微信说明你爱我。”']
 };
 // The online table keeps its original 16-card deal pool. The tower gets
 // separate copies, so upgrading an item can never change a room's rules.
@@ -608,24 +728,60 @@ const signature=[
  ['bell','敲钟宣言',2,'排场',{attack:10,form:'up'},{cost:1}],
  ['sickle','全民发钱',2,'人情',{guard:10,form:'down'},{guard:14}],
  ['quiet','先自闭会儿',1,'人情',{guard:4,form:'down'},{guard:7}],
- ['spin','换个口径',1,'话术',{draw:2,form:'out'},{draw:3}]
+ ['spin','换个口径',1,'话术',{draw:2,form:'out'},{draw:3}],
+ // 以下按杀戮尖塔补的机制：易伤、虚弱、消耗、真言和神格、荆棘、缓冲、X 费、多段、虚无。
+ ['crack','他破防了',2,'话术',{attack:8,vuln:2},{attack:10,vuln:3}],
+ ['timid','怂不怂',1,'话术',{attack:4,weak:2},{attack:6,weak:3}],
+ ['mute','谁吵拉黑谁',1,'手艺',{guard:7,purge:1},{guard:10}],
+ ['purge','拉黑到底',2,'话术',{attack:8,purge:99},{attack:10}],
+ ['refuse','拒绝贷款',1,'人情',{goneGuard:4,lasting:true},{goneGuard:6}],
+ ['roster','黑名单',2,'人情',{goneDraw:1,lasting:true},{cost:1}],
+ ['glow','涨涨光环',1,'排场',{guard:4,halo:3},{guard:6,halo:4}],
+ ['beam','天使光束',1,'排场',{attack:6,halo:2},{attack:8,halo:3}],
+ ['edict','发布圣旨',2,'排场',{guard:7,halo:5},{guard:10,halo:6}],
+ ['reign','我是秦始皇',1,'排场',{haloTurn:2,lasting:true},{haloTurn:3}],
+ ['mirror','反弹给你',1,'话术',{thorn:3,lasting:true},{thorn:4}],
+ ['over','超预算了',0,'人情',{attack:7,x:true},{attack:9}],
+ ['loan','挪用下周',0,'人情',{energy:2,owe:1},{draw:1}],
+ ['fickle','我变心了',0,'人情',{draw:2,fade:true,gone:true},{draw:3}],
+ ['lips','口红色号',1,'手艺',{attack:3,times:3},{attack:4}],
+ ['again','再来一遍',1,'手艺',{again:1},{cost:0}],
+ ['bleed','越亏越有戏',1,'手艺',{attack:4,lost:3},{attack:5,lost:2}],
+ ['save','攒着',2,'排场',{hoard:1,lasting:true},{cost:1}],
+ ['wait','你等着',1,'话术',{later:12},{later:16}],
+ ['pass','免死金牌',2,'人情',{pass:1,gone:true},{cost:1}],
+ ['fame','流量变米',1,'人情',{attack:9,loot:8,gone:true},{attack:13,loot:10}],
+ ['twice','行，双标',1,'人情',{formGuard:4,lasting:true},{formGuard:6}]
 ];
-const empty={attack:0,guard:0,heal:0,draw:0,dot:0,power:0,chain:0,stash:0,focus:0,rupture:0,form:''};
+// 对手塞进牌堆的废牌，只在当场有效，不进奖励。
+const trash=[
+ ['junk','群友吐槽',1,'吐槽',{gone:true}],
+ ['seen','已读不回',0,'吐槽',{fade:true,dead:true}]
+];
+const empty={attack:0,guard:0,heal:0,draw:0,dot:0,power:0,chain:0,stash:0,focus:0,rupture:0,form:'',
+ times:0,vuln:0,weak:0,halo:0,purge:0,thorn:0,energy:0,owe:0,again:0,later:0,pass:0,loot:0,lost:0,hoard:0,goneGuard:0,goneDraw:0,haloTurn:0,formGuard:0};
+const tag=k=>k.tag==='吐槽';
 function copyForTower(record,boost){
  const base=record.id;
- const rarity=['crew','ribbon','launch','boss'].includes(base)?'典藏':
-  ['relay','press','stage','deposit','snake','lake','mecha','check','sleep','tea','audit','quiet','spin'].includes(base)?'稀有':'普通';
+ const rarity=['crew','ribbon','launch','boss','purge','save','reign','roster'].includes(base)?'典藏':
+  ['relay','press','stage','deposit','snake','lake','mecha','check','sleep','tea','audit','quiet','spin','edict','refuse','mirror','over','again','bleed','pass','fame','twice'].includes(base)?'稀有':'普通';
  function variant(upgraded){
   const [say,note]=says[base];
   const k={...empty,...record,...(upgraded?boost:null),base,upgraded,rarity,say,note};
-  k.type=k.power?'能力':k.attack?'进攻':'策略';
+  if(k.power)k.lasting=true;
+  k.trash=tag(k);k.type=k.trash?'废牌':k.lasting?'能力':k.attack||k.later?'进攻':'策略';
   if(upgraded){k.id+='+';k.name+='+'}
   const lines=[],short=[];
   function effect(n,brief,detail){
    if(!n)return;
    short.push(brief);lines.push(detail);
   }
-  effect(k.attack,'攻'+k.attack,'造成 '+k.attack+' 点伤害');
+  if(k.x)effect(1,'每费攻'+k.attack,'花光剩下的费用，每费造成 '+k.attack+' 点伤害');
+  else if(k.purge===99)effect(1,'每张攻'+k.attack,'把其余手牌全部拉黑，每张造成 '+k.attack+' 点伤害');
+  else if(k.times)effect(1,'攻'+k.attack+'×'+k.times,'造成 '+k.attack+' 点伤害，连打 '+k.times+' 下');
+  else effect(k.attack,'攻'+k.attack,'造成 '+k.attack+' 点伤害');
+  effect(k.lost,'越亏越高','自己每亏 '+k.lost+' 血，伤害再 +1');
+  effect(k.later,'下轮炸'+k.later,'下一轮开始时造成 '+k.later+' 点伤害');
   effect(k.guard,'盾'+k.guard,'获得 '+k.guard+' 点护盾');
   effect(k.heal,'回'+k.heal,'回复 '+k.heal+' 点生命');
   effect(k.draw,'抽'+k.draw,'抽 '+k.draw+' 张牌');
@@ -633,12 +789,31 @@ function copyForTower(record,boost){
   effect(k.rupture,'追问×'+k.rupture,'额外造成质疑层数 × '+k.rupture+' 的伤害，不减层');
   effect(k.chain,'连击+'+k.chain,'本轮之前每打出一张牌，这次多打 '+k.chain+' 点');
   effect(k.power,'常驻攻+'+k.power,'本场后续每次攻击伤害 +'+k.power+'，此牌本场移出');
+  effect(k.vuln,'破防'+k.vuln,'让对方破防 '+k.vuln+' 轮，挨打多受一半');
+  effect(k.weak,'心虚'+k.weak,'让对方心虚 '+k.weak+' 轮，攻击少四分之一');
+  effect(k.halo,'光环'+k.halo,'攒 '+k.halo+' 点光环。满 10 点进大帝形态：打人 ×3，马上 +3 费，下一轮退位');
+  effect(k.purge===1,'拉黑1张','拉黑手里 1 张牌，先挑吐槽，没有就挑最左边那张。拉黑的牌本场不再出现');
+  effect(k.thorn,'反弹'+k.thorn,'对方每打一下，自己吃 '+k.thorn+' 点');
+  effect(k.energy,'+'+k.energy+'费','这一轮多 '+k.energy+' 费');
+  effect(k.owe,'下轮−'+k.owe+'费','下一轮少 '+k.owe+' 费');
+  effect(k.again,'下击×2','这一轮下一张攻击牌的伤害打两遍');
+  effect(k.pass,'免死','下一次掉血直接免掉');
+  effect(k.loot,'击倒+'+k.loot+'票','用它击倒对手，多拿 '+k.loot+' 票');
+  effect(k.hoard,'盾不清','护盾不再每轮清零');
+  effect(k.goneGuard,'拉黑+'+k.goneGuard+'盾','每拉黑一张牌，得 '+k.goneGuard+' 点护盾');
+  effect(k.goneDraw,'拉黑抽'+k.goneDraw,'每拉黑一张牌，抽 '+k.goneDraw+' 张');
+  effect(k.haloTurn,'每轮光环'+k.haloTurn,'每轮开始时攒 '+k.haloTurn+' 点光环，满 10 点进大帝形态');
+  effect(k.formGuard,'换形态+'+k.formGuard+'盾','每次换形态，得 '+k.formGuard+' 点护盾');
   effect(k.stash,'留'+k.stash,'轮末可保留 '+k.stash+' 张手牌');
   effect(k.focus,'下轮+'+k.focus+'费','下一轮多 '+k.focus+' 点费用');
   effect(k.form==='up','进躁','进入躁形态：打人翻倍，挨打也翻倍');
   effect(k.form==='down','进郁','进入郁形态：离开时返 2 费');
   effect(k.form==='out','出形态','退出现在的形态');
-  k.text=short.join(' · ');k.detail=lines.join('。')+'。';
+  effect(k.dead,'打不出','打不出去，占一个位置');
+  effect(k.fade,'过期','过期：轮末还在手里就自动拉黑');
+  effect(k.gone,k.trash?'花费拉黑':'一次性','用后拉黑，本场不再出现');
+  effect(k.lasting&&!k.power,'能力','整场有效，此牌本场移出');
+  k.text=short.filter(t=>t!=='能力').join(' · ');k.detail=lines.join('。')+'。';
   return k;
  }
  const card=variant(false);
@@ -648,19 +823,20 @@ const tower=Object.freeze([
  ...cards.map(k=>copyForTower(k,refinements[k.id])),
  ...signature.map(([id,name,cost,tag,stats,boost],i)=>copyForTower({id,name,cost,tag,...stats,icon:cards.length+i,color:tints[tag]},boost))
 ]);
-const towerById=Object.freeze(Object.fromEntries(tower.flatMap(k=>[[k.id,k],[k.plus.id,k.plus]])));
+const litter=trash.map(([id,name,cost,tag,stats],i)=>Object.freeze({...copyForTower({id,name,cost,tag,...stats,icon:60+i,color:'#b9aed2'},{}),plus:null}));
+const towerById=Object.freeze(Object.fromEntries([...tower.flatMap(k=>[[k.id,k],[k.plus.id,k.plus]]),...litter.map(k=>[k.id,k])]));
 const get=(map,x)=>{const id=typeof x==='string'?x:x?.id;return Object.hasOwn(map,id)?map[id]:null};
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function towerHtml(arg,{compact=false,description=null,hideCost=false}={}){
  const k=get(towerById,arg);if(!k)return '';
- const kind={进攻:'hit',策略:'move',能力:'power'}[k.type];
+ const kind={进攻:'hit',策略:'move',能力:'power',废牌:'junk'}[k.type],cost=k.x?'X':k.dead?'–':k.cost;
  const rarity={普通:'base',稀有:'rare',典藏:'star'}[k.rarity];
- const label=k.name+'　'+k.type+'　'+k.rarity+'　'+k.tag+'　'+k.cost+' 费。'+k.detail;
+ const label=k.name+'　'+k.type+'　'+k.rarity+'　'+k.tag+'　'+cost+' 费。'+k.detail;
  const cls=['dk-card','dk-solo','dk-'+kind,'dk-'+rarity,compact?'dk-sm':'dk-lg',k.upgraded?'dk-plus':'',k.name.replace('+','').length>4?'dk-long':''].join(' ');
  const info=(description!=null?escape(description):compact?k.text.split(' · ').map(x=>'<em>'+x+'</em>').join(''):k.detail);
  const name=k.upgraded?k.name.slice(0,-1):k.name;
  return '<div class="'+cls+'" role="img" aria-label="'+escape(label)+'" style="--tint:'+k.color+'">'+
-  (hideCost?'':'<i>'+k.cost+'</i>')+
+  (hideCost?'':'<i>'+cost+'</i>')+
   '<u aria-hidden="true"></u>'+
   art(k)+
   '<b>'+(name.length>5?'<s>'+name+'</s>':name)+(k.upgraded?'<sup>+</sup>':'')+'</b>'+
@@ -779,6 +955,8 @@ function knight(p,form='',power=0){
   }
   for(let j=0;j<24;j++)rect(-12-j*.75,-24+j,14+j*.5,1,j>21?'#7f2036':j%7<2?'#d94255':'#b92d47');
   rect(-31,0,19,1,ink);
+  // 大帝形态：一身金甲，头顶一圈光环，剑也换成金的。
+  const king=form==='king';if(king){for(let i=0;i<16;i++){const a=i*Math.PI/8;limb([[Math.round(Math.cos(a)*27),-34+Math.round(Math.sin(a)*25)],[Math.round(Math.cos(a)*(36+i%2*5)),-34+Math.round(Math.sin(a)*(33+i%2*5))]],2,1,i%2?'#ffe684':'#fffcf0','#d2842f')}form='up'}
   const plate=form==='up'?'#ffd257':form==='down'?'#5f86c9':steel,dark=form==='up'?'#d2842f':form==='down'?'#33508f':steelDark;
   rect(-16,2,33,2,'#00000045');
   for(const i of [-1,1]){box(i*5-3,-10,7,11,plate);rect(i*5-2,-5,5,1,dark);rect(i*5-2,-2,5,2,dark)}
@@ -801,10 +979,12 @@ function knight(p,form='',power=0){
     limb([[19,-20],[39,-54]],3,1,blade,form==='up'?'#c4602c':'#3d5b9a');for(let i=0;i<14;i++)rect(22+i*1.15,-26-i*2,1,2,'#ffffff');
     limb([[13,-24],[24,-17]],2,2,honey);star(39,-56,3,cream);star(33,-37,1,cream);
   }
+  if(king){rect(-14,-64,29,2,'#d2842f');rect(-16,-62,33,3,'#ffe684');rect(-14,-59,29,2,'#d2842f');rect(-10,-62,21,1,'#fffcf0')}
 }
 // 别人看到的他：浴巾当披风，纸王冠，手里一卷企划书。形态换了，也就是换个道具。
 function crown(p,x,y){for(const i of [0,8,16])p.box(x+i,y-4,5,6,'#f3d79a','#a98a54');p.box(x-1,y,23,7,'#f3d79a','#a98a54');p.rect(x+4,y+3,13,2,'#d96a55')}
 function regular(p,form=''){
+  if(form==='king')form='up';
   const {rect,box,limb,orb}=p;
   for(let j=0;j<22;j++){const a=12+Math.round(j*.72);rect(-a-1,-24+j,a+1,1,'#5d8fa3');rect(-a,-24+j,a,1,j%7<2?'#ffffff':'#8fd0e6')}rect(-28,-2,17,1,'#5d8fa3');
   body(p,{cloth:'#4f8f92',shirt:null,pants:'#6d6a66',shoe:'#e9e2d2'});rect(-6,-19,13,6,'#e9e2d2');rect(-4,-17,9,2,'#9c968a');
@@ -1041,12 +1221,13 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   'use strict';
   const view=typeof window==='undefined'?null:window.ClimbView;
   const encounters={
-    lobby:['前台经理',1,20,[5,8,9],'没有预约？先说服前台。'],
-    audit:['报销专员',2,30,[7,9,8],'您把电梯票也报了？'],
-    review:['盲审老师',3,36,[8,6,13],'先去掉那页自我介绍。'],
-    partner:['天使投资鹅',4,42,[10,8,12],'你的现金流会游泳吗？'],
-    elite:['BCC 尽调官',4,51,[8,15,10],'请用现在完成时介绍业绩。'],
-    roof:['三个饭',5,71,[9,12,15,8],'炒饭、鹿肉饭、左球，今天三饭同天。']
+    lobby:['前台经理',1,27,[{hit:5},{hit:4,wall:4},{hit:9}],'没有预约？先说服前台。'],
+    audit:['报销专员',2,42,[{hit:7},{hit:4,junk:1},{hit:10}],'您把电梯票也报了？'],
+    review:['盲审老师',3,50,[{hit:6,weak:2},{hit:3,times:3},{hit:12}],'先去掉那页自我介绍。'],
+    partner:['天使投资鹅',4,60,[{hit:9},{wall:8,rage:2},{hit:5,times:2},{hit:11}],'你的现金流会游泳吗？'],
+    elite:['BCC 尽调官',4,72,[{hit:6,vuln:2},{hit:4,times:3},{hit:7,wall:7,junk:1},{hit:14}],'请用现在完成时介绍业绩。'],
+    // 三首恶龙剩几颗头就咬几下。
+    roof:['三个饭',5,115,[{hit:3,heads:1},{hit:8,seen:2},{hit:13},{hit:5,wall:8,rage:1},{hit:3,heads:1,vuln:2}],'炒饭、鹿肉饭、左球，今天三饭同天。']
   };
   // 他眼里每一层都是怪物。别人看到的，是上面那个名字。
   const beasts={lobby:'石像守门人',audit:'吃票的宝箱',review:'蒙眼大法师',partner:'喷火的黄金鹅',elite:'黑甲审判官',roof:'三首恶龙'};
@@ -1078,12 +1259,18 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     ['咱爸的投资','每场胜利多拿 6 票。这不叫啃老'],
     ['盒我堂哥','每场第一次挨打，伤害减半'],
     ['战略协议','每场透支一次，不掉血'],
-    ['八字很硬','血量归零时留 1 血，本局一次']
+    ['八字很硬','血量归零时留 1 血，本局一次'],
+    ['新手光环','每场开局就有 4 点光环'],
+    ['口德','“反弹给你啊，有没有口德。”每场自带 2 点反弹'],
+    ['睡了勿扰','“睡了，吵我的人拉黑。”每场第一次塞来的吐槽直接拉黑']
   ];
+  // 名字、打法、起手牌、战后更容易碰到的牌。
   const schools=[
-    ['连珠炮','先铺垫，再用「我人还活着」收尾。',['pitch','snake','turn','rebut','relay']],
-    ['舆论战','让对方背上质疑，再用「你去过几家LV」引爆。',['leak','leak','audit','press','file']],
-    ['长线派','打出能力叠加攻力，留一张大牌等蓄费。',['deposit','ribbon','stage','ppt','crew']]
+    ['连珠炮','先铺垫，再用「我人还活着」收尾。',['pitch','lips','turn','rebut','relay'],['lips','again','loan','rebut','relay','bleed']],
+    ['舆论战','让对方背上质疑，再用「你去过几家LV」引爆。',['leak','leak','audit','press','timid'],['crack','timid','leak','press','audit','mirror']],
+    ['长线派','打出能力叠加攻力，留一张大牌等蓄费。',['deposit','ribbon','stage','wait','crew'],['save','over','wait','crew','ribbon','stage','mirror']],
+    ['登基派','攒满 10 点光环进大帝形态，那一轮打人三倍。',['beam','beam','glow','edict','snake'],['glow','beam','edict','reign','again','lips','twice']],
+    ['黑名单','把手牌拉黑换护盾，最后一口气全拉黑。',['mute','mute','refuse','fickle','purge'],['mute','refuse','roster','purge','fickle','fame','pass']]
   ];
   // 熙的原话。开场接对手的话，之后按这一下发生了什么来回嘴。
   const retorts={
@@ -1094,18 +1281,21 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   const formLines={
     up:['资本家就是最伟大的人。','你骂资本家，只是仇富心态作祟罢了。','我要榨干美国资本家的米。'],
     down:['我的共产主义镰刀饥渴难耐。','我会给人民发钱。其他的资本家不会。','我的初心是为了毁灭资本主义世界，谢谢。'],
-    out:['不聊了，没意思，都是口嗨。']
+    out:['不聊了，没意思，都是口嗨。'],
+    king:['颤抖吧，凡人们！愚蠢的人类啊！','我要颁布圣旨了。']
   };
-  const forms={up:['躁形态','资本家','打人 ×2，挨打 ×2'],down:['郁形态','无产斗士','离开时返 2 费']};
+  const forms={up:['躁形态','资本家','打人 ×2，挨打 ×2'],down:['郁形态','无产斗士','离开时返 2 费'],king:['大帝形态','登基','打人 ×3，下轮退位']};
   function quip(g,fx){
     if(!fx)return '';
     if(fx.head)return headLines[fx.head]||'';
     if(fx.form&&fx.base!=='quiet')return formLines[fx.form][g.draws%formLines[fx.form].length];
     if(fx.kind==='end'){
+      if(fx.pass)return '美硕帮都有免死金牌，无论怎么骂我都没事。';
       if(fx.fated)return '耶稣的八字没有我的硬。';
       if(fx.cousin)return '别盒我爹了，盒我堂哥吧。';
       if(fx.damage&&g.hp<=10)return '我只需要成功一次！';
       if(fx.damage)return fx.halo?'你们骂我只会让我的主角光环更加耀眼。':fx.damage>=8?'得到的就是无尽的谩骂和攻击。':'我就是要大家多多来骂我。';
+      if(fx.back)return '反弹给你啊，有没有口德。';
       return fx.blocked?'區这个字防御力很强的。':'';
     }
     if(fx.kind==='borrow')return g.perks.includes(8)?'仁熙集团就是和摩根大通达成了战略协议怎么了。':'绝不贷款，恶臭的银行家们休想赚我的米。';
@@ -1124,21 +1314,48 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     return f.hand.length-before;
   }
   const double=g=>g.perks.includes(5);
-  const intent=(g,t=g.fight.turn)=>{const attacks=encounters[g.fight.id][3];return Math.max(0,attacks[(t-1)%attacks.length]+Math.max(0,t-4)*2-(double(g)?2:0))};
-  function round(g){
+  const move=(f,t=f.turn)=>{const list=encounters[f.id][3],m=list[(t-1)%list.length],ramp=Math.max(0,t-4);
+    return m.hit?{...m,hit:m.hit+ramp*(m.times||m.heads?1:2)}:m};
+  const swings=f=>f.fan?heads(f):f.times;
+  const taken=f=>(f.form==='up'?2:1)*(f.vuln?1.5:1)*(f.foeWeak?.75:1);
+  // 对方这一轮每下打多少，和一共打多少。
+  const each=(f,hit=f.hit)=>hit?Math.floor((hit+f.rage)*taken(f)):0;
+  const incoming=g=>{const f=g.fight,sum=each(f)*swings(f);return sum?Math.max(0,sum-(double(g)?2:0)):0};
+  const counters=['wall','rage','foeVuln','foeWeak','vuln','weak','glow','thorn','again','later','pass','owe','hoard','goneGuard','goneDraw','haloTurn','formGuard','fan','hush'];
+  function shift(f,to){
+    // 和杀戮尖塔的观者一样，郁形态的费用在离开时才给。
+    const from=f.form||'',next=to==='out'?'':to;
+    if(!to||from===next)return '';
+    f.form=next;f.guard+=f.formGuard;
+    if(from==='down')f.charge+=2;if(next==='king')f.charge+=3;
+    return to;
+  }
+  function shine(f,n){
+    if(!n)return '';
+    f.glow+=n;if(f.glow<10||f.form==='king')return '';
+    f.glow-=10;return shift(f,'king');
+  }
+  function strike(f,n){const soak=Math.min(f.wall,n);f.wall-=soak;f.hp=Math.max(0,f.hp-n+soak);return n-soak}
+  function take(f,i){const [id]=f.hand.splice(i,1);f.keep=f.keep.filter(k=>k!==i).map(k=>k>i?k-1:k);return id}
+  function banish(f,id){f.gone.push(id);f.guard+=f.goneGuard;return f.goneGuard}
+  function round(g,fx={}){
     const f=g.fight;
-    f.turn++;f.charge=3+f.focus+Number(f.turn===1&&g.perks.includes(3));f.guard=g.perks.includes(1)?3:0;
-    f.boost=(g.perks.includes(0)?3:0)+(f.halo||0);f.halo=0;f.last='';f.combo=false;f.focus=0;f.played=0;f.keep=[];f.stash=0;
-    f.hit=intent(g);const old=f.cycles,n=draw(g,4);
+    f.turn++;f.charge=Math.max(0,3+f.focus-f.owe+Number(f.turn===1&&g.perks.includes(3)));f.guard=(f.hoard?f.guard:0)+(g.perks.includes(1)?3:0);
+    f.boost=(g.perks.includes(0)?3:0)+(f.halo||0);f.halo=0;f.last='';f.combo=false;f.focus=0;f.owe=0;f.played=0;f.keep=[];f.stash=0;f.again=0;
+    const m=move(f);f.hit=m.hit||0;f.times=m.times||1;f.fan=m.heads?1:0;
+    if(f.form==='king'){shift(f,'out');fx.form='out'}
+    if(f.later){fx.later=strike(f,f.later);f.later=0}
+    fx.form=shine(f,f.haloTurn)||fx.form;
+    const old=f.cycles,n=draw(g,4);
     if(f.cycles>old)g.log+='　弃牌洗回';
     return n;
   }
-  function offers(kit,elite=false){
+  function offers(kit,elite=false,theme=[]){
     // Always offer a solo tactic alongside a familiar card and a wild pick.
     const base=kit.cards.filter(x=>!x.upgraded&&!['pitch','diploma'].includes(x.id));
-    const exclusive=x=>x.power||x.dot||x.rupture||x.chain||x.focus||x.stash||x.form;
+    const exclusive=x=>x.icon>=16;
     const choose=pool=>{
-      const weighted=pool.flatMap(x=>Array({普通:4,稀有:3,典藏:2}[x.rarity]).fill(x));
+      const weighted=pool.flatMap(x=>Array({普通:4,稀有:3,典藏:2}[x.rarity]*(theme.includes(x.id)?4:1)).fill(x));
       return weighted[Math.floor(Math.random()*weighted.length)];
     };
     const pair=[choose(base.filter(exclusive)),choose(base.filter(x=>!exclusive(x)))];
@@ -1149,74 +1366,95 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     g.done.push(id);g.log='';g.phase=id;
     if(encounters[id]){
       const [,look,hp,,intro]=encounters[id];g.phase='fight';g.log=intro;
-      g.fight={id,look,hp,max:hp,turn:0,hand:[],used:[],draw:shuffle(g.deck),cycles:0,borrowed:false,power:0,active:[],dot:0,focus:0};
+      g.fight={id,look,hp,max:hp,turn:0,hand:[],used:[],draw:shuffle(g.deck),cycles:0,borrowed:false,power:0,active:[],dot:0,focus:0,form:'',gone:[]};
+      for(const k of counters)g.fight[k]=0;
+      if(g.perks.includes(10))g.fight.glow=4;if(g.perks.includes(11))g.fight.thorn=2;
       round(g);
-    }else if(id==='shop'){g.picks=offers(kit);g.pruned=false;g.edited=false}
+    }else if(id==='shop'){g.picks=offers(kit,false,schools[g.school][3]);g.pruned=false;g.edited=false}
     else if(id==='story')g.boon=shuffle(perks.map((_,i)=>i).filter(i=>!g.perks.includes(i)))[0];
   }
   function advance(g,note=''){g.phase='map';g.floor++;g.log=note;delete g.fight;delete g.picks}
-  // 换形态。和杀戮尖塔的观者一样，郁形态的费用在离开时才给。
-  function shift(f,to){
-    const from=f.form||'',next=to==='out'?'':to;
-    if(!to||from===next)return '';
-    f.form=next;if(from==='down')f.charge+=2;
-    return to;
-  }
   // 掉头的那一下返回还剩几颗。
   const fallen=(f,before)=>{const now=heads(f);return f.id==='roof'&&now&&now<before?now:0};
-  const incoming=f=>f.hit*(f.form==='up'?2:1);
   function victory(g,kit){
     if(g.perks.includes(2))g.hp=Math.min(g.max,g.hp+6);
     if(g.floor===7){g.phase='win';g.notice='';g.scene=0;return}
-    g.phase='draft';const cash=(g.fight.id==='lobby'?12:g.fight.id==='elite'?24:18)+(g.perks.includes(6)?6:0);
+    g.phase='draft';const cash=(g.fight.id==='lobby'?12:g.fight.id==='elite'?24:18)+(g.perks.includes(6)?6:0)+(g.fight.loot||0);
     g.money+=cash;g.log='胜利！获得 '+cash+' 票。'+(g.fight.id==='elite'?'“bcc在我的黑名单里地位垫底。”':'');
     if(g.fight.id==='elite'){const extra=shuffle(perks.map((_,i)=>i).filter(i=>!g.perks.includes(i)))[0];g.perks.push(extra);g.log+='勋章「'+perks[extra][0]+'」已佩戴。'}
-    g.picks=offers(kit,g.fight.id==='elite');
+    g.picks=offers(kit,g.fight.id==='elite',schools[g.school][3]);
   }
-  const shield=g=>g.perks.includes(7)&&!g.fight.cousin&&incoming(g.fight)>g.fight.guard;
+  const shield=g=>g.perks.includes(7)&&!g.fight.cousin&&incoming(g)>g.fight.guard;
   function endTurn(g,kit){
-    const f=g.fight,before=heads(f),hit=incoming(f),tick=Math.min(f.hp,f.dot),cousin=shield(g),damage=cousin?Math.floor((hit-f.guard)/2):Math.max(0,hit-f.guard);
-    const fx={kind:'end',tick,blocked:Math.min(hit,f.guard),damage:0};
+    const f=g.fight,before=heads(f),m=move(f),tick=Math.min(f.hp,f.dot),fx={kind:'end',tick,blocked:0,damage:0};
     f.hp-=tick;f.dot=Math.max(0,f.dot-1);
     if(!f.hp){victory(g,kit);return fx}
-    fx.head=fallen(f,before);
+    const hit=incoming(g),cousin=shield(g),raw=Math.max(0,hit-f.guard);
+    let damage=cousin?Math.floor(raw/2):raw;
+    fx.blocked=Math.min(hit,f.guard);f.guard-=fx.blocked;
     if(cousin){f.cousin=1;fx.cousin=true}
+    if(damage&&f.pass){f.pass--;fx.pass=true;damage=0}
     g.hp=Math.max(0,g.hp-damage);fx.damage=damage;
     if(damage&&g.perks.includes(4)){f.halo=5;fx.halo=5}
-    g.log=(tick?'质疑 −'+tick+' · ':'')+(damage?'受到 '+damage+' 点伤害':'全部防住！');
+    g.log=(tick?'质疑 −'+tick+' · ':'')+(damage?'受到 '+damage+' 点伤害':fx.pass?'免死金牌挡掉了':hit?'全部防住！':'对方这轮没动手');
     if(!g.hp&&g.perks.includes(9)&&!g.fated){g.hp=1;g.fated=true;fx.fated=true;g.log+=' · 命硬，留 1 血'}
     if(g.hp===0){g.phase='lose';return fx}
+    if(hit&&f.thorn){fx.back=Math.min(f.hp,f.thorn*swings(f));f.hp-=fx.back;g.log+=' · 反弹 '+fx.back}
+    if(!f.hp){victory(g,kit);return fx}
+    // 旧状态先过一轮，这一招留下的从下一轮算起。
+    for(const k of ['vuln','weak','foeVuln','foeWeak'])f[k]=Math.max(0,f[k]-1);
+    f.wall=m.wall||0;f.rage+=m.rage||0;f.vuln+=m.vuln||0;f.weak+=m.weak||0;
+    const trash=[...Array(m.junk||0).fill('junk'),...Array(m.seen||0).fill('seen')];
+    if(trash.length&&g.perks.includes(12)&&!f.hush){f.hush=1;g.log+=' · 吐槽已拉黑'}
+    else if(trash.length){f.used.push(...trash);fx.junk=trash.length;g.log+=' · 牌堆里多了 '+trash.length+' 张'+kit.byId[trash[0]].name}
     const held=[];
-    f.hand.forEach((id,index)=>(f.keep.includes(index)?held:f.used).push(id));
-    f.hand=held;fx.draw=round(g);fx.turn=f.turn;
+    f.hand.forEach((id,index)=>{
+      if(kit.byId[id].fade)banish(f,id);else(f.keep.includes(index)?held:f.used).push(id);
+    });
+    f.hand=held;fx.draw=round(g,fx);fx.turn=f.turn;
+    if(fx.later)g.log+=' · 等到了，−'+fx.later;
     if(held.length>fx.draw)g.log+=' · 保留 '+(held.length-fx.draw)+' 张';
+    fx.head=fallen(f,before);
+    if(!f.hp)victory(g,kit);
     return fx;
   }
+  // X 费牌花光剩下的费用，至少要有 1 费。
+  const price=(f,x)=>x.x?Math.max(1,f.charge):x.cost;
+  const playable=(f,x)=>!x.dead&&price(f,x)<=f.charge;
   function forecast(g,x){
-    const f=g.fight;
-    const damage=((x.attack?x.attack+f.boost+f.power+Number(double(g)):0)+(x.chain||0)*f.played+(x.rupture||0)*f.dot)*(f.form==='up'?2:1);
-    const heal=Math.min(x.heal,g.max-g.hp),combo=!f.combo&&f.last===x.tag;
-    return {damage,heal,combo};
+    const f=g.fight,times=(x.x?f.charge:x.purge===99?Math.max(0,f.hand.length-1):x.times||1)*(x.attack?1+f.again:1);
+    const k=(f.form==='king'?3:f.form==='up'?2:1)*(f.foeVuln?1.5:1)*(f.weak?.75:1);
+    const one=x.attack?x.attack+f.power+Number(double(g))+(x.lost?Math.floor((g.max-g.hp)/x.lost):0):0;
+    const extra=(x.attack?f.boost:0)+(x.chain||0)*f.played+(x.rupture||0)*f.dot;
+    const raw=times?Math.floor(one*k)*times+Math.floor(extra*k):0;
+    const heal=Math.min(x.heal,g.max-g.hp),combo=!f.combo&&f.last===x.tag&&!x.trash;
+    return {raw,damage:Math.max(0,raw-f.wall),times,heal,combo};
   }
   function play(g,i,kit){
     const f=g.fight,x=kit.byId[f.hand[i]];
-    if(!x||x.cost>f.charge)return null;
-    const {damage,heal,combo}=forecast(g,x),before=heads(f);
-    if(x.attack)f.boost=0;
-    g.hp+=heal;f.hp=Math.max(0,f.hp-damage);f.guard+=x.guard;f.charge-=x.cost;f.played++;
+    if(!x||!playable(f,x))return null;
+    const {raw,heal,combo}=forecast(g,x),before=heads(f),shell=f.guard;
+    if(x.attack){f.boost=0;f.again=0}
+    g.hp+=heal;const damage=strike(f,raw);f.charge-=price(f,x);f.guard+=x.guard;f.played++;
     if(combo){f.combo=true;f.charge++}
-    f.dot+=x.dot||0;f.power+=x.power||0;f.focus+=x.focus||0;f.stash+=x.stash||0;
-    const from=f.form,form=shift(f,x.form);
-    f.last=x.tag;f.hand.splice(i,1);g.draws++;
-    f.keep=f.keep.filter(k=>k!==i).map(k=>k>i?k-1:k);
+    f.charge+=x.energy;f.foeVuln+=x.vuln;f.foeWeak+=x.weak;
+    for(const k of ['dot','power','focus','stash','thorn','again','later','pass','owe','hoard','goneGuard','goneDraw','haloTurn','formGuard'])f[k]+=x[k];
+    const from=f.form;let form=shift(f,x.form);
+    f.last=x.tag;take(f,i);g.draws++;
+    // 拉黑：先挑吐槽，没有就挑最左边那张。
+    let gone=0;
+    for(let n=Math.min(x.purge,f.hand.length);n>0;n--){const j=f.hand.findIndex(id=>kit.byId[id].trash);banish(f,take(f,Math.max(0,j)));gone++}
+    if(x.gone){banish(f,x.id);gone++}
+    form=shine(f,x.halo)||form;
     // Resolve the draw first. A card cannot draw itself from an empty deck.
-    const old=f.cycles,n=draw(g,x.draw);
-    if(x.power)f.active.push(x.id);else f.used.push(x.id);
-    const acts=[damage?'伤害 '+damage:'',x.guard?'盾 +'+x.guard:'',heal?'回血 '+heal:'',x.draw?'抽 '+n:'',x.dot?'质疑 +'+x.dot:'',x.power?'攻力 +'+x.power:'',x.focus?'下轮 +'+x.focus+' 费':'',x.stash?'可留 '+f.stash+' 张':'',combo?'连招 +1 费':'',form?(forms[form]?.[0]||'冷静了'):'',form&&from==='down'?'返 2 费':'',f.cycles>old?'洗牌':''].filter(Boolean);
+    const old=f.cycles,n=draw(g,x.draw+gone*f.goneDraw),guard=f.guard-shell;
+    if(x.lasting)f.active.push(x.id);else if(!x.gone)f.used.push(x.id);
+    const calm=Boolean(form&&from==='down');
+    const acts=[damage?'伤害 '+damage:raw?'被对方的盾挡住':'',guard?'盾 +'+guard:'',heal?'回血 '+heal:'',x.draw||n?'抽 '+n:'',x.dot?'质疑 +'+x.dot:'',x.vuln?'对方破防':'',x.weak?'对方心虚':'',x.halo?'光环 '+f.glow+'/10':'',gone?'拉黑 '+gone+' 张':'',x.power?'攻力 +'+x.power:'',x.thorn?'反弹 +'+x.thorn:'',x.energy?'+'+x.energy+' 费':'',x.focus?'下轮 +'+x.focus+' 费':'',x.stash?'可留 '+f.stash+' 张':'',combo?'连招 +1 费':'',form?(forms[form]?.[0]||'冷静了'):'',calm?'返 2 费':'',f.cycles>old?'洗牌':''].filter(Boolean);
     g.log=x.name+' · '+(acts.join('，')||'已打出');
     const head=fallen(f,before);
-    if(!f.hp)victory(g,kit);
-    return {kind:'play',head,form,calm:Boolean(form&&from==='down'),damage,heal,combo,draw:n,guard:x.guard,focus:x.focus,stash:x.stash,dot:x.dot,power:x.power,tag:x.tag,base:x.base,say:x.say};
+    if(!f.hp){f.loot=x.loot;victory(g,kit)}
+    return {kind:'play',head,form,calm,damage,heal,combo,draw:n,guard,gone,focus:x.focus,stash:x.stash,dot:x.dot,power:x.power,vuln:x.vuln,weak:x.weak,shine:x.halo,thorn:x.thorn,tag:x.tag,base:x.base,say:x.say};
   }
   function enhance(g,index,kit){
     const id=g.deck[index],mod=kit.byId[id]?.plus;
@@ -1231,7 +1469,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     return true;
   }
   function restore(g,kit){
-    const arr=ids=>Array.isArray(ids)&&ids.length<=32&&ids.every(id=>typeof id==='string'&&Object.hasOwn(kit.byId,id));
+    const arr=ids=>Array.isArray(ids)&&ids.length<=60&&ids.every(id=>typeof id==='string'&&Object.hasOwn(kit.byId,id));
     const ints=(o,fields)=>fields.every(k=>Number.isSafeInteger(o[k])&&o[k]>=0&&o[k]<20000);
     if(g?.ver===1){
       g.ver=2;g.school=0;
@@ -1245,8 +1483,9 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       (g.phase!=='story'||Number.isInteger(g.boon)&&g.boon>=0&&g.boon<perks.length)))return false;
     if(g.phase!=='fight')return true;
     const f=g.fight;
-    return f&&typeof f.id==='string'&&Object.hasOwn(encounters,f.id)&&arr(f.hand)&&arr(f.draw)&&arr(f.used)&&arr(f.active)&&
-      [undefined,'','up','down'].includes(f.form)&&f.max>0&&
+    if(f&&typeof f==='object'){for(const k of counters)f[k]??=0;f.times??=1;f.gone??=[]}
+    return f&&typeof f.id==='string'&&Object.hasOwn(encounters,f.id)&&arr(f.hand)&&arr(f.draw)&&arr(f.used)&&arr(f.active)&&arr(f.gone)&&ints(f,counters)&&ints(f,['times'])&&
+      [undefined,'','up','down','king'].includes(f.form)&&f.max>0&&
       Array.isArray(f.keep)&&f.keep.every(i=>Number.isInteger(i)&&i>=0&&i<f.hand.length)&&ints(f,['turn','look','hp','max','charge','guard','hit','boost','power','focus','stash','dot','played','cycles']);
   }
   function open(ctx){
@@ -1302,18 +1541,25 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
         '<div class="ct-actions">'+btn('rules','玩法')+(first?'':btn('reset','重开'))+'</div>';
     }
     const actor=name=>'<canvas '+size()+' aria-hidden="true" class="ct-actor ct-'+name+'"></canvas>';
+    // 对方这一招除了打人还干什么。
+    const side=m=>[m.wall?'上盾 '+m.wall:'',m.rage?'攻力 +'+m.rage:'',m.weak?'让你心虚 '+m.weak:'',m.vuln?'让你破防 '+m.vuln:'',m.junk?'塞 '+m.junk+' 张吐槽':'',m.seen?'塞 '+m.seen+' 张已读不回':''].filter(Boolean).join(' · ');
+    const plan=(f,m)=>[m.hit?'攻 '+(m.hit+f.rage)+(m.times||m.heads?'×'+(m.heads?heads(f):m.times):''):'',side(m)].filter(Boolean).join(' · ');
     function fight(){
-      const f=g.fight,hit=incoming(f),raw=Math.max(0,hit-f.guard),net=shield(g)?Math.floor(raw/2):raw,lethal=f.dot>=f.hp,form=forms[f.form];
+      const f=g.fight,hit=incoming(g),raw=Math.max(0,hit-f.guard),cut=shield(g)?Math.floor(raw/2):raw,net=f.pass?0:cut,lethal=f.dot>=f.hp,form=forms[f.form];
       const color=net===0||lethal?'safe':net>=g.hp?'danger':'';
-      const cheap=f.hand.some(id=>byId[id].cost<=f.charge),next=intent(g,f.turn+1);
-      const effects=[form?form[0]+'：'+form[2]:'',f.power?'攻力 +'+f.power:'',f.boost?'首击 +'+f.boost:'',f.dot?'对方质疑 '+f.dot:'',f.stash?'留牌 '+f.keep.length+'/'+f.stash:'',f.focus?'下轮 +'+f.focus+' 费':''].filter(Boolean);
-      const foe=lethal?'质疑先结算，直接获胜':net===0?'全防住':net>=g.hp?'危险！掉 '+net:'将掉 '+net;
+      const cheap=f.hand.some(id=>playable(f,byId[id])&&!byId[id].trash),now=move(f);
+      const mine=[f.vuln&&['bad','破防 '+f.vuln],f.weak&&['bad','心虚 '+f.weak],(f.glow||f.haloTurn)&&['glow','光环 '+f.glow+'/10'],f.power&&['','攻力 +'+f.power],f.boost&&['','首击 +'+f.boost],f.again&&['','下击 ×'+(1+f.again)],f.thorn&&['','反弹 '+f.thorn],f.pass&&['','免死 '+f.pass],f.later&&['','下轮炸 '+f.later],f.hoard&&['','盾不清'],f.goneGuard&&['','拉黑 +'+f.goneGuard+' 盾'],f.goneDraw&&['','拉黑抽 '+f.goneDraw],f.formGuard&&['','换形态 +'+f.formGuard+' 盾'],f.stash&&['','留牌 '+f.keep.length+'/'+f.stash],f.focus-f.owe&&['','下轮 '+(f.focus>f.owe?'+':'−')+Math.abs(f.focus-f.owe)+' 费']].filter(Boolean);
+      const his=[f.wall&&['','盾 '+f.wall],f.rage&&['','攻力 +'+f.rage],f.foeVuln&&['good','破防 '+f.foeVuln],f.foeWeak&&['good','心虚 '+f.foeWeak],f.dot&&['good','质疑 '+f.dot]].filter(Boolean);
+      const tags=(list,who)=>list.map(([c,t])=>'<b class="ct-mark'+(c?' ct-'+c:'')+(who?' ct-his':'')+'">'+(who?'敌 ':'')+t+'</b>').join('');
+      const effects=(form?'<b class="ct-form-'+f.form+'">'+form[0]+'：'+form[2]+'</b>':'')+tags(mine)+tags(his,true);
+      const foe=lethal?'质疑先结算，直接获胜':!hit?'这轮不打人':net===0?f.pass&&cut?'免死金牌挡掉':'全防住':net>=g.hp?'危险！掉 '+net:'将掉 '+net;
+      const extra=side(now);
       return '<div class="ct-stage'+(f.form?' ct-'+f.form:'')+(view.tall(f.id)?' ct-tall':'')+(real?' ct-real':'')+'">'+banner(true)+actor('hero')+actor('foe')+'<span>第 '+f.turn+' 轮</span><q class="ct-said"></q>'+
         '<div class="ct-fx" aria-hidden="true"></div><button type="button" class="ct-peek" data-ct="peek" aria-label="切换视角：他眼里或现实"><b></b></button></div>'+
         '<div class="ct-vitals">'+stat('熙',g.hp,g.max)+stat(foeName(f),f.hp,f.max,'coral')+'</div>'+
-        '<div class="ct-intent '+color+'"><b>盾 '+f.guard+'</b>　敌攻 '+f.hit+(f.form==='up'?'×2':'')+' → '+foe+(lethal?'':'　下轮攻 '+next)+'</div>'+
-        (effects.length?'<div class="ct-effects">'+effects.map((s,i)=>'<b'+(i===0&&form?' class="ct-form-'+f.form+'"':'')+'>'+s+'</b>').join('')+'</div>':'')+
-        '<div class="ct-detail"><b>⚡ '+f.charge+' 费</b><span>'+(f.combo?'已返 1 费':f.last?'再打「'+e(f.last)+'」返 1 费':'连续同类返 1 费')+'</span><small>抽堆 '+f.draw.length+' / 弃 '+f.used.length+'</small></div>'+
+        '<div class="ct-intent '+color+'"><b>盾 '+f.guard+'</b>　'+(hit?'敌攻 '+each(f)+(swings(f)>1?'×'+swings(f):'')+' → ':'')+foe+(extra?' · '+extra:'')+(lethal?'':'<small>下轮：'+plan(f,move(f,f.turn+1))+'</small>')+'</div>'+
+        (effects?'<div class="ct-effects">'+effects+'</div>':'')+
+        '<div class="ct-detail"><b>⚡ '+f.charge+' 费</b><span>'+(f.combo?'已返 1 费':f.last?'再打「'+e(f.last)+'」返 1 费':'连续同类返 1 费')+'</span><small>抽堆 '+f.draw.length+' / 弃 '+f.used.length+(f.gone.length?' / 黑 '+f.gone.length:'')+'</small></div>'+
         '<div class="ct-hand">'+(f.hand.map((id,i)=>pick(id,i,'play','')).join('')||'<div class="ct-desc">手牌已用完，结束回合重新抽牌。</div>')+'</div>'+
         '<div class="ct-report" aria-live="polite"></div>'+
         '<div class="ct-actions ct-battle-actions">'+btn('rules','玩法')+btn('borrow',f.borrowed?'已透支':g.perks.includes(8)?'免费换 1 费':'−4 血换 1 费','soft','',f.borrowed||!g.perks.includes(8)&&g.hp<=4)+btn('end','结束回合',cheap&&!lethal?'mint':'gold')+'</div>';
@@ -1322,17 +1568,17 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       const f=g.fight,x=byId[f.hand[selected]],report=el.querySelector('.ct-report');
       if(!report)return;
       el.querySelectorAll('[data-ct=play]').forEach((b,i)=>{
-        b.classList.toggle('ct-selected',i===selected);b.classList.toggle('ct-costly',byId[f.hand[i]].cost>f.charge);
+        b.classList.toggle('ct-selected',i===selected);b.classList.toggle('ct-costly',!playable(f,byId[f.hand[i]]));
         b.setAttribute('aria-pressed',String(i===selected));
       });
       if(!x){
         report.innerHTML='<div>'+e(g.log)+'</div><small>'+(f.stash>f.keep.length?'点选手牌可保留到下轮。':quick&&!f.stash?'点牌立即打出，玩法里可关闭。':'点牌看效果，再点一次出牌。')+'</small>';return;
       }
-      const {damage,heal,combo}=forecast(g,x),held=f.keep.includes(selected),canHold=held||f.keep.length<f.stash;
-      const info=[damage?'实伤 '+damage:'',heal?'回 '+heal:'',combo?'连招 +1 费':'',x.form==='up'&&f.form!=='up'&&damage<f.hp?'这轮敌攻变 '+f.hit*2:'',x.form&&x.form!=='down'&&f.form==='down'?'返 2 费':''].filter(Boolean);
+      const {raw,damage,times,heal,combo}=forecast(g,x),ok=playable(f,x),up=incoming({...g,fight:{...f,form:'up'}}),held=f.keep.includes(selected),canHold=held||f.keep.length<f.stash;
+      const info=[damage?'实伤 '+damage+(raw>damage?'（盾挡 '+(raw-damage)+'）':''):raw?'会被盾挡光':'',x.halo&&f.glow+x.halo>=10&&f.form!=='king'?'进大帝形态':'',heal?'回 '+heal:'',combo?'连招 +1 费':'',x.form==='up'&&f.form!=='up'&&damage<f.hp?'这轮敌攻变 '+up:'',x.form&&x.form!=='down'&&f.form==='down'?'返 2 费':''].filter(Boolean);
       report.innerHTML='<div class="ct-read"><b>'+x.name+'</b>　'+x.detail+'</div><div class="ct-play-bar">'+
         '<strong>'+info.join(' · ')+'</strong>'+(canHold?btn('keep',held?'取消留牌':'留到下轮'):'')+
-        btn('fire',x.cost>f.charge?'费用不足':'出牌 · '+x.cost+' 费','gold','',x.cost>f.charge)+'</div>';
+        btn('fire',x.dead?'打不出去':!ok?'费用不足':'出牌 · '+price(f,x)+' 费','gold','',!ok)+'</div>';
     }
     function library(){
       const editing=overlay==='upgrade',removing=overlay==='prune',viewing=overlay==='view',shop=g.phase==='shop';
@@ -1355,12 +1601,17 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       if(overlay==='reset')return column('放弃这次路演？',text('“我不路演，谢谢。”')+text('牌组、票券和勋章都会重置。')+btn('new','确定重开','gold')+btn('back','继续'));
       if(overlay==='rules')return '<h3>路演小抄</h3>'+text('“我不是卡牌游戏。” 二十四秒后：“有卡组，每回合开始时抽取。”')+'<div class="ct-rules">'+[
         ['轮到我','每轮 3 费、抽 4 张，手牌最多 7 张。费用和护盾本轮有效。抽空后会洗回弃牌。每场可透支一次，用 4 血换 1 费。'],
-        ['对手意图','结束回合时对方先受质疑伤害，再按预告攻击。护盾抵消等量伤害。第 5 轮起对手伤害逐轮 +2。剩余血量带到下一层。'],
+        ['对手意图','每个对手有自己的一套招，按顺序轮着来，下一招会提前写出来。「攻 4×3」是连打三下。他还会上盾、涨攻力、让你破防或心虚、往你牌堆里塞废牌。第 5 轮起越打越疼。'],
+        ['破防和心虚','破防：挨打多受一半。心虚：攻击少四分之一。两边都能中，每轮减 1。'],
+        ['光环和大帝形态','攒满 10 点光环就登基：马上 +3 费，打人三倍，下一轮自动退位。光环留着不清，只在本场有效。'],
+        ['躁和郁','躁形态是资本家：打人翻倍，挨打也翻倍。郁形态是无产斗士：平时没事，离开时返 2 费。同时只有一种形态，进大帝也算离开郁。'],
+        ['拉黑','拉黑的牌本场不再出现，下一场回来。让你拉黑时先挑废牌，没有就挑最左边那张。「过期」的牌留在手里过轮就自动拉黑。'],
+        ['废牌','「群友吐槽」花 1 费才能拉黑，「已读不回」打不出去，占一个位置，轮末自己消失。'],
+        ['反弹、免死、你等着','反弹：对方每打一下，自己先吃几点。免死：下一次掉血免掉。你等着：伤害到下一轮开始才炸。'],
         ['连招与连击','每轮首次连续打出同类牌返 1 费。连击牌另外按本轮已经打过的总张数加伤。'],
-        ['躁和郁','躁形态是资本家：打人翻倍，挨打也翻倍。郁形态是无产斗士：平时没事，离开时返 2 费。形态会留到下一轮，靠牌进出。常见打法是先郁着防一轮，再切到躁，拿返的费用爆发。'],
-        ['质疑与追问','每层质疑让对手出手前扣 1 血，之后只减 1 层。追问能提前打出额外伤害，质疑层数保留。'],
-        ['能力与蓄费','能力牌打出后本场移出牌组，攻力叠加，每张攻击都享受加成。预存费用只加到下一轮。'],
-        ['留牌与强化','获得留牌次数后，选手牌点「留到下轮」。最多保留 7 张，额外抽到手牌上限。战后能用选牌机会强化旧牌，休息和商店也能强化。票券只在本局使用。']
+        ['质疑与追问','每层质疑让对手出手前扣 1 血，不吃盾，之后只减 1 层。追问能提前打出额外伤害，质疑层数保留。'],
+        ['能力与费用','能力牌整场有效，打出后本场移出牌组。写着 X 的牌会花光剩下的费用。预存费用只加到下一轮。'],
+        ['留牌与强化','获得留牌次数后，选手牌点「留到下轮」。战后能用选牌机会强化旧牌，休息和商店也能强化。票券只在本局使用。']
       ].map(([a,b])=>'<div><b>'+a+'</b>'+text(b)+'</div>').join('')+'</div>'+text(quick?'已开启单击出牌。有留牌机会时仍会先选牌。':'先点牌预览，再点同一张牌或「出牌」确认。')+
         '<div class="ct-actions">'+btn('fast',quick?'改为预览出牌':'改为单击出牌')+btn('back','知道了','mint')+'</div>';
       if(overlay)return library();
@@ -1435,6 +1686,15 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       if(fx.focus)effect('hero','boost','蓄费 +'+fx.focus);
       if(fx.stash)effect('hero','wall','留牌 +'+fx.stash);
       if(fx.combo)effect('centre','boost','连招 +1 费');
+      if(fx.shine)effect('hero','boost','光环 +'+fx.shine);
+      if(fx.thorn)effect('hero','wall','反弹 +'+fx.thorn);
+      if(fx.vuln)effect('foe','doubt','破防 '+fx.vuln);
+      if(fx.weak)effect('foe','doubt','心虚 '+fx.weak);
+      if(fx.gone)effect('hero','turn','拉黑 '+fx.gone);
+      if(fx.back)effect('foe','hurt','反弹 −'+fx.back);
+      if(fx.later)effect('foe','hurt','等到了 −'+fx.later);
+      if(fx.pass)effect('hero','wall','免死！');
+      if(fx.junk)effect('hero','hurt','塞来 '+fx.junk+' 张');
       if(fx.head)effect('foe','turn','掉了一颗头！');
       if(fx.form)effect('hero','boost',forms[fx.form]?.[0]||'冷静了');
       if(fx.calm)effect('hero','cure','+2 费');
@@ -1484,7 +1744,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
         case 'back':overlay='';inspect=-1;break;
         case 'enter':enter(g,arg,kit);fx={kind:'deal',draw:g.fight?.hand.length};break;
         case 'play':
-          if((selected!==i&&(!quick||f.stash))||byId[f.hand[i]].cost>f.charge){
+          if((selected!==i&&(!quick||f.stash))||!playable(f,byId[f.hand[i]])){
             selected=i;focusCard();return;
           }
           fx=play(g,i,kit);break;
@@ -1516,7 +1776,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   }
   if(typeof window!=='undefined')window.ManorClimb={open};
   // Export just the rules to the local test harness. They never run on the multiplayer server.
-  else if(typeof module!=='undefined')module.exports={heads,quip,perks,initial,enter,play,forecast,endTurn,enhance,advance,restore,draw};
+  else if(typeof module!=='undefined')module.exports={heads,incoming,playable,price,encounters,schools,quip,perks,initial,enter,play,forecast,endTurn,enhance,advance,restore,draw};
 })();
 
 const pane=document.getElementById('pane');
