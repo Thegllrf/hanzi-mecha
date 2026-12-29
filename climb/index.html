@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>路演登顶</title>
-<meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="路演登顶"><meta property="og:description" content="他眼里在勇者斗恶龙，别人眼里他在发癫。"><meta property="og:image" content="https://renxijituan.com/climb/share.jpg">
+<title>熙塔吊</title>
+<meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="熙塔吊"><meta property="og:description" content="他眼里在勇者斗恶龙，别人眼里他在发癫。"><meta property="og:image" content="https://renxijituan.com/climb/share.jpg">
 <style>
 :root{color-scheme:dark;--ink:#130e2d;--paper:#fff4d5;--gold:#ffcf56;--mint:#69ebbc;--lav:#b1a0ff;--rose:#ff896a;--line:#7362af}
 *{box-sizing:border-box}
@@ -848,7 +848,7 @@ globalThis.DeckKit=Object.freeze({cards:Object.freeze(cards),byId,html,art,solo}
 if(typeof window!=='undefined')window.ClimbDeck=solo;
 })();
 
-/* 路演登顶的画面。同一局有两种看法：他眼里在勇者斗恶龙，别人眼里他一个人在发癫。只管画，不碰规则。 */
+/* 熙塔吊的画面。同一局有两种看法：他眼里在勇者斗恶龙，别人眼里他一个人在发癫。只管画，不碰规则。 */
 (()=>{
 'use strict';
 const ink='#221834',cream='#fff2cd',honey='#ffcb54',mint='#77f4c3',rose='#ff7b7b',flame='#ff9a3d';
@@ -1216,7 +1216,7 @@ function paint(canvas,game,{real=false}={}){
 if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
 })();
 
-/* 路演登顶 · An original seven-stop elevator pitch. Local solo progress only. */
+/* 熙塔吊 · An original seven-stop elevator pitch. Local solo progress only. */
 (()=>{
   'use strict';
   const view=typeof window==='undefined'?null:window.ClimbView;
@@ -1497,7 +1497,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       if(g.phase==='fight')said=retorts[g.fight.id];
       quick=localStorage.getItem(key+'.fast')==='1';
     }catch{}
-    const el=ctx.panel('香蜜湖 · 路演登顶','<section class="ct-game"></section>').firstElementChild;
+    const el=ctx.panel('香蜜湖 · 熙塔吊','<section class="ct-game"></section>').firstElementChild;
     const pane=el.closest('#pane'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
     ctx.cleanup(()=>{alive=false;el.onclick=null;clearTimeout(pending);clearTimeout(flash)});
     function save(){try{localStorage.setItem(key,JSON.stringify(g));localStorage.setItem(key+'.fast',quick?'1':'0')}catch{saved=false}}
