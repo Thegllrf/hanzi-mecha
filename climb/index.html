@@ -1600,7 +1600,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       if(names.length>1){names[0].textContent=real?'他的电量':'熙';names[1].textContent=real?encounters[f.id][0]+'的耐心':foeName(f)}
     }
     const foeName=f=>beasts[f.id]+(f.id==='roof'?' · 剩 '+heads(f)+' 颗头':'');
-    const column=(head,body)=>'<div class="ct-land">'+banner()+'<section class="ct-story"><div class="ct-kicker">XIANGMI PITCH　 /　0'+g.floor+'F</div><h3>'+head+'</h3>'+body+'</section></div>';
+    const column=(head,body)=>'<div class="ct-land">'+banner()+'<section class="ct-story"><div class="ct-kicker">HONEY LAKE PITCH　 /　0'+g.floor+'F</div><h3>'+head+'</h3>'+body+'</section></div>';
     const text=s=>'<p class="ct-desc">'+s+'</p>';
     const stat=(s,h,max,shade='mint')=>'<div class="ct-stat '+shade+'"><span>'+s+'</span><b>'+h+'/'+max+'</b><div><i style="width:'+Math.max(0,Math.min(100,100*h/max))+'%"></i></div></div>';
     function pick(id,i,action,label,disabled=false,active=false){

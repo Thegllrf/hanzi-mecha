@@ -41,7 +41,7 @@ h3.second{margin-top:20px}.pair{border-color:#ff98b6}.pair p{margin:2px 0}.pair 
 <header><a href="https://play.renxijituan.com/" id="back">‹　游戏厅</a><h1>养成熙熙</h1><button id="album">图鉴 <b>0</b></button></header>
 <div class="frame">
 <section class="left">
-<div class="name"><div><small>XIANGMI LAKE</small><h2 id="title">湖畔小熙</h2></div><span id="growth">Lv. 1</span></div>
+<div class="name"><div><small>HONEY LAKE</small><h2 id="title">湖畔小熙</h2></div><span id="growth">Lv. 1</span></div>
 <div class="look"><canvas width="160" height="192" id="model" aria-label="小熙的像素试衣间"></canvas><div class="measure"><strong id="cm"></strong><span></span><strong id="kg"></strong></div></div>
 <div id="bio"></div>
 <p id="speech" role="status"></p>
@@ -973,7 +973,7 @@ function dress(slot,k){
 }
 function exportCard(){
  const cv=document.createElement('canvas');cv.width=800;cv.height=1188;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
- c.fillStyle='#241b3e';c.fillRect(0,0,800,1188);c.fillStyle='#ffde92';c.font='bold 26px monospace';c.fillText('RENXI UNIVERSE   /   人生图鉴',40,62);c.drawImage($('model'),160,102,480,576);
+ c.fillStyle='#241b3e';c.fillRect(0,0,800,1188);c.fillStyle='#ffde92';c.font='bold 26px monospace';c.fillText('RENXIN UNIVERSE   /   人生图鉴',40,62);c.drawImage($('model'),160,102,480,576);
  c.fillStyle='#ffecc1';c.font='900 46px system-ui';c.fillText(ends[p.journey.ending],40,760,720);c.font='bold 28px system-ui';c.fillStyle='#b5f4d0';
  c.fillText('三天前我说要'+vows[p.journey.vow]+'。',40,823,720);
  c.fillStyle='#dfd5ff';c.fillText('三天后，'+story[2][p.journey.records[2]].result,40,875,720);
