@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#262046">
 <title>养成熙熙 · 我的将来完成时</title>
 <meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="养成熙熙"><meta property="og:description" content="他先放话，你让他打自己的脸。"><meta property="og:image" content="https://renxijituan.com/xixi/share.jpg">
+<meta name="robots" content="noindex">
 <style>:root{color-scheme:dark;--gold:#ffdc7b;--paper:#fff2d2;--lav:#d3c0ff;--ink:#1d1636;--line:#7e6aa4;--mint:#85edc2}
 *{box-sizing:border-box}body{margin:0;font:600 15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100svh;display:grid;place-items:center;color:var(--paper);background:radial-gradient(#ffd8ea48 .9px,transparent 1.4px) 0 0/34px 34px,radial-gradient(ellipse at 10% 16%,#79487c75,transparent 65%),linear-gradient(140deg,#251e49,#142036)}
 main{width:min(895px,94vw);margin:18px auto 12px}a,button{border:0;font:inherit;color:inherit;text-decoration:none;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active{translate:0 2px}button:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid var(--mint);outline-offset:1px}button:disabled{cursor:default;opacity:.5}
@@ -30,6 +31,9 @@ nav{background:#1b1632;border-radius:12px;padding:5px;gap:3px}nav button{flex:1;
 h3.second{margin-top:20px}.pair{border-color:#ff98b6}.pair p{margin:2px 0}.pair small{display:block;color:#ff98b6;font-size:12px}
 .bit{border-color:var(--gold)}.bit p{margin:2px 0;font-weight:800;color:#fff1d2}.bit small{display:block;margin-bottom:6px;font-size:12.5px;color:#b9f2da}
 .bit em{display:block;font-style:normal;font-size:12px;font-weight:900;color:var(--gold)}.bit em.real{color:#9af3d0;margin-top:6px}
+#bubble{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:max(14px,env(safe-area-inset-bottom));width:max-content;max-width:min(88vw,460px);pointer-events:none;background:#fff1d2;color:#382343;border:2px solid #1a1030;border-radius:12px;padding:9px 14px;font-size:14px;line-height:1.45;box-shadow:0 4px #17142d}
+#bubble[hidden]{display:none}#bubble small{display:block;font-size:12px;color:#8a5a63}
+.card{display:block;width:min(100%,400px);height:auto;margin:14px auto 0;border-radius:12px}
 </style>
 </head>
 <body>
@@ -47,14 +51,133 @@ h3.second{margin-top:20px}.pair{border-color:#ff98b6}.pair p{margin:2px 0}.pair 
 <div id="scene"></div>
 </section>
 </div>
-<footer><span id="save">本机自动保存</span><span>美硕帮工作室　✦　概念试玩</span></footer>
+<footer><span id="save">本机自动保存</span><span>美硕帮工作室　✦　仁熙宇宙</span></footer>
 </main>
-<script>/* 160 × 192, painted back to front on an integer pixel grid. */
+<div id="bubble" aria-hidden="true" hidden></div>
+<script>// Synchronous Canvas QR stamps. Only public game routes and public door numbers
+// can be printed. Never encode the current page URL, session, nickname or score.
+(() => {
+  'use strict';
+  const origin='https://play.renxijituan.com';
+  const paths={hall:'/',bank:'/?open=bank',snake:'/play/',daily:'/play/#daily',xixi:'/xixi/',ball:'/pinball/'};
+  function link(game,detail=''){
+    if(game==='race'||game==='visit'){
+      if(!/^[A-F0-9]{8}$/.test(detail))return origin+'/';
+      return origin+'/?home='+detail+(game==='race'?'&mode=race':'');
+    }
+    if(game==='practice'){
+      return origin+'/play/#practice'+(/^[a-z]{1,16}$/.test(detail)?'='+detail:'');
+    }
+    return origin+(Object.hasOwn(paths,game)?paths[game]:'/');
+  }
+
+  // QR Model 2, version 4-M. All destinations fit in 62 ASCII bytes.
+  // Two blocks of 32 data and 18 error correction codewords, interleaved.
+  const N=33, margin=4;
+  function mul(a,b){
+    let product=0;
+    while(b){
+      if(b&1)product^=a;
+      a=(a<<1)^((a&128)?0x11d:0);
+      b>>=1;
+    }
+    return product;
+  }
+  const generator=[1];
+  for(let i=0,alpha=1;i<18;i++,alpha=mul(alpha,2)){
+    generator.push(0);
+    for(let j=i+1;j>0;j--)generator[j]^=mul(generator[j-1],alpha);
+  }
+  function block(data){
+    const r=data.concat(Array(18).fill(0));
+    for(let i=0;i<32;i++){
+      const lead=r[i];
+      for(let j=0;j<19;j++)r[i+j]^=mul(lead,generator[j]);
+    }
+    return data.concat(r.slice(32));
+  }
+  function encode(url){
+    if(url.length>62||/[^\x20-\x7e]/.test(url))throw RangeError('Share URL exceeds QR capacity');
+    // 4-bit byte mode, 8-bit length, payload, 4-bit terminator.
+    const data=[0x40|(url.length>>4)];
+    let prev=url.length;
+    for(const ch of url){
+      const next=ch.charCodeAt(0);
+      data.push((prev&15)<<4|next>>4);prev=next;
+    }
+    data.push((prev&15)<<4);
+    for(let i=0;data.length<64;i++)data.push(i%2?0x11:0xec);
+    const a=block(data.slice(0,32)),b=block(data.slice(32)),bytes=[];
+    for(let i=0;i<a.length;i++)bytes.push(a[i],b[i]);
+    return bytes;
+  }
+
+  function matrix(url){
+    const bytes=encode(url);
+    const rows=Array.from({length:N},()=>Array(N).fill(null));
+    const put=(x,y,bit)=>{rows[y][x]=Number(bit)};
+    for(let i=0;i<N;i++){put(i,6,1-i%2);put(6,i,1-i%2)}
+    for(const [x,y] of [[3,3],[N-4,3],[3,N-4],[N-7,N-7]]){
+      const alignment=x===N-7,r=alignment?2:4;
+      for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){
+        if(x+i<0||y+j<0||x+i>=N||y+j>=N)continue;
+        const d=Math.max(Math.abs(i),Math.abs(j));
+        put(x+i,y+j,alignment?d!==1:d!==2&&d!==4);
+      }
+    }
+    // Format information for level M, checkerboard mask 0.
+    const fmt=i=>(0x5412>>i)&1;
+    for(let i=0;i<15;i++){
+      if(i<=7)put(8,i===7?8:i===6?7:i,fmt(i));
+      else put(i===8?7:14-i,8,fmt(i));
+      if(i<8)put(N-1-i,8,fmt(i));
+      else put(8,N-15+i,fmt(i));
+    }
+    put(8,N-8,1);
+    let bit=0,up=true;
+    for(let right=N-1;right>0;right-=2){
+      if(right===6)right--;
+      for(let j=0;j<N;j++){
+        const y=up?N-1-j:j;
+        for(let x=right;x>=right-1;x--){
+          if(rows[y][x]!==null)continue;
+          const value=bit<800?(bytes[bit>>3]>>(7-bit%8))&1:0;
+          put(x,y,value^Number((x+y)%2===0));bit++;
+        }
+      }
+      up=!up;
+    }
+    return rows;
+  }
+
+  function draw(c,game,x,y,size,detail,ink='#181932'){
+    const url=link(game,detail),rows=matrix(url);
+    const unit=Math.floor(size/(N+2*margin)),pad=Math.floor((size-unit*N)/2);
+    c.save();
+    c.fillStyle='#fff';c.fillRect(x,y,size,size);
+    c.fillStyle=ink;
+    rows.forEach((row,j)=>row.forEach((bit,i)=>{
+      if(bit)c.fillRect(x+pad+i*unit,y+pad+j*unit,unit,unit);
+    }));
+    c.restore();
+    return url;
+  }
+  globalThis.ShareQR=Object.freeze({draw,link});
+})();
+
+/* 160 × 192, painted back to front on an integer pixel grid. */
 (() => {
 'use strict';
 const range=(n,min,max,fallback)=>Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;
 // 过了 110 kg 还会接着变宽，只是越来越慢，不会撑出画面。
 const bulk=(weight,step,room)=>Math.round((range(weight,45,110,66)-66)*step+(weight>110?room*(1-Math.exp((110-weight)/130)):0));
+// 硅胶娃娃：成年人的比例，穿西装裙，和熙一样高。画小了会像小孩，别缩。小镇的房间和养成剧情共用这一张。
+const figure=['....kkkk....','...khhhhk...','..khhhhhhk..','..khsssshk..','..khksskhk..','..khsssshk..','..khsmmshk..','..khksskhk..','...kksskk...','..kkwsswkk..','.kddwwwwddk.','.kdddwwdddk.','.kdkddddkdk.','.kdkddddkdk.','.kdkyyyykdk.','.kskddddksk.','.kkkddddkkk.','...kddddk...','..kdlddldk..','..kdlddldk..','..kdlddldk..','..kdlddldk..','..kddddddk..','..kkkkkkkk..','...kskksk...','...kskksk...','...kskksk...','...kskksk...','...kskksk...','...kbkkbk...','..kbbkkbbk..','..kkkkkkkk..'];
+const dresses=[['#e8607f','#ffb0bd'],['#3f9fcf','#a9e4ff'],['#7d62cf','#c9b6ff'],['#2f9d7c','#a5f0cf']];
+window.drawStandIn=(g,x,y,scale=1,day=0)=>{
+ const [d,l]=dresses[((day%4)+4)%4],inks={k:'#221c3a',h:'#5a3a4d',s:'#ffd9bd',m:'#b8455c',d,l,w:'#fff4d0',y:'#ffcf56',b:'#6b3450'};
+ figure.forEach((line,v)=>[...line].forEach((k,u)=>{if(inks[k]){g.fillStyle=inks[k];g.fillRect(x+u*scale,y+v*scale,scale,scale)}}));
+};
 window.drawXixi = (canvas, {head=0,top=0,bottom=0,hand=0,pose='normal',height=170,weight=66}={})=>{
  // Anchor the soles. Shorter legs lower the waist, shorter sleeves lower the shoulders.
  // Clothes are cut to curved seam widths on individual scanlines. Head and room stay 1:1.
@@ -349,7 +472,7 @@ window.drawMiniXixi=(canvas,{head=0,top=0,bottom=0,hand=0,pose='normal',height=1
  r(13,6,14,3,hair);r(15,5,4,1,slate);r(14,6,3,1,slate);
  r(14,10,12,2,skin);r(13,9,3,1,skin);r(20,9,4,1,skin);r(17,9,2,2,ink);
  for(const x of [15,23]){
-   if(proud&&x===23){r(x-1,12,4,1,ink);continue}
+   if(proud&&x===23||pose==='sleep'){r(x-1,12,4,1,ink);continue}
    r(x,11,2,3,ink);r(x,11,1,1,'#fff');r(x-1,14,3,1,rose);
  }
  if(odd){r(19,15,2,2,ink);r(28,11,2,2,'#70e4ff')}
@@ -377,7 +500,7 @@ window.drawMiniXixi=(canvas,{head=0,top=0,bottom=0,hand=0,pose='normal',height=1
 const P=window.SkylineProfiles,key=P?P.key('lake.pet.v1'):'lake.sketch.v1';
 const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
 const TALL=170; // 身高封顶，体重不封顶
-const start=()=>({height:165,weight:66,mood:82,food:68,energy:76,halo:0,xp:0,head:0,top:0,bottom:0,hand:0,stash:0,active:false,last:Date.now(),journey:null,album:[],flips:[],boast:'',acts:[],scene:'',ban:0});
+const start=()=>({height:165,weight:66,mood:82,food:68,energy:76,halo:0,xp:0,head:0,top:0,bottom:0,hand:0,stash:0,stay:false,last:Date.now(),journey:null,album:[],flips:[],boast:'',acts:[],scene:'',ban:0});
 function load(){
  let value;
  try{value=JSON.parse(localStorage.getItem(key))}catch{}
@@ -398,12 +521,20 @@ function train(p,[food,energy,mood,weight],xp=1){
  p.height=Math.min(TALL,165+Math.floor(p.xp/4));p.last=Date.now();
 }
 const look=p=>p.halo>=100?'主角熙':p.weight>=80?'肥肥熙':p.energy<28?'困困熙':p.head===3?'大帝熙':p.height>=TALL?'大高个熙':p.mood>88?'得意熙':'湖畔小熙';
-window.LakeLife={load,save,gift,train,look};
+// 手快连点两下时，第二下会落在刚换上来的按钮上。这一下是不是同一处 0.35 秒内的重复点击，键盘不算。
+let tap={at:-1e4,x:0,y:0},again=false;
+window.addEventListener?.('click',e=>{
+ const at=performance.now(),{clientX:x,clientY:y}=e;
+ again=e.detail>0&&at-tap.at<350&&Math.hypot(x-tap.x,y-tap.y)<30;tap={at,x,y};
+},true);
+// 别人在地图上看到的那几项：身高、体重、四件行头、称号。
+const titles=['湖畔小熙','主角熙','肥肥熙','困困熙','大帝熙','大高个熙','得意熙'];
+const badge=p=>[clamp(Math.round(p.height),140,TALL),clamp(Math.round(p.weight),40,99999),p.head,p.top,p.bottom,p.hand,Math.max(0,titles.indexOf(look(p)))];
+window.LakeLife={load,save,gift,train,look,titles,badge,twice:()=>again};
 })();
 
 /* 熙的台词都在这一个文件里，改词只改这里。
    flips、teases 的回嘴和 mottos 全是他自己说过的原话，只截取、补标点，没有改字。
-   有一位群友用化名“恶魔”，原话里提到那个名字的地方都换成了这两个字。
    lines 里混了少数几句本来就有的旁白台词。 */
 window.XixiVoice={
  // 平时是大帝腔，听到小雨就变叠字。
@@ -460,7 +591,8 @@ window.XixiVoice={
   {id:'capital',on:'vow-1',name:'站哪一边',say:'资本家就是最伟大的人。',but:'我的初心是为了毁灭资本主义世界，谢谢。',gap:'七个月后'},
   {id:'fate',on:'vow-2',name:'八字最准',say:'八字是最准的，其他都是弟弟。',but:'我厌恶算命。',gap:'将近四个月后'},
   {id:'heart',on:'piece-3-2',name:'爱情观',say:'失恋了。自闭了。',but:'好吧，结婚！',gap:'三分钟后'},
-  {id:'loyal',on:'piece-2-1',name:'婚前冲刺',say:'我很专一！不许诱惑我！',but:'趁还没领证，我要抓紧时间把该上的舰长都上了。',gap:'三十九天后'}
+  {id:'loyal',on:'piece-2-1',name:'婚前冲刺',say:'我很专一！不许诱惑我！',but:'趁还没领证，我要抓紧时间把该上的舰长都上了。',gap:'三十九天后'},
+  {id:'doll',on:'piece-1-2',name:'早就扔了',say:'娃娃已经扔了，说几遍了',but:'娃娃不好用！太重！',gap:'三周后'}
  ],
  // 名场面：say 是他的原话，back 是群友当时接的话，note 是补一句经过。整段判罚见 pardon。
  acts:[
@@ -469,6 +601,27 @@ window.XixiVoice={
    {t:'宣布战略合作',say:'仁熙集团就是和摩根大通达成了战略协议怎么了',back:'仁熙已经开始跟办卡的经理集邮了'},
    {t:'强调自己是大客户',say:'我作为大客户进去，经理陪我聊聊天怎么了',back:'人家是存2000刀卡bug的大客户'},
    {t:'让大家别聊了',say:'不聊chase了',back:'老外以为是免费大头贴活动',note:'说完他自己又聊了半个小时。'}]},
+  // 娃娃四幕要按顺序演，after 是前一幕。say 照旧全是原话，敲门那一幕的 note 是编的剧情。
+  {id:'doll',name:'给娃娃换装',prop:'doll',set:'娃娃四幕之一。他说他有个硅胶娃娃。群友想知道，是真的还是编的。',picks:[
+   {t:'证明是真的',say:'是真的啊，我还经常给她换装',note:'十一秒后：“也不是经常吧，偶尔”。'},
+   {t:'跟群友比一比',say:'非常干净，不像你'},
+   {t:'谈谈感情',say:'娃娃没有灵魂',back:'不要辜负她',note:'群友又补了一句：“她伤心了会哭”。'},
+   {t:'拒绝发照片',say:'我疯了就发这个出来',note:'八秒后又补了一句：“不至于那么疯”。'}]},
+  {id:'hide',after:'doll',name:'熙父敲门',prop:'box',set:'娃娃四幕之二。门外有脚步声，娃娃还站在客厅中间。往哪儿藏？',picks:[
+   {t:'套个纸箱',say:'我没那么大病让他看到',note:'箱子底下露着两只脚。熙父看了看，问他是不是又买冰箱了。'},
+   {t:'说是新来的秘书',say:'除了不敢让亲爹看到我的娃娃，没有什么不敢的',note:'熙父跟秘书握了手，夸她稳重，话不多。'},
+   {t:'扛去阳台',say:'娃娃很笨重，很重！',note:'扛到一半没劲了。三个人在客厅里站了一会儿。'},
+   {t:'装作没这回事',say:'总是误解我的时态！',note:'熙父还没开口问。'}]},
+  {id:'edict',after:'hide',name:'半夜下圣旨',prop:'doll',set:'娃娃四幕之三。凌晨三点，群里没人找他。他有大事要宣布。',picks:[
+   {t:'先清嗓子',say:'大家听好了，我要发布圣旨了！'},
+   {t:'宣读',say:'从今天开始，我把我的娃娃扔了！',note:'六秒后：“钦此！”'},
+   {t:'等人谢恩',say:'你们有没有看到我的圣旨啊！',note:'离宣读过去一分半钟，大家在聊别的。'},
+   {t:'下午再说一遍',say:'随便，娃娃已经扔了',back:'啧啧'}]},
+  {id:'again',after:'edict',name:'说几遍了',prop:'doll',set:'娃娃四幕之四。圣旨下了，见面还是先问娃娃。它就站在他身后。',picks:[
+   {t:'第二天',say:'娃娃已经扔了，说几遍了',back:'仁熙执行力很高啊'},
+   {t:'第三天',say:'娃娃已经扔了！敲黑板'},
+   {t:'三周后',say:'都说了，我早扔了',back:'扔哪个垃圾场了？'},
+   {t:'又过了九秒',say:'娃娃不好用！太重！',note:'三分钟后，他说别人：“他污蔑我玩娃娃”。'}]},
   {id:'cousin',name:'盒我堂哥',set:'群友说要扒他的家底。他早就想好了让谁去挡。',picks:[
    {t:'给爹挡枪',say:'别盒我爹了，盒我堂哥吧'},
    {t:'守口如瓶',say:'才不说，给你盒我家族啊',note:'一分钟后：“盒就盒呗。”'},
@@ -617,8 +770,12 @@ const HALO=25,SULK=25,SENTENCE=3,EFFORT=8;
 const lineCount=acts.reduce((n,a)=>n+a.picks.length,0);
 const scene=()=>acts.find(a=>a.id===p.scene)||acts[0];
 const seen=(a,k)=>p.acts.includes(a.id+'.'+k);
-// 先挑还没演全的那一幕。
-function nextScene(){const i=acts.indexOf(scene()),rest=[...acts.slice(i+1),...acts.slice(0,i)];p.scene=(rest.find(a=>a.picks.some((_,k)=>!seen(a,k)))||rest[0]).id;ui.pick=-1}
+// 连着演的几幕，前一幕演过才轮到后一幕。
+const begun=a=>a.picks.some((_,k)=>seen(a,k)),full=a=>a.picks.every((_,k)=>seen(a,k));
+const sequel=a=>acts.find(x=>x.after===a.id&&begun(a)&&!full(x));
+const ready=a=>!a.after||begun(acts.find(x=>x.id===a.after));
+// 先接着演，再挑还没演全的那一幕。
+function nextScene(){const i=acts.indexOf(scene()),more=sequel(scene()),rest=[...(more?[more]:[]),...acts.slice(i+1),...acts.slice(0,i)].filter(ready);p.scene=(rest.find(a=>!full(a))||rest[0]).id;ui.pick=-1}
 function perform(k){
  const a=scene(),o=a.picks[k];if(!o||p.energy<EFFORT)return;
  const fresh=!seen(a,k);if(fresh)p.acts.push(a.id+'.'+k);
@@ -630,7 +787,7 @@ function stagePage(){
  return h('第 '+(acts.indexOf(a)+1)+' 幕 / 共 '+acts.length+' 幕',a.name,a.set)+
   (o?'<div class="outcome bit"><em>他的世界</em><p>“'+o.say+'”</p>'+(o.back||o.note?'<em class="real">现实</em>':'')+(o.back?'<small>群友：“'+o.back+'”</small>':'')+(o.note?'<small>'+o.note+'</small>':'')+'</div>':'')+
   a.picks.map((x,i)=>choice('perform-'+i,(seen(a,i)?'★ ':'')+x.t,i===ui.pick?'刚演过':seen(a,i)?'演过了，再来一次光环 +5':'光环 +15 · 精神 −'+EFFORT,p.energy<EFFORT?'disabled':'')).join('')+
-  '<p class="tip">'+(p.energy<EFFORT?'他演不动了，先去补个觉。':'台词全是他的原话，已收集 '+p.acts.length+' / '+lineCount+' 句。')+'</p>'+row(button('album','名场面图鉴'),button('nextscene','下一幕',true));
+  '<p class="tip">'+(p.energy<EFFORT?'他演不动了，先去补个觉。':'台词全是他的原话，已收集 '+p.acts.length+' / '+lineCount+' 句。')+'</p>'+row(button('album','名场面图鉴'),button('nextscene',sequel(a)?'接着演：'+sequel(a).name:'下一幕',true));
 }
 // 他当前放的话。打过脸的不再出现，全部打完就只剩一块牌匾。
 const boast=()=>flips.find(f=>f.id===p.boast&&!p.flips.includes(f.id))||flips.find(f=>!p.flips.includes(f.id));
@@ -653,18 +810,21 @@ function greet(){
  if(p.mood<SULK)return line('low');
  return line(p.head===3?'crown':'idle');
 }
-const ui={tab:'care',pick:-1,ask:'',say:greet(),pose:'normal'};
+const ui={tab:'care',pick:-1,ask:'',say:greet(),pose:'normal',said:0,turned:false,card:''};
+function tidy(){
 if(!Array.isArray(p.album))p.album=[];
 p.flips=Array.isArray(p.flips)?p.flips.filter(id=>flips.some(f=>f.id===id)):[];
 p.acts=Array.isArray(p.acts)?[...new Set(p.acts)].filter(s=>acts.some(a=>a.picks.some((_,k)=>s===a.id+'.'+k))):[];
 if(!Number.isInteger(p.ban)||p.ban<0||p.ban>SENTENCE)p.ban=0;
 if(!p.journey||!vows[p.journey.vow]||!Array.isArray(p.journey.stats))p.journey=null;
+}
+tidy();
 const choice=(k,a,b,attr='')=>'<button class="choice" data-do="'+k+'" '+attr+'><b>'+a+'</b><small>'+b+'</small></button>';
 const button=(k,t,primary=false)=>'<button class="'+(primary?'primary':'sub')+'" data-do="'+k+'">'+t+'</button>';
 const row=(...args)=>'<div class="line">'+args.join('')+'</div>';
 const h=(n,title,tip='')=>'<div class="cap">'+n+'</div><h3>'+title+'</h3>'+(tip?'<p class="tip">'+tip+'</p>':'');
 const stat=(labels,values,max=100)=>labels.map((name,i)=>'<div class="stat"><span>'+name+'<b>'+values[i]+'</b></span><i style="--t:'+colors[i]+';--w:'+Math.max(0,Math.min(100,values[i]*100/max))+'%"></i></div>').join('');
-const says=(s,pose='normal',ask='')=>{ui.say=s;ui.pose=pose;ui.ask=ask};
+const says=(s,pose='normal',ask='')=>{ui.say=s;ui.pose=pose;ui.ask=ask;ui.said++};
 const glow=n=>{p.halo=Math.min(100,p.halo+n)};
 function day(){
  const j=p.journey,stats=j.stats;
@@ -672,7 +832,8 @@ function day(){
  if(j.step==='end'){
   return h('THE END · 第 '+(j.ending+1)+' 号结局',ends[j.ending],'我曾夸口要'+vows[j.vow]+'。')+'<p class="motto">“'+mottos[j.ending]+'”</p>'+attrs()+
    '<div class="outcome">'+j.records.map((a,i)=>'<p><em>'+scenes[i]+'</em>　'+story[i][a].result+'</p>').join('')+'</div>'+
-   row(button('restart','换个人生'),button('save','保存结局照',true));
+   row(button('restart','换个人生'),button('save','保存结局照',true))+
+   (ui.card?'<img class="card" width="800" height="1188" alt="结局照" src="'+ui.card+'"><p class="tip">长按图片，存到相册。</p>':'');
  }
  const i=j.records.length,a=story[i],stage=j.step==='out';
  const action=stage?j.set:p;
@@ -730,7 +891,7 @@ function content(){
   acts.map(a=>{const got=a.picks.filter((_,k)=>seen(a,k));return got.length?'<div class="outcome bit"><em>'+a.name+'　'+got.length+' / '+a.picks.length+'</em>'+got.map(o=>'<p>“'+o.say+'”</p>'+(o.back?'<small>群友：“'+o.back+'”</small>':'')).join('')+'</div>':''}).join('')+(p.acts.length?'':'<div class="outcome">◇　还没演过</div>')+row(button('plot','回到人生剧本',true));
  if(ui.tab==='act')return stagePage();
  if(ui.tab==='care')return h('DAILY LIFE · '+p.xp+' EXP','今天怎么养？','网页单机版，进度存在这台设备的浏览器里。每 4 点经验长高 1 cm，长到 170 cm 为止。体重没有上限。')+
- '<div class="grid">'+care.map(([n,t],i)=>choice('care-'+i,n,t,i===4&&!p.stash?'disabled':'')).join('')+choice('follow',p.active?'回家休息':'拍张照片',p.active?'回到房间休息一下。':'把当前穿搭保存成图片。')+'</div>'+
+ '<div class="grid">'+care.map(([n,t],i)=>choice('care-'+i,n,t,i===4&&!p.stash?'disabled':'')).join('')+choice('follow','拍张照片','把当前穿搭保存成图片。')+'</div>'+
  (p.ban?'<div class="tag">黑名单：bcc，刑期三个月，绝无减刑。</div>':'')+'<p class="tip">点心 × '+p.stash+'　单机每局结局送一份点心。离线会休息，最多结算 8 小时。</p>'+
  '<div class="outcome"><em>养成图鉴</em>　80 kg 解锁「肥肥熙」，170 cm 解锁「大高个熙」。体型不影响成绩。</div>'+
  row(button('wear','去换装'),button('plot','安排人生',true));
@@ -742,6 +903,20 @@ function content(){
  vows.map((a,k)=>choice('vow-'+k,a,['想打动投资人，排场和手艺得兼顾。','靠技术和信用过验收。','让人愿意来，也愿意留下。'][k])).join('')+
  '<p class="small">单机体验 · 3 场突发事件 · '+ends.length+' 种结局</p>';
 }
+let kept=true,hush;
+// 娃娃就站在他旁边，和他一样高。藏的时候套个纸箱，脚还露在外面。
+function standIn(prop){
+ const g=$('model').getContext('2d');drawStandIn(g,-7,20,5,p.acts.length);
+ if(prop!=='box')return;
+ const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ r(-2,14,58,126,'#221c3a');r(0,16,54,122,'#c98f55');r(0,16,54,10,'#dda868');r(22,16,10,122,'#ffe9b8');
+ for(const x of [10,42]){r(x,44,2,18,'#8a4b2c');r(x-3,44,8,2,'#8a4b2c');r(x-2,48,6,2,'#8a4b2c')}
+}
+// 手机上页面长，点下面的按钮看不见上面的台词，就在底下再说一遍。
+function echo(){
+ const box=$('bubble');box.hidden=$('speech').getBoundingClientRect().bottom>20;clearTimeout(hush);
+ if(!box.hidden){box.innerHTML=$('speech').innerHTML;hush=setTimeout(()=>box.hidden=true,3400)}
+}
 function render(){
  $('title').textContent=L.look(p);$('growth').textContent='Lv. '+(1+Math.floor(p.xp/4));
  $('kg').textContent=p.weight+' kg';$('cm').textContent=p.height+' cm';
@@ -752,8 +927,9 @@ function render(){
  for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',el.dataset.tab===ui.tab);
  const model=p.journey?.step==='out'&&ui.tab==='plot'?p.journey.set:p;
  drawXixi($('model'),{...model,pose:ui.pose});
+ const prop=ui.tab==='act'&&scene().prop;if(prop)standIn(prop);
  $('scene').innerHTML=(['album','act'].includes(ui.tab)?'':banner())+content();
- if(!L.save(p))$('save').textContent='浏览器阻止存档，进度仅限本次';
+ kept=L.save(p);if(!kept)$('save').textContent='浏览器阻止存档，进度仅限本次';
 }
 function dress(slot,k){
  if(p.top===1&&p.bottom===2)return '董事长穿搭，上半身归公司。';
@@ -764,17 +940,25 @@ function dress(slot,k){
  return ['没我可爱。','出门可以，先帮我拍一张。','因为我可爱啊。'][k%3];
 }
 function exportCard(){
- const cv=document.createElement('canvas');cv.width=800;cv.height=1030;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
- c.fillStyle='#241b3e';c.fillRect(0,0,800,1030);c.fillStyle='#ffde92';c.font='bold 26px monospace';c.fillText('RENXI UNIVERSE   /   人生图鉴',40,62);c.drawImage($('model'),160,102,480,576);
+ const cv=document.createElement('canvas');cv.width=800;cv.height=1188;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+ c.fillStyle='#241b3e';c.fillRect(0,0,800,1188);c.fillStyle='#ffde92';c.font='bold 26px monospace';c.fillText('RENXI UNIVERSE   /   人生图鉴',40,62);c.drawImage($('model'),160,102,480,576);
  c.fillStyle='#ffecc1';c.font='900 46px system-ui';c.fillText(ends[p.journey.ending],40,760,720);c.font='bold 28px system-ui';c.fillStyle='#b5f4d0';
  c.fillText('三天前我说要'+vows[p.journey.vow]+'。',40,823,720);
  c.fillStyle='#dfd5ff';c.fillText('三天后，'+story[2][p.journey.records[2]].result,40,875,720);
  c.fillStyle='#ffe9a8';c.font='bold 25px system-ui';c.fillText('“'+mottos[p.journey.ending]+'”',40,924,720);
- c.fillStyle='#ffcb6b';c.font='bold 23px monospace';c.fillText('养成熙熙　✦　'+L.look(p)+'　'+p.height+' cm　'+p.weight+' kg',40,969);
- const a=document.createElement('a');a.download='我的将来完成时.png';a.href=cv.toDataURL();a.click();
+ c.fillStyle='#544476';c.fillRect(40,957,476,3);
+ c.fillStyle='#ffcb6b';c.font='900 38px system-ui';c.fillText('养成熙熙',40,1011);
+ c.fillStyle='#b5f4d0';c.font='bold 26px system-ui';c.fillText('扫码养一只  →',317,1007,196);
+ c.fillStyle='#dfd5ff';c.font='bold 26px system-ui';c.fillText(L.look(p)+'　'+p.height+' cm　'+p.weight+' kg',40,1087,475);
+ ShareQR.draw(c,'xixi',552,944,205);
+ ui.card=cv.toDataURL();
+ // 微信这类内置浏览器不让网页直接下载，只能长按图片保存。
+ if(/MicroMessenger|QQ\/|Weibo/i.test(navigator.userAgent))return;
+ const a=document.createElement('a');a.download='我的将来完成时.png';a.href=ui.card;a.click();
 }
 function act(cmd){
  const [key,n,m]=cmd.split('-'),i=Number(n),j=p.journey;
+ ui.card='';
  if(['care','wear','plot','album','act'].includes(cmd)){ui.tab=cmd}
  else if(cmd==='reboast'){reboast()}
  else if(cmd==='nextscene'){nextScene()}
@@ -806,14 +990,24 @@ function act(cmd){
   else says('来都来了，镜头往上抬一点。')
  }else if(key==='option'){resolve(i)}
  else if(key==='restart'){p.journey=null;says('换个方向吹，风就顺了。')}
- else if(key==='save'){exportCard();return}
+ else if(key==='save'){exportCard();render();document.querySelector('.card')?.scrollIntoView();return}
  slap(cmd);
  // 判了三个月，没过几天法官自己先熬不住。
  if(key==='care'&&n&&p.ban&&!--p.ban){glow(20);says(pardon[0]+'。'+pardon[1]+'。','oops','说好三个月，第五天就放了 · 光环 +20')}
  render();
 }
 $('album').onclick=()=>act('album');
-document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-do]');if(b)act(b.dataset.tab||b.dataset.do)});
+// 换了整页内容的动作：回到页首，紧跟着的第二下不算数。翻下一幕可以连点。
+const pageTurn=/^(care|wear|plot|album|act|nextscene|restart)$|^(vow|prep|option)-/;
+document.querySelector('main').addEventListener('click',e=>{
+ const b=e.target.closest('[data-tab],[data-do]');if(!b||ui.turned&&L.twice())return;
+ const cmd=b.dataset.tab||b.dataset.do,said=ui.said;act(cmd);
+ ui.turned=pageTurn.test(cmd)&&cmd!=='nextscene';if(pageTurn.test(cmd)){const nav=document.querySelector('nav');if(nav.getBoundingClientRect().top<0)nav.scrollIntoView()}
+ if(ui.said!==said)echo();
+});
+// 从梦幻熙游退回来或切回这一页，存档可能已经变了，比如收菜送的点心。
+const sync=()=>{if(document.hidden||!kept)return;const now=L.load();if(JSON.stringify(now)!==JSON.stringify(p)){Object.assign(p,now);tidy();render()}};
+addEventListener('pageshow',e=>{if(e.persisted)sync()});document.addEventListener('visibilitychange',sync);
 if(location.protocol==='file:'){$('back').textContent='我的小熙';$('back').onclick=e=>{e.preventDefault();act('care')}}
 render();
 })();

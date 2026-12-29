@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:dark;--ink:#130e2d;--paper:#fff4d5;--gold:#ffcf56;--mint:#69ebbc;--lav:#b1a0ff;--rose:#ff896a;--line:#7362af}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse 72% 65% at 48% 26%,#43317477,transparent),radial-gradient(#a583f143 1px,transparent 1.6px) 0 0/53px 59px,radial-gradient(#548bee50 .9px,transparent 1.35px) 10px 35px/83px 79px,#120f29;color:var(--paper);font:600 15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse 72% 65% at 48% 26%,#43317477,transparent),radial-gradient(#a583f143 1px,transparent 1.6px) 0 0/53px 59px,radial-gradient(#548bee50 .9px,transparent 1.35px) 10px 35px/83px 79px,#120f29;color:var(--paper);font:600 15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,a,input,select{color:inherit;font:inherit}button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none}button{border:none;background:none;padding:0}button:disabled{cursor:default;opacity:.6}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}button:active:not(:disabled){transform:translateY(2px)}[hidden]{display:none!important}body:has(dialog[open]){overflow:hidden}
 #console{width:min(1140px,96vw,max(810px,calc((100svh - 250px)*1.87)));padding:12px 0 max(8px,env(safe-area-inset-bottom));margin:auto}
 .bar,.wordmark,.identity,.avatar,#wallet,.menu,footer,.row,.panelHead,.bulletin button,.sceneHud,#status{display:flex;align-items:center}.bar{gap:14px;margin:0 4px 14px}.wordmark{gap:10px;margin-right:auto}.wordmark canvas{width:55px}.english{font:1000 11px/1.3 ui-monospace,monospace;letter-spacing:2.5px;color:#ffce63}h1{font-size:30px;line-height:1.16;letter-spacing:2px;margin:0;font-weight:1000;text-shadow:0 3px #734989,2px 4px #110e2c}
@@ -15,28 +15,39 @@ canvas[data-art],#town,footer img{image-rendering:pixelated}
 .identity,.menu,.tools{border:2px solid #7261a8;border-radius:13px;background:#292348;box-shadow:0 0 0 3px #0e0b23,0 5px #0e0b23,inset 0 3px #463972,inset 0 -4px #201a3d}
 .avatar,#wallet,.menu{height:46px;padding:0 15px;gap:8px;font-weight:850}.avatar canvas{width:36px}.avatar span{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#wallet{position:relative;color:#ffe375;gap:5px}#wallet:before{content:"";width:2px;height:26px;background:#514779;position:absolute;left:0}#wallet canvas{width:26px}#wallet b{font:950 18px monospace}.menu{background:var(--gold);box-shadow:0 0 0 3px #100d25,0 5px #0e0b23,inset 0 3px #fff49b,inset 0 -5px #ec8d37;color:#28183a;border-color:#ffe28a}
 .screen{border:3px solid #9281d4;padding:5px;background:#342853;border-radius:18px;box-shadow:0 0 0 4px #100b22,0 7px #0f0a23,inset 0 -3px #1d1635;overflow:hidden}
-#world{position:relative;isolation:isolate;border-radius:10px;overflow:hidden;aspect-ratio:640/340;background:#343267;touch-action:manipulation;user-select:none}#town,#gates{position:absolute;inset:0;width:100%;height:100%}#town{cursor:crosshair}#gates{pointer-events:none}.gate{display:flex;align-items:end;justify-content:center;position:absolute;transform:translate(-50%,-100%);pointer-events:auto;white-space:nowrap;line-height:1.2;outline-offset:-1px}.gate:active:not(:disabled){transform:translate(-50%,-100%)}.gate span,#label{font-size:clamp(12px,1.28vw,17px);padding:.24em .55em;border:2px solid #14112e;background:#292244;color:#fff3d4;box-shadow:0 2px #120d29,inset 0 0 0 1px #8474ba;border-radius:6px;letter-spacing:.035em;font-weight:900;text-shadow:0 2px #151229;transition:translate .12s}.gate.featured span{color:#291a40;background:#ffda65;box-shadow:0 2px #110d26,inset 0 0 0 1px #fff2ab;text-shadow:none}.gate.game span:before{content:"▶";font-size:.73em;margin-right:4px;color:#7df3c9}.gate.featured span:before{color:#533874}.gate.npc span{font-size:12px}.gate:hover span,.gate:focus-visible span,.gate.target span{translate:0 -4px;color:#221642;background:#8af6cd;text-shadow:none}.gate.teaser span{color:#dbcefc}
-#label{position:absolute;pointer-events:none;transform:translate(-50%,-100%);padding:2px 8px;background:#211934d9;font-size:12px;color:#ffe092}
-.sceneHud{position:absolute;inset:12px 14px auto;justify-content:space-between;pointer-events:none}.sceneHud button{background:#1b153dbf;border:1px solid #ffffff3d;border-radius:99px;color:#fff5dc;font-size:13px;font-weight:750;padding:5px 12px;pointer-events:auto;min-height:30px;text-shadow:0 1px #201737}.sceneHud i{width:8px;height:8px;margin-right:7px;border-radius:100%;background:var(--mint);box-shadow:0 0 9px var(--mint)}#tip{color:#ffe28c}
+#world{position:relative;isolation:isolate;border-radius:10px;overflow:hidden;aspect-ratio:640/340;background:#343267;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#town,#gates,#folk{position:absolute;inset:0;width:100%;height:100%}#town{cursor:crosshair}#gates,#folk{pointer-events:none}.gate{display:flex;align-items:end;justify-content:center;position:absolute;transform:translate(-50%,-100%);pointer-events:auto;white-space:nowrap;line-height:1.2;outline-offset:-1px}.gate:active:not(:disabled){transform:translate(-50%,-100%)}.gate span{font-size:clamp(12px,1.28vw,17px);padding:.24em .55em;border:2px solid #14112e;background:#292244;color:#fff3d4;box-shadow:0 2px #120d29,inset 0 0 0 1px #8474ba;border-radius:6px;letter-spacing:.035em;font-weight:900;text-shadow:0 2px #151229;transition:translate .12s}.gate.featured span{color:#291a40;background:#ffda65;box-shadow:0 2px #110d26,inset 0 0 0 1px #fff2ab;text-shadow:none}.gate.game span:before{content:"▶";font-size:.73em;margin-right:4px;color:#7df3c9}.gate.featured span:before{color:#533874}.gate.npc span{font-size:12px}.gate:focus-visible span,.gate.target span{translate:0 -4px;color:#221642;background:#8af6cd;text-shadow:none}@media(hover:hover){.gate:hover span{translate:0 -4px;color:#221642;background:#8af6cd;text-shadow:none}}.gate.teaser span{color:#dbcefc}
+#folk button{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;display:flex;align-items:start;justify-content:center;min-width:34px;height:14.5%}#folk span{max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:5px;background:#180e37cc;color:#fff1c0;font-size:12px;line-height:1.4;font-weight:800}
+.sceneHud{position:absolute;inset:12px 14px auto;justify-content:space-between;pointer-events:none}.sceneHud button{background:#1b153dbf;border:1px solid #ffffff3d;border-radius:99px;position:relative;color:#fff5dc;font-size:13px;font-weight:750;padding:5px 12px;pointer-events:auto;min-height:30px;text-shadow:0 1px #201737}.sceneHud i{width:8px;height:8px;margin-right:7px;border-radius:100%;background:var(--mint);box-shadow:0 0 9px var(--mint)}#status.off i{background:#ff8a5c;box-shadow:none}#tip{color:#ffe28c}.sceneHud button:after,#shareTown:after{content:"";position:absolute;inset:-9px -6px}
 .bulletin{margin:13px 4px 9px}.bulletin button{width:100%;gap:12px;font-size:15px;color:#e4dbff;text-align:left}.bulletin b{white-space:nowrap;background:#4b3466;border-radius:4px;color:#ffdb81;padding:3px 9px;font-size:13px;letter-spacing:.1em}#dailyLine{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bulletin i{font:900 24px monospace;color:#ffdb81;margin-left:auto}
 .tools{display:grid;grid-template-columns:repeat(8,1fr);padding:7px 0 10px}.tools button{display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:850;position:relative}.tools button+button:before{content:"";position:absolute;left:0;width:2px;height:60%;background:#54487b;top:20%}.tools canvas{width:41px;height:41px}.tools button:hover,.avatar:hover,footer a:hover{filter:brightness(1.25);color:#ffdc7b}
-footer{justify-content:space-between;font-size:13px;color:#ada1d8;margin:14px 2px 0}footer img{width:104px;display:block}footer button{color:#dccdfc}
+footer{justify-content:space-between;font-size:13px;color:#ada1d8;margin:14px 2px 0}footer img{width:104px;display:block}footer button{color:#dccdfc;position:relative}
 dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3px solid #9380d5;border-radius:17px;background:#282044;color:var(--paper);box-shadow:0 0 0 4px var(--ink),0 10px 0 1px #100c24;overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0e092cb8;backdrop-filter:blur(3px)}.panelHead{flex:none;justify-content:space-between;min-height:55px;gap:6px;padding:8px 15px 9px 20px;background:#54428c;border-bottom:3px solid #17102d;box-shadow:inset 0 3px #8770c8}.panelHead h2{margin:0;font-size:21px;letter-spacing:.04em}#x{border:2px solid #181032;border-radius:8px;box-shadow:0 3px #160d2a,inset 0 -3px #cda671;background:var(--paper);color:#211b40;font:bold 29px/28px monospace;width:36px;height:34px;padding-bottom:4px}#pane{min-height:0;overscroll-behavior:contain;padding:21px;overflow:auto;scrollbar-color:#7362af #221b3e}
 .btn{border:2px solid #120c29;border-radius:9px;background:var(--lav);box-shadow:0 3px #120c29,inset 0 3px #ffffff5c,inset 0 -4px #1e10402a;color:#21163c;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:6px 15px 9px;text-align:center;font-size:15px;font-weight:850;gap:6px}.btn.gold{background:var(--gold)}.btn.mint{background:var(--mint)}.btn.soft{background:#52437f;color:#fff4d5}.btn:hover:not(:disabled){filter:brightness(1.09)}.muted{color:#c6b9ed;font-size:14px}.row{gap:10px;flex-wrap:wrap}#toast{position:fixed;left:50%;bottom:max(6vh,25px);translate:-50%;pointer-events:none;background:#fff5d5;color:#201732;border:3px solid #16132c;border-radius:10px;box-shadow:0 4px #100d2e;font-size:15px;padding:10px 18px;text-align:center;z-index:10;width:max-content;max-width:90vw}
 @media(max-width:900px){.tools button{font-size:14px;gap:4px}.tools canvas{width:34px;height:34px}.gate span{font-size:13px}.bar{gap:9px}}
 @media(max-width:710px) and (orientation:portrait),(max-width:560px){
- #console{width:min(97vw,500px);padding:9px 0 max(8px,env(safe-area-inset-bottom))}.screen{padding:3px;border-width:2px;border-radius:13px}#world{aspect-ratio:354/456}.bar{margin:0 2px 10px;gap:7px}.wordmark{gap:4px}.wordmark canvas{width:36px}.english{font-size:8px;letter-spacing:1.04px}h1{font-size:clamp(16px,4.75vw,24px);letter-spacing:.03em}.identity,.menu{border-radius:9px}.menu,.avatar,#wallet{padding:0 7px;height:37px;font-size:12px;gap:4px}.menu{height:41px}.avatar canvas{width:28px}.avatar span,#wallet span{display:none}#wallet canvas{width:20px}#wallet b{font-size:14px}.sceneHud{inset:7px 7px auto}.sceneHud button{font-size:11px;min-height:26px;padding:4px 8px}.gate span{font-size:clamp(11px,3.4vw,16px);letter-spacing:0;padding:4px 6px}.gate.npc span{font-size:11px}.tools{padding:6px 1px 9px}.tools button{font-size:12px;flex-direction:column;gap:0}.tools canvas{width:32px;height:32px}.bulletin{margin:10px 2px 7px}.bulletin button{font-size:12px;gap:6px}.bulletin b{font-size:11px;letter-spacing:0;padding:3px 5px}footer{font-size:11px;margin-top:12px}footer img{width:75px}footer span{font-size:10px}#pane{padding:13px 11px 17px}.panelHead{padding:6px 9px 8px 13px;min-height:46px}.panelHead h2{font-size:18px}.btn{padding-inline:11px;font-size:14px}
+ #console{width:min(97vw,500px);padding:9px 0 max(8px,env(safe-area-inset-bottom))}.screen{padding:3px;border-width:2px;border-radius:13px}#world{aspect-ratio:354/456}.bar{margin:0 2px 10px;gap:7px}.wordmark{gap:4px}.wordmark canvas{width:36px}.english{font-size:8px;letter-spacing:1.04px}h1{font-size:clamp(16px,4.75vw,24px);letter-spacing:.03em}.identity,.menu{border-radius:9px}.menu,.avatar,#wallet{padding:0 7px;height:37px;font-size:12px;gap:4px}.menu{height:41px}.avatar canvas{width:28px}.avatar span,#wallet span{display:none}#wallet canvas{width:20px}#wallet b{font-size:14px}.sceneHud{inset:7px 7px auto}#folk button{height:10.8%}#folk span{font-size:11px;padding:1px 5px}.sceneHud button{font-size:12px;min-height:28px;padding:4px 9px}.gate span{font-size:clamp(11px,3.4vw,16px);letter-spacing:0;padding:4px 6px}.gate.npc span{font-size:11px}.tools{padding:6px 1px 9px}.tools button{font-size:12px;flex-direction:column;gap:0}.tools canvas{width:32px;height:32px}.bulletin{margin:6px 2px 4px}.bulletin button{min-height:36px;font-size:13px;gap:6px}.bulletin b{font-size:11px;letter-spacing:0;padding:3px 5px}footer{font-size:12px;margin-top:8px}footer button{padding:6px 0}footer img{width:75px}footer span{font-size:11px}#pane{padding:13px 11px 17px}.panelHead{padding:6px 9px 8px 13px;min-height:46px}.panelHead h2{font-size:18px}.btn{padding-inline:11px;font-size:14px}
 }
 @media(max-width:365px){.menu span,footer span{display:none}.menu{padding:0 12px}.gate span{font-size:11px}.tools button{font-size:11px}.tools canvas{width:28px;height:28px}}
 @media(min-width:561px) and (max-width:800px) and (orientation:landscape){.gate span{font-size:11px}.tools button{flex-direction:column}.gate.npc span{font-size:10px}}
-.arrive{display:flex;align-items:center;gap:22px;background:linear-gradient(112deg,#473979 20%,#594490 70%,#814f91);padding:22px;border:2px solid #9380cf;border-radius:13px;margin-bottom:16px}.arrive canvas{image-rendering:pixelated}.arrive small{color:#ffe49c;letter-spacing:.14em;font:850 12px monospace}.arrive h3,.poster h3{font-size:24px;margin:4px 0 6px}.arrive p,.poster p{margin:0;color:#f6e9ff}
+.arrive{display:flex;align-items:center;gap:22px;background:linear-gradient(112deg,#473979 20%,#594490 70%,#814f91);padding:22px;border:2px solid #9380cf;border-radius:13px;margin-bottom:16px}.arrive canvas{image-rendering:pixelated}.arrive small{color:#ffe49c;letter-spacing:.14em;font:850 12px monospace}.arrive h3,.poster h3{font-size:24px;margin:4px 0 6px}.arrive p,.poster p{margin:0;color:#f6e9ff}.keep{display:block;max-width:100%;max-height:66vh;margin:0 auto 10px;border-radius:9px}
 .townForm{margin:14px 0 20px}.townForm label{display:block;margin-bottom:6px}.townInput{border:2px solid #130d2a;background:#fff5d8;border-radius:9px;padding:10px;font-size:16px;min-width:0;color:#241c42;flex:1;font-weight:800}.townForm .muted{color:#ffa08b}.poster{text-align:center}.poster img{display:block;width:100%;max-height:53dvh;object-fit:contain;border-radius:10px;margin-bottom:12px}
 .switcher,.how{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.pick,.how button{text-align:left;border:2px solid #695393;background:#3c3065;border-radius:11px;overflow:hidden;box-shadow:0 3px #1a1334;display:flex;align-items:center;gap:14px}.pick:hover,.how button:hover{border-color:var(--gold)}.pick img,.pick span{display:grid;place-items:center;flex:none;width:35%;max-width:146px;height:83px;object-fit:cover;object-position:center}.pick span{font-size:44px;background:linear-gradient(150deg,#d0878a,#704783);color:#ffce79}.pick.rain span{color:#d4f7ff;background:linear-gradient(135deg,#368ac3,#413785)}.pick b,.pick small,.how span{display:block}.pick b,.how b{font-size:18px;color:#ffe096}.pick small,.how span{font-size:13px;color:#d7cdee}.how button{display:block;padding:16px}.how span{margin-top:6px}.tools .alert:after{content:"";position:absolute;top:2px;right:15%;width:9px;height:9px;border-radius:50%;background:#ff665f;border:2px solid #ffd59c}
 @media(max-width:660px){.arrive{gap:9px;padding:12px}.arrive canvas{width:50px;height:50px}.arrive h3,.poster h3{font-size:17px}.arrive small{font-size:10px}.arrive p,.poster p{font-size:13px}.switcher,.how{grid-template-columns:1fr;gap:9px}.pick{gap:12px}.pick img,.pick span{height:61px}.pick b,.how b{font-size:16px}.pick small{font-size:12px}.how button{padding:10px 12px}.how span{margin-top:3px}}
 @media(prefers-reduced-motion:reduce){.gate span{transition:none}}
-.pick:is(.campus,.rain,.xixi,.cards) img{image-rendering:pixelated;object-position:50% 45%}.pick.xixi img{object-position:50% 34%}
+.pick:is(.rain,.xixi,.cards) img{image-rendering:pixelated;object-position:50% 45%}.pick.xixi img{object-position:50% 34%}
 @media(min-width:711px) and (max-width:1000px){.tools button{font-size:13px}.tools canvas{width:31px;height:31px}}
-@media(max-width:355px){.tools button{font-size:10.5px}.tools canvas{width:27px;height:27px}}
+@media(max-width:355px){.tools button{font-size:11px}.tools canvas{width:27px;height:27px}}
+/* Notches sit left and right when the phone is on its side. */
+@supports(padding:max(0px)){body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}#console{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px)}dialog{max-width:calc(100vw - 2*max(env(safe-area-inset-left),env(safe-area-inset-right)) - 12px)}}
+/* A phone on its side keeps the whole lake in view. */
+@media(orientation:landscape) and (max-height:520px){
+ #console{width:max(500px,calc((100vh - 66px)*1.88));width:max(500px,calc((100svh - 66px)*1.88));padding-top:8px}.bar{margin-bottom:8px;gap:9px}.wordmark canvas{width:32px;height:31px}.english{display:none}h1{font-size:20px;white-space:nowrap}.menu,.avatar,#wallet{height:36px;padding:0 10px;font-size:13px;white-space:nowrap}.avatar canvas{width:26px}#wallet b{font-size:15px}.screen{padding:3px;border-width:2px}.gate span{font-size:12px}.sceneHud{inset:7px 8px auto}.sceneHud button{font-size:12px;min-height:26px;padding:3px 9px}.arrive{padding:12px 16px;margin-bottom:10px}.panelHead{min-height:44px;padding-block:5px 7px}#pane{padding:14px}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:720px){
+ #console{display:grid;grid-template-columns:minmax(0,1fr) 150px;column-gap:14px;width:calc((100vh - 66px)*1.88 + 164px);width:calc((100svh - 66px)*1.88 + 164px)}.bar{grid-column:1/-1}.screen{grid-row:2/5;align-self:start}.bulletin{margin:0 0 8px}.bulletin button{flex-wrap:wrap;gap:5px;font-size:13px}#dailyLine{white-space:normal;flex:1 1 100%;order:3;line-height:1.35}.tools{grid-template-columns:1fr 1fr;padding:4px 0;align-self:start}.tools button{min-height:46px;font-size:13px;gap:4px}.tools canvas{width:26px;height:26px}.tools button:nth-child(odd):before{display:none}footer{margin:8px 0 0;align-self:end}footer span{display:none}footer img{width:72px}footer button{font-size:12px}
+}
+
+#folk .nap span::after{content:' zz';color:#a9b6ff}
 
 .dk-card{position:relative;width:100%;min-width:0;min-height:138px;border-radius:10px;box-sizing:border-box;background:#2a2348;border:2px solid var(--tint);box-shadow:0 0 0 2px #160f2d,0 4px #100d23,inset 0 0 0 2px #473864;text-align:center;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;overflow:hidden;padding:4px 4px 8px;gap:4px;line-height:1.35;white-space:normal;color:#fff5d7;text-shadow:none}
 .dk-card svg{width:100%;height:auto;max-height:104px;border-radius:5px;background:#362957;display:block}
@@ -237,6 +248,9 @@ dialog{padding:0;width:min(910px,96vw);max-width:none;max-height:92dvh;border:3p
  @keyframes ct-shake{33%{translate:2px -1px}66%{translate:-2px 1px}}
  @keyframes ct-cut{0%,35%{filter:brightness(6)}100%{filter:none}}
 }
+/* 手牌多或屏幕矮的时候，出牌和结束回合钉在底边，不用来回滚。 */
+.ct-battle-actions{position:sticky;bottom:-21px;z-index:5;background:#282044;padding:5px 0 13px;margin-bottom:-13px}
+@media(min-height:481px){.ct-hand+.ct-report{position:sticky;bottom:39px;z-index:4;box-shadow:0 0 0 7px #282044}}
 
 #modal{display:flex;flex-direction:column;max-height:96dvh;width:min(850px,96vw);border:3px solid #9380d5;border-radius:17px;background:#282044;box-shadow:0 4px 0 4px var(--ink);overflow:hidden}
 .panelHead{display:flex;align-items:center}.home{padding:5px 11px;border:2px solid #8273b2;border-radius:9px;background:#423567;color:#fff2cd;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}.panelHead small{color:#e7d5ff;white-space:nowrap}
@@ -554,6 +568,12 @@ function art(input){
  case 'edict':
   box(11,9,42,25,y,2);r(13,11,38,21,'#ffe9a6');for(let i=0;i<5;i++)r(41-i*5,14,2,[15,12,15,9,13][i],burg);box(14,22,9,9,z,1);r(16,24,5,1,w);r(18,24,1,5,w);r(16,28,5,1,w);
   for(let x of [6,50]){box(x,5,8,33,burg,2);r(x+2,7,2,29,z);r(x+1,3,6,3,y);r(x+1,37,6,3,y)}break;
+ case 'doll':
+  // 立着的大纸箱，和 doll.js 里是同一个人。成年人的比例，别画矮。
+  box(20,1,24,41,'#c98f55',2);r(22,3,20,39,'#7d4f35');r(22,3,20,3,'#5f3a2c');for(const x of [13,44]){box(x,1,7,20,'#dda868',1);r(x+1,2,5,2,sun)}
+  ['....kkkk....','...khhhhk...','..khhhhhhk..','..khsssshk..','..khksskhk..','..khsssshk..','..khsmmshk..','..khksskhk..','...kksskk...','..kkwsswkk..','.kddwwwwddk.','.kdddwwdddk.','.kdkddddkdk.','.kdkddddkdk.','.kdkyyyykdk.','.kskddddksk.','.kkkddddkkk.','...kddddk...','..kdlddldk..','..kdlddldk..','..kdlddldk..','..kdlddldk..','..kddddddk..','..kkkkkkkk..','...kskksk...','...kskksk...','...kskksk...','...kskksk...','...kskksk...','...kbkkbk...','..kbbkkbbk..','..kkkkkkkk..'].forEach((line,j)=>[...line].forEach((k,i)=>{
+   const c={k:d,h:'#5a3a4d',s:'#ffd9bd',m:'#b8455c',d:'#3f9fcf',l:'#a9e4ff',w:white,y,b:'#6b3450'}[k];if(c)r(26+i,8+j,1,1,c)}));
+  stroke(37,20,47,25,white,1);box(46,23,13,9,white,1);r(48,25,9,1,burg);r(48,27,6,1,burg);for(let i=0;i<3;i++)r(5+i*3,30-i*2,2,8+i*2,'#ffe9a6');break;
  case 'reign':
   dot(32,27,12,d);dot(32,27,10,sand);r(24,24,6,2,d);r(35,24,6,2,d);r(26,27,3,2,d);r(36,27,3,2,d);for(let i=0;i<7;i++)r(27+Math.floor(i/2),33+i,11-2*Math.floor(i/2),1,d);r(29,32,7,1,z);
   box(22,9,21,8,d,1);r(23,10,19,6,burg);box(11,4,43,6,d,1);r(12,5,41,2,y);
@@ -686,7 +706,8 @@ const says={
  roster:['我的黑名单上，有三个人都是炒饭，服了。',''],
  glow:['涨一涨我的主角光环的能量值。','前一句是：“继续笑话我！各位！”'],
  beam:['小魔鬼，妳得罪大天使了！我要发射光束了。','情人节，早上四点五十五分发的。'],
- edict:['大家听好了，我要发布圣旨了！','两分钟后：“你们有没有看到我的圣旨啊！”'],
+ edict:['从今天开始，我把我的娃娃扔了！','一分半钟后：“你们有没有看到我的圣旨啊！”'],
+ doll:['娃娃不好用！太重！','九秒前他说：“都说了，我早扔了。”'],
  reign:['我摊牌了，我是秦始皇！',''],
  mirror:['反弹给你啊，有没有口德。',''],
  over:['我超预算了，口亨。','前一天他说：“没有预算乱花钱的男人是坏人。”'],
@@ -729,7 +750,7 @@ const signature=[
  ['sickle','全民发钱',2,'人情',{guard:10,form:'down'},{guard:14}],
  ['quiet','先自闭会儿',1,'人情',{guard:4,form:'down'},{guard:7}],
  ['spin','换个口径',1,'话术',{draw:2,form:'out'},{draw:3}],
- // 以下按杀戮尖塔补的机制：易伤、虚弱、消耗、真言和神格、荆棘、缓冲、X 费、多段、虚无。
+ // 以下是后加的机制：破防、心虚、拉黑、光环、反弹、免死、X 费、连打、过期。
  ['crack','他破防了',2,'话术',{attack:8,vuln:2},{attack:10,vuln:3}],
  ['timid','怂不怂',1,'话术',{attack:4,weak:2},{attack:6,weak:3}],
  ['mute','谁吵拉黑谁',1,'手艺',{guard:7,purge:1},{guard:10}],
@@ -738,7 +759,7 @@ const signature=[
  ['roster','黑名单',2,'人情',{goneDraw:1,lasting:true},{cost:1}],
  ['glow','涨涨光环',1,'排场',{guard:4,halo:3},{guard:6,halo:4}],
  ['beam','天使光束',1,'排场',{attack:6,halo:2},{attack:8,halo:3}],
- ['edict','发布圣旨',2,'排场',{guard:7,halo:5},{guard:10,halo:6}],
+ ['edict','发布圣旨',2,'排场',{guard:7,halo:5,toss:2},{guard:10,halo:6}],
  ['reign','我是秦始皇',1,'排场',{haloTurn:2,lasting:true},{haloTurn:3}],
  ['mirror','反弹给你',1,'话术',{thorn:3,lasting:true},{thorn:4}],
  ['over','超预算了',0,'人情',{attack:7,x:true},{attack:9}],
@@ -751,7 +772,9 @@ const signature=[
  ['wait','你等着',1,'话术',{later:12},{later:16}],
  ['pass','免死金牌',2,'人情',{pass:1,gone:true},{cost:1}],
  ['fame','流量变米',1,'人情',{attack:9,loot:8,gone:true},{attack:13,loot:10}],
- ['twice','行，双标',1,'人情',{formGuard:4,lasting:true},{formGuard:6}]
+ ['twice','行，双标',1,'人情',{formGuard:4,lasting:true},{formGuard:6}],
+ // 圣旨说扔了，下一场又在牌组里。
+ ['doll','硅胶娃娃',3,'人情',{guard:22},{guard:30}]
 ];
 // 对手塞进牌堆的废牌，只在当场有效，不进奖励。
 const trash=[
@@ -759,12 +782,12 @@ const trash=[
  ['seen','已读不回',0,'吐槽',{fade:true,dead:true}]
 ];
 const empty={attack:0,guard:0,heal:0,draw:0,dot:0,power:0,chain:0,stash:0,focus:0,rupture:0,form:'',
- times:0,vuln:0,weak:0,halo:0,purge:0,thorn:0,energy:0,owe:0,again:0,later:0,pass:0,loot:0,lost:0,hoard:0,goneGuard:0,goneDraw:0,haloTurn:0,formGuard:0};
+ times:0,vuln:0,weak:0,halo:0,purge:0,thorn:0,energy:0,owe:0,again:0,later:0,pass:0,loot:0,lost:0,hoard:0,goneGuard:0,goneDraw:0,haloTurn:0,formGuard:0,toss:0};
 const tag=k=>k.tag==='吐槽';
 function copyForTower(record,boost){
  const base=record.id;
  const rarity=['crew','ribbon','launch','boss','purge','save','reign','roster'].includes(base)?'典藏':
-  ['relay','press','stage','deposit','snake','lake','mecha','check','sleep','tea','audit','quiet','spin','edict','refuse','mirror','over','again','bleed','pass','fame','twice'].includes(base)?'稀有':'普通';
+  ['relay','press','stage','deposit','snake','lake','mecha','check','sleep','tea','audit','quiet','spin','edict','refuse','mirror','over','again','bleed','pass','fame','twice','doll'].includes(base)?'稀有':'普通';
  function variant(upgraded){
   const [say,note]=says[base];
   const k={...empty,...record,...(upgraded?boost:null),base,upgraded,rarity,say,note};
@@ -803,6 +826,7 @@ function copyForTower(record,boost){
   effect(k.goneGuard,'拉黑+'+k.goneGuard+'盾','每拉黑一张牌，得 '+k.goneGuard+' 点护盾');
   effect(k.goneDraw,'拉黑抽'+k.goneDraw,'每拉黑一张牌，抽 '+k.goneDraw+' 张');
   effect(k.haloTurn,'每轮光环'+k.haloTurn,'每轮开始时攒 '+k.haloTurn+' 点光环，满 10 点进大帝形态');
+  effect(k.toss,'扔娃娃','把手牌和牌堆里的「硅胶娃娃」全部拉黑，每个再攒 '+k.toss+' 点光环。下一场它又在牌组里');
   effect(k.formGuard,'换形态+'+k.formGuard+'盾','每次换形态，得 '+k.formGuard+' 点护盾');
   effect(k.stash,'留'+k.stash,'轮末可保留 '+k.stash+' 张手牌');
   effect(k.focus,'下轮+'+k.focus+'费','下一轮多 '+k.focus+' 点费用');
@@ -1125,7 +1149,7 @@ const plainFolk={
     head(p,{hair:'#5a3d2b',mouth:2,glasses:'#4a3a44'});
     if(!p.back)for(const i of [-1,1])rect(i*6-3,-34,1,2,'#fff');
   },
-  ball(p){ // 左球：成年人，长得清秀显小，抱着一颗球
+  ball(p){ // 左球，抱着一颗球
     const {rect,orb}=p,hair='#8a6248';
     body(p,{cloth:'#8ec5e8',shirt:null,pants:'#4a5a86',shoe:'#fff'});rect(-9,-24,19,2,'#fff');rect(-2,-22,1,8,'#fff');rect(3,-22,1,6,'#fff');
     head(p,{hair});if(p.back)return;
@@ -1269,13 +1293,15 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     ['连珠炮','先铺垫，再用「我人还活着」收尾。',['pitch','lips','turn','rebut','relay'],['lips','again','loan','rebut','relay','bleed']],
     ['舆论战','让对方背上质疑，再用「你去过几家LV」引爆。',['leak','leak','audit','press','timid'],['crack','timid','leak','press','audit','mirror']],
     ['长线派','打出能力叠加攻力，留一张大牌等蓄费。',['deposit','ribbon','stage','wait','crew'],['save','over','wait','crew','ribbon','stage','mirror']],
-    ['登基派','攒满 10 点光环进大帝形态，那一轮打人三倍。',['beam','beam','glow','edict','snake'],['glow','beam','edict','reign','again','lips','twice']],
+    ['登基派','攒满 10 点光环进大帝形态，那一轮打人三倍。',['beam','beam','glow','edict','doll'],['glow','beam','edict','doll','reign','again','lips','twice']],
     ['黑名单','把手牌拉黑换护盾，最后一口气全拉黑。',['mute','mute','refuse','fickle','purge'],['mute','refuse','roster','purge','fickle','fame','pass']]
   ];
   // 熙的原话。开场接对手的话，之后按这一下发生了什么来回嘴。
   const retorts={
     lobby:'你是什么东西，被我面试了吗？',audit:'嗯是，买经验。',review:'我的bp，一个字值一千块你信不信。',
-    partner:'我八字很硬的，钱如水。',elite:'过去完成时用在死人身上，我还活着。',roof:'炒饭的所有小号，都必须拉黑到底。'
+    partner:'我八字很硬的，钱如水。',elite:'过去完成时用在死人身上，我还活着。',roof:'炒饭的所有小号，都必须拉黑到底。',
+    // 上一场下旨扔了，这一场它又在牌组里。
+    doll:'娃娃已经扔了，说几遍了。'
   };
   // 躁形态是资本家，郁形态是人民的人。两边都是他自己的话，一样理直气壮。
   const formLines={
@@ -1300,6 +1326,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     }
     if(fx.kind==='borrow')return g.perks.includes(8)?'仁熙集团就是和摩根大通达成了战略协议怎么了。':'绝不贷款，恶臭的银行家们休想赚我的米。';
     if(fx.damage>=26)return '颤抖吧，凡人们！';
+    if(fx.base==='doll'&&g.back)return retorts.doll;
     // 出哪张牌就说哪张牌的原话。
     return fx.say||'';
   }
@@ -1323,7 +1350,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   const incoming=g=>{const f=g.fight,sum=each(f)*swings(f);return sum?Math.max(0,sum-(double(g)?2:0)):0};
   const counters=['wall','rage','foeVuln','foeWeak','vuln','weak','glow','thorn','again','later','pass','owe','hoard','goneGuard','goneDraw','haloTurn','formGuard','fan','hush'];
   function shift(f,to){
-    // 和杀戮尖塔的观者一样，郁形态的费用在离开时才给。
+    // 郁形态的费用在离开时才给。
     const from=f.form||'',next=to==='out'?'':to;
     if(!to||from===next)return '';
     f.form=next;f.guard+=f.formGuard;
@@ -1337,6 +1364,14 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
   }
   function strike(f,n){const soak=Math.min(f.wall,n);f.wall-=soak;f.hp=Math.max(0,f.hp-n+soak);return n-soak}
   function take(f,i){const [id]=f.hand.splice(i,1);f.keep=f.keep.filter(k=>k!==i).map(k=>k>i?k-1:k);return id}
+  const isDoll=(id,kit)=>kit.byId[id].base==='doll';
+  const dolls=(f,kit)=>[...f.hand,...f.draw,...f.used].filter(id=>isDoll(id,kit)).length;
+  function evict(f,kit){
+    let n=0;
+    for(let i=f.hand.length-1;i>=0;i--)if(isDoll(f.hand[i],kit)){banish(f,take(f,i));n++}
+    for(const pile of ['draw','used'])f[pile]=f[pile].filter(id=>!isDoll(id,kit)||(banish(f,id),n++,false));
+    return n;
+  }
   function banish(f,id){f.gone.push(id);f.guard+=f.goneGuard;return f.goneGuard}
   function round(g,fx={}){
     const f=g.fight;
@@ -1366,6 +1401,8 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     g.done.push(id);g.log='';g.phase=id;
     if(encounters[id]){
       const [,look,hp,,intro]=encounters[id];g.phase='fight';g.log=intro;
+      g.back=Boolean(g.tossed&&g.deck.some(c=>isDoll(c,kit)));g.tossed=false;
+      if(g.back)g.log+='　硅胶娃娃又在牌组里了。';
       g.fight={id,look,hp,max:hp,turn:0,hand:[],used:[],draw:shuffle(g.deck),cycles:0,borrowed:false,power:0,active:[],dot:0,focus:0,form:'',gone:[]};
       for(const k of counters)g.fight[k]=0;
       if(g.perks.includes(10))g.fight.glow=4;if(g.perks.includes(11))g.fight.thorn=2;
@@ -1445,16 +1482,19 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     let gone=0;
     for(let n=Math.min(x.purge,f.hand.length);n>0;n--){const j=f.hand.findIndex(id=>kit.byId[id].trash);banish(f,take(f,Math.max(0,j)));gone++}
     if(x.gone){banish(f,x.id);gone++}
-    form=shine(f,x.halo)||form;
+    // 下旨：娃娃不管在手里还是在牌堆里，一起扔。
+    const out=x.toss?evict(f,kit):0,shone=x.halo+x.toss*out;
+    if(out){gone+=out;g.tossed=true}
+    form=shine(f,shone)||form;
     // Resolve the draw first. A card cannot draw itself from an empty deck.
     const old=f.cycles,n=draw(g,x.draw+gone*f.goneDraw),guard=f.guard-shell;
     if(x.lasting)f.active.push(x.id);else if(!x.gone)f.used.push(x.id);
     const calm=Boolean(form&&from==='down');
-    const acts=[damage?'伤害 '+damage:raw?'被对方的盾挡住':'',guard?'盾 +'+guard:'',heal?'回血 '+heal:'',x.draw||n?'抽 '+n:'',x.dot?'质疑 +'+x.dot:'',x.vuln?'对方破防':'',x.weak?'对方心虚':'',x.halo?'光环 '+f.glow+'/10':'',gone?'拉黑 '+gone+' 张':'',x.power?'攻力 +'+x.power:'',x.thorn?'反弹 +'+x.thorn:'',x.energy?'+'+x.energy+' 费':'',x.focus?'下轮 +'+x.focus+' 费':'',x.stash?'可留 '+f.stash+' 张':'',combo?'连招 +1 费':'',form?(forms[form]?.[0]||'冷静了'):'',calm?'返 2 费':'',f.cycles>old?'洗牌':''].filter(Boolean);
+    const acts=[damage?'伤害 '+damage:raw?'被对方的盾挡住':'',guard?'盾 +'+guard:'',heal?'回血 '+heal:'',x.draw||n?'抽 '+n:'',x.dot?'质疑 +'+x.dot:'',x.vuln?'对方破防':'',x.weak?'对方心虚':'',out?'扔了 '+out+' 个娃娃':'',x.halo?'光环 '+f.glow+'/10':'',gone?'拉黑 '+gone+' 张':'',x.power?'攻力 +'+x.power:'',x.thorn?'反弹 +'+x.thorn:'',x.energy?'+'+x.energy+' 费':'',x.focus?'下轮 +'+x.focus+' 费':'',x.stash?'可留 '+f.stash+' 张':'',combo?'连招 +1 费':'',form?(forms[form]?.[0]||'冷静了'):'',calm?'返 2 费':'',f.cycles>old?'洗牌':''].filter(Boolean);
     g.log=x.name+' · '+(acts.join('，')||'已打出');
     const head=fallen(f,before);
     if(!f.hp){f.loot=x.loot;victory(g,kit)}
-    return {kind:'play',head,form,calm,damage,heal,combo,draw:n,guard,gone,focus:x.focus,stash:x.stash,dot:x.dot,power:x.power,vuln:x.vuln,weak:x.weak,shine:x.halo,thorn:x.thorn,tag:x.tag,base:x.base,say:x.say};
+    return {kind:'play',head,form,calm,damage,heal,combo,draw:n,guard,gone,focus:x.focus,stash:x.stash,dot:x.dot,power:x.power,vuln:x.vuln,weak:x.weak,shine:shone,thorn:x.thorn,tag:x.tag,base:x.base,say:x.say};
   }
   function enhance(g,index,kit){
     const id=g.deck[index],mod=kit.byId[id]?.plus;
@@ -1488,9 +1528,11 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
       [undefined,'','up','down','king'].includes(f.form)&&f.max>0&&
       Array.isArray(f.keep)&&f.keep.every(i=>Number.isInteger(i)&&i>=0&&i<f.hand.length)&&ints(f,['turn','look','hp','max','charge','guard','hit','boost','power','focus','stash','dot','played','cycles']);
   }
+  // 关掉窗口再打开，等的还是同一次领取。
+  let paying=null;
   function open(ctx){
     const kit=window.DeckKit.solo,byId=kit.byId,key='manor.climb.1.'+ctx.state.me.id,e=ctx.escape;
-    let g=initial(),overlay='',saved=true,waiting=false,alive=true,quick=false,selected=-1,inspect=-1,pending=0,said='',real=false,flash=0,pinned=false;
+    let g=initial(),overlay='',saved=true,waiting=false,alive=true,quick=false,selected=-1,inspect=-1,pending=0,tapped={t:-1e3,x:0,y:0},said='',real=false,flash=0,pinned=false;
     try{
       const previous=JSON.parse(localStorage.getItem(key));
       if(restore(previous,kit))g=previous;
@@ -1500,7 +1542,8 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     const el=ctx.panel('香蜜湖 · 熙塔吊','<section class="ct-game"></section>').firstElementChild;
     const pane=el.closest('#pane'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
     ctx.cleanup(()=>{alive=false;el.onclick=null;clearTimeout(pending);clearTimeout(flash)});
-    function save(){try{localStorage.setItem(key,JSON.stringify(g));localStorage.setItem(key+'.fast',quick?'1':'0')}catch{saved=false}}
+    const stored=()=>{try{return localStorage.getItem(key)}catch{return null}};
+    function save(){try{localStorage.setItem(key,JSON.stringify(g));localStorage.setItem(key+'.fast',quick?'1':'0');saved=true}catch{saved=false}}
     const btn=(cmd,text,cls='soft',arg='',disabled=false)=>'<button type="button" class="btn '+cls+'" data-ct="'+cmd+'" data-arg="'+arg+'" '+(disabled?'disabled':'')+'>'+text+'</button>';
     const size=()=>'width="280" height="'+(view.tall(g.fight.id)?108:80)+'"';
     const banner=(stage=false)=>'<canvas class="ct-scene" '+(stage?size():'width="166" height="144"')+' aria-hidden="true"></canvas>';
@@ -1575,7 +1618,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
         report.innerHTML='<div>'+e(g.log)+'</div><small>'+(f.stash>f.keep.length?'点选手牌可保留到下轮。':quick&&!f.stash?'点牌立即打出，玩法里可关闭。':'点牌看效果，再点一次出牌。')+'</small>';return;
       }
       const {raw,damage,times,heal,combo}=forecast(g,x),ok=playable(f,x),up=incoming({...g,fight:{...f,form:'up'}}),held=f.keep.includes(selected),canHold=held||f.keep.length<f.stash;
-      const info=[damage?'实伤 '+damage+(raw>damage?'（盾挡 '+(raw-damage)+'）':''):raw?'会被盾挡光':'',x.halo&&f.glow+x.halo>=10&&f.form!=='king'?'进大帝形态':'',heal?'回 '+heal:'',combo?'连招 +1 费':'',x.form==='up'&&f.form!=='up'&&damage<f.hp?'这轮敌攻变 '+up:'',x.form&&x.form!=='down'&&f.form==='down'?'返 2 费':''].filter(Boolean);
+      const info=[damage?'实伤 '+damage+(raw>damage?'（盾挡 '+(raw-damage)+'）':''):raw?'会被盾挡光':'',x.halo&&f.glow+x.halo+x.toss*dolls(f,kit)>=10&&f.form!=='king'?'进大帝形态':'',heal?'回 '+heal:'',combo?'连招 +1 费':'',x.form==='up'&&f.form!=='up'&&damage<f.hp?'这轮敌攻变 '+up:'',x.form&&x.form!=='down'&&f.form==='down'?'返 2 费':''].filter(Boolean);
       report.innerHTML='<div class="ct-read"><b>'+x.name+'</b>　'+x.detail+'</div><div class="ct-play-bar">'+
         '<strong>'+info.join(' · ')+'</strong>'+(canHold?btn('keep',held?'取消留牌':'留到下轮'):'')+
         btn('fire',x.dead?'打不出去':!ok?'费用不足':'出牌 · '+price(f,x)+' 费','gold','',!ok)+'</div>';
@@ -1606,6 +1649,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
         ['光环和大帝形态','攒满 10 点光环就登基：马上 +3 费，打人三倍，下一轮自动退位。光环留着不清，只在本场有效。'],
         ['躁和郁','躁形态是资本家：打人翻倍，挨打也翻倍。郁形态是无产斗士：平时没事，离开时返 2 费。同时只有一种形态，进大帝也算离开郁。'],
         ['拉黑','拉黑的牌本场不再出现，下一场回来。让你拉黑时先挑废牌，没有就挑最左边那张。「过期」的牌留在手里过轮就自动拉黑。'],
+        ['圣旨和娃娃','「发布圣旨」把「硅胶娃娃」从手牌和牌堆里全扔掉，每个多攒 2 点光环。只扔得掉这一场，下一场它又回来。'],
         ['废牌','「群友吐槽」花 1 费才能拉黑，「已读不回」打不出去，占一个位置，轮末自己消失。'],
         ['反弹、免死、你等着','反弹：对方每打一下，自己先吃几点。免死：下一次掉血免掉。你等着：伤害到下一轮开始才炸。'],
         ['连招与连击','每轮首次连续打出同类牌返 1 费。连击牌另外按本轮已经打过的总张数加伤。'],
@@ -1657,10 +1701,13 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     async function claim(){
       if(waiting)return;
       waiting=true;g.retry=false;g.notice='';render();
-      try{g.notice=(await ctx.reward('climb'))||'已领取今日补给'}
+      const before=stored();
+      try{g.notice=(await (paying??=Promise.resolve(ctx.reward('climb')).finally(()=>paying=null)))||'已领取今日补给'}
       catch(err){g.notice=String(err.message||'暂时无法领取');g.retry=!g.notice.includes('领过')}
       waiting=false;
       if(alive){save();render()}
+      // 窗口已经关了：存档没人动过就把结果记上，到账也说一声。
+      else if(before&&stored()===before){save();if(!g.retry)ctx.toast?.(g.notice)}
     }
     function animate(fx){
       const stage=el.querySelector('.ct-stage'),layer=stage?.querySelector('.ct-fx');
@@ -1729,13 +1776,15 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
     el.onclick=ev=>{
       const b=ev.target.closest('button[data-ct]');
       if(!b||b.disabled||!el.contains(b)||pending)return;
+      // 手抖连点两下：上一下已经换了画面，同一个位置的第二下不算。
+      if(ev.timeStamp-tapped.t<350&&Math.hypot(ev.clientX-tapped.x,ev.clientY-tapped.y)<30)return;
       const {ct:cmd,arg}=b.dataset,i=Number(arg),f=g.fight;
       let fx;
       switch(cmd){
         case 'peek':pinned=!real;look(pinned);return;
         case 'scene':g.scene=Math.min(5,(g.scene||0)+1);break;
         
-        case 'new':g=initial();overlay='';real=pinned=false;break;
+        case 'new':g=initial(g.school);overlay='';real=pinned=false;break;
         case 'school':g=initial(i);break;
         case 'reset':case 'rules':case 'view':case 'upgrade':overlay=cmd;inspect=-1;break;
         case 'inspect':inspect=i;break;
@@ -1759,7 +1808,7 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
         case 'take':g.deck.push(g.picks[i]);if(g.phase==='shop')g.money-=12;advance(g,'获得「'+byId[g.deck.at(-1)].name+'」');break;
         case 'enhance':enhance(g,i,kit);overlay='';break;
         case 'pruneView':overlay='prune';inspect=-1;break;
-        case 'prune':g.money-=8;g.log='移除「'+byId[g.deck.splice(i,1)[0]].name+'」';g.pruned=true;overlay='';break;
+        case 'prune':{g.money-=8;const cut=byId[g.deck.splice(i,1)[0]];g.log='移除「'+cut.name+'」'+(cut.base==='doll'?'　“娃娃已经扔了！敲黑板”':'');}g.pruned=true;overlay='';break;
         case 'skip':if(g.phase==='draft')g.money+=5;advance(g);break;
         case 'heal':g.hp=Math.min(g.hp+14,g.max);advance(g,'休息好了，接着上楼。');break;
         case 'raise':g.max+=6;g.hp+=6;advance(g,'先办卡，等上市再练。');break;
@@ -1768,9 +1817,9 @@ if(typeof window!=='undefined')window.ClimbView={paint,tall:wide};
         case 'claim':claim();return;
         default:return;
       }
-      if(cmd==='enter'){said=retorts[arg]||'';real=pinned}
+      if(cmd==='enter'){said=g.fight&&g.back?retorts.doll:retorts[arg]||'';real=pinned}
       else if(fx)said=quip(g,fx)||said;
-      selected=-1;refresh(fx);
+      tapped={t:ev.timeStamp,x:ev.clientX,y:ev.clientY};selected=-1;refresh(fx);
     };
     render();if(g.phase==='win'&&!g.notice)claim();
   }
